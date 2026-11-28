@@ -1,0 +1,17 @@
+export type HighlightRect = {x:number;y:number;width:number;height:number};
+export type LiteratureCue = {id:string;page:number;start:number;liftDuration:number;holdDuration:number;rect:HighlightRect|null};
+export type LiteratureProject = {version:2;name:string;assetId:string;sourceKind:'pdf'|'image';pages:number[];entrance:'up'|'right'|'gather';presetId?:string;background:'dark'|'light'|'transparent';opacity:'weak'|'medium'|'strong';cues:LiteratureCue[]};
+export type LiteratureProps = Pick<LiteratureProject,'sourceKind'|'pages'|'entrance'|'background'|'opacity'|'cues'> & {src:string;sourceWidth?:number;sourceHeight?:number;presetId?:string;focusCues?:Array<{page:number;rect:HighlightRect;start:number;move:number;hold:number;highlight:boolean}>};
+export const LOCKED_TIMING: Readonly<{entryFrames:number;settleFrames:number;layerFrames:number;layerGap:number;returnFrames:number;tailFrames:number}>;
+export const OPACITY:Readonly<Record<LiteratureProject['opacity'],number>>;
+export function getEntranceEnd(pageCount:number):number;
+export function getCueEnd(cue:LiteratureCue):number;
+export const PRESET_DEFAULT_RECT: Readonly<HighlightRect>;
+export function getLiteratureFps(project:Pick<LiteratureProject,'pages'|'cues'> & Partial<Pick<LiteratureProject,'presetId'>>):number;
+export function buildPresetFocusCues(project:Pick<LiteratureProject,'pages'|'cues'|'presetId'>):LiteratureProps['focusCues'];
+export function getLiteratureDuration(project:Pick<LiteratureProject,'pages'|'cues'> & Partial<Pick<LiteratureProject,'presetId'>>):number;
+export function normalizeLiteratureProject(input:unknown,options:{pageCount:number;assetIds?:Set<string>|string[];sourceKind?:string}):LiteratureProject;
+export function createLiteratureProject(pageCount:number,assetId:string,sourceKind?:'pdf'|'image',name?:string):LiteratureProject;
+export function reconcileLiteraturePages(project:LiteratureProject,pages:number[]):LiteratureProject;
+export function changeLiteratureCue(project:LiteratureProject,id:string,patch:Partial<LiteratureCue>):LiteratureProject;
+export function buildLiteratureProps(project:LiteratureProject,source:{sourceUrl:string;width?:number;height?:number}):LiteratureProps;

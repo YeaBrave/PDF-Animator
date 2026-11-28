@@ -1,0 +1,16 @@
+import type {HighlightRect} from './literature.mjs';
+export type EditorShot={id:string;page:number;start:number;liftDuration:number;holdDuration:number;rect:HighlightRect};
+export type EditorProject={version:3;name:string;assetId:string;sourceKind:'pdf'|'image'|'image-set';pages:number[];presetId:string;background:'dark'|'light'|'transparent';opacity:'weak'|'medium'|'strong';shots:EditorShot[]};
+export type EditorProps={src:string;sourceKind:EditorProject['sourceKind'];sourceWidth?:number;sourceHeight?:number;pageSources?:Record<number,string>;aspectRatios?:Record<number,number>;pages:number[];presetId:string;background:EditorProject['background'];opacity:EditorProject['opacity'];focusCues:Array<{page:number;rect:HighlightRect;start:number;move:number;hold:number;highlight:boolean}>};
+export function normalizeEditorProject(input:unknown,options:{pageCount:number;assetIds?:Set<string>|string[];sourceKind?:string}):EditorProject;
+export function createEditorProject(pageCount:number,assetId:string,sourceKind?:EditorProject['sourceKind'],name?:string):EditorProject;
+export function migrateEditorProject(old:import('./literature.mjs').LiteratureProject,options:{pageCount:number;assetIds?:Set<string>|string[];sourceKind?:string}):EditorProject;
+export function scheduleEditorShots(project:EditorProject,shots:EditorShot[]):EditorProject;
+export function reconcileEditorPages(project:EditorProject,pages:number[]):EditorProject;
+export function addEditorShot(project:EditorProject,page:number,rect:HighlightRect,id:string,afterId?:string):EditorProject;
+export function updateEditorShot(project:EditorProject,id:string,patch:Partial<EditorShot>):EditorProject;
+export function removeEditorShot(project:EditorProject,id:string):EditorProject;
+export function buildEditorFocusCues(project:EditorProject):EditorProps['focusCues'];
+export function getEditorDuration(project:EditorProject):number;
+export function getEditorFps(project:EditorProject):number;
+export function buildEditorProps(project:EditorProject,source?:{sourceUrl?:string;width?:number;height?:number;pageSources?:Record<number,string>;aspectRatios?:Record<number,number>}):EditorProps;

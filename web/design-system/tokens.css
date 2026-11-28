@@ -1,0 +1,391 @@
+/**
+ * MotionKit global design tokens.
+ *
+ * Raw values and global semantic aliases live here only. Components and
+ * features must consume semantic --mk-* tokens, never --mk-ref-* values.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Light palette references */
+  --mk-ref-light-bg-app: #eef0f3;
+  --mk-ref-light-bg-workspace: #f4f5f7;
+  --mk-ref-light-bg-panel: #fff;
+  --mk-ref-light-bg-control: #f0f2f5;
+  --mk-ref-light-bg-hover: #e6e9ee;
+  --mk-ref-light-bg-selected: #e2e9ff;
+  --mk-ref-light-bg-overlay: rgb(17 18 22 / 50%);
+  --mk-ref-light-text-primary: #17191e;
+  --mk-ref-light-text-secondary: #4b535f;
+  --mk-ref-light-text-tertiary: #68717e;
+  --mk-ref-light-text-disabled: #9099a6;
+  --mk-ref-light-text-on-action: #fff;
+  --mk-ref-light-text-on-status: #fff;
+  --mk-ref-light-border-subtle: #d9dde4;
+  --mk-ref-light-border-default: #c3c9d2;
+  --mk-ref-light-border-strong: #9ba4b1;
+  --mk-ref-light-border-interactive: #7f8998;
+  --mk-ref-light-action-primary: #3158d4;
+  --mk-ref-light-action-hover: #294cbd;
+  --mk-ref-light-action-active: #223fa3;
+  --mk-ref-light-action-soft: rgb(49 88 212 / 12%);
+  --mk-ref-light-success: #167a62;
+  --mk-ref-light-success-soft: rgb(22 122 98 / 10%);
+  --mk-ref-light-favorite: #d99e00;
+  --mk-ref-light-warning: #8a5a00;
+  --mk-ref-light-warning-soft: rgb(138 90 0 / 10%);
+  --mk-ref-light-error: #b9334a;
+  --mk-ref-light-error-soft: rgb(185 51 74 / 10%);
+  --mk-ref-light-info: #3158d4;
+  --mk-ref-light-info-soft: rgb(49 88 212 / 10%);
+  --mk-ref-light-destructive: #b9334a;
+  --mk-ref-light-destructive-hover: #a62b40;
+  --mk-ref-light-destructive-active: #8d2336;
+  --mk-ref-light-search-highlight: #ffe45c;
+  --mk-ref-light-text-on-search-highlight: #171a20;
+
+  /* Dark palette references */
+  --mk-ref-dark-bg-app: #111217;
+  --mk-ref-dark-bg-sidebar: #131418;
+  --mk-ref-dark-bg-workspace: #17191e;
+  --mk-ref-dark-bg-panel: #1b1e24;
+  --mk-ref-dark-bg-control: #22252c;
+  --mk-ref-dark-bg-hover: #1e2128;
+  --mk-ref-dark-bg-selected: #23262e;
+  --mk-ref-dark-bg-panel-head: rgba(255,255,255,.018);
+  --mk-ref-dark-bg-glass: rgba(255,255,255,.04);
+  --mk-ref-dark-bg-glass-strong: rgba(255,255,255,.06);
+  --mk-ref-dark-bg-table-head: rgba(255,255,255,.022);
+  --mk-ref-dark-bg-row-hover: rgba(255,255,255,.03);
+  --mk-ref-dark-bg-overlay: rgb(6 7 9 / 72%);
+  --mk-ref-dark-text-primary: #e9ebf0;
+  --mk-ref-dark-text-secondary: #a4abb7;
+  --mk-ref-dark-text-tertiary: #767d8a;
+  --mk-ref-dark-text-disabled: #66707e;
+  --mk-ref-dark-text-on-action: #fff;
+  --mk-ref-dark-text-on-status: #111217;
+  --mk-ref-dark-border-subtle: rgba(255,255,255,.06);
+  --mk-ref-dark-border-default: rgba(255,255,255,.09);
+  --mk-ref-dark-border-strong: rgba(255,255,255,.12);
+  --mk-ref-dark-border-interactive: #4c8dff;
+  --mk-ref-dark-border-accent: rgba(76,141,255,.45);
+  --mk-ref-dark-action-primary: #4c8dff;
+  --mk-ref-dark-action-hover: #5a98ff;
+  --mk-ref-dark-action-active: #3e7de8;
+  --mk-ref-dark-action-soft: rgba(76,141,255,.13);
+  --mk-ref-dark-success: #3fb950;
+  --mk-ref-dark-success-soft: rgba(63,185,80,.12);
+  --mk-ref-dark-favorite: #f2c94c;
+  --mk-ref-dark-warning: #d29922;
+  --mk-ref-dark-warning-soft: rgba(210,153,34,.12);
+  --mk-ref-dark-error: #f85149;
+  --mk-ref-dark-error-soft: rgba(248,81,73,.12);
+  --mk-ref-dark-info: #4c8dff;
+  --mk-ref-dark-info-soft: rgba(76,141,255,.13);
+  --mk-ref-dark-destructive: #f85149;
+  --mk-ref-dark-destructive-hover: #e54840;
+  --mk-ref-dark-destructive-active: #d43d36;
+  --mk-ref-dark-search-highlight: #ffe45c;
+  --mk-ref-dark-text-on-search-highlight: #171a20;
+
+  /* Typography references */
+  --mk-ref-font-sans: -apple-system, blinkmacsystemfont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mk-ref-font-mono: "SFMono-Regular", "SF Mono", menlo, monaco, consolas, monospace;
+  --mk-ref-font-size-11: 11px;
+  --mk-ref-font-size-12: 12px;
+  --mk-ref-font-size-13: 13px;
+  --mk-ref-font-size-14: 14px;
+  --mk-ref-font-size-16: 16px;
+  --mk-ref-font-size-18: 18px;
+  --mk-ref-font-size-20: 20px;
+  --mk-ref-font-weight-regular: 400;
+  --mk-ref-font-weight-medium: 500;
+  --mk-ref-font-weight-semibold: 600;
+  --mk-ref-font-weight-bold: 700;
+  --mk-ref-line-height-tight: 1.25;
+  --mk-ref-line-height-normal: 1.4;
+  --mk-ref-line-height-relaxed: 1.55;
+  --mk-ref-letter-spacing-default: 0;
+
+  /* Spacing and size references */
+  --mk-ref-size-0: 0;
+  --mk-ref-size-2: 2px;
+  --mk-ref-size-4: 4px;
+  --mk-ref-size-6: 6px;
+  --mk-ref-size-8: 8px;
+  --mk-ref-size-12: 12px;
+  --mk-ref-size-14: 14px;
+  --mk-ref-size-16: 16px;
+  --mk-ref-size-20: 20px;
+  --mk-ref-size-24: 24px;
+  --mk-ref-size-28: 28px;
+  --mk-ref-size-32: 32px;
+  --mk-ref-size-36: 36px;
+  --mk-ref-size-40: 40px;
+  --mk-ref-size-44: 44px;
+  --mk-ref-size-48: 48px;
+  --mk-ref-size-216: 216px;
+  --mk-ref-radius-full: 9999px;
+  --mk-ref-border-width-default: 1px;
+  --mk-ref-border-width-strong: 2px;
+
+  /* Elevation, motion and layer references */
+  --mk-ref-shadow-none: none;
+  --mk-ref-shadow-popover: 0 8px 24px rgb(0 0 0 / 28%);
+  --mk-ref-shadow-modal: 0 16px 40px rgb(0 0 0 / 36%);
+  --mk-ref-shadow-focus: 0 0 0 3px rgb(63 103 244 / 28%);
+  --mk-ref-opacity-disabled: 0.45;
+  --mk-ref-duration-none: 0ms;
+  --mk-ref-duration-fast: 100ms;
+  --mk-ref-duration-normal: 160ms;
+  --mk-ref-duration-slow: 240ms;
+  --mk-ref-easing-default: cubic-bezier(0.2, 0, 0, 1);
+  --mk-ref-easing-in: cubic-bezier(0.4, 0, 1, 1);
+  --mk-ref-easing-out: cubic-bezier(0, 0, 0.2, 1);
+  --mk-ref-z-base: 0;
+  --mk-ref-z-sticky: 100;
+  --mk-ref-z-dropdown: 300;
+  --mk-ref-z-overlay: 400;
+  --mk-ref-z-modal: 500;
+  --mk-ref-z-toast: 600;
+  --mk-ref-z-tooltip: 700;
+
+  /* Light theme semantic colors */
+  --mk-color-bg-app: var(--mk-ref-light-bg-app);
+  --mk-color-bg-sidebar: var(--mk-ref-light-bg-app);
+  --mk-color-bg-workspace: var(--mk-ref-light-bg-workspace);
+  --mk-color-bg-panel: var(--mk-ref-light-bg-panel);
+  --mk-color-bg-control: var(--mk-ref-light-bg-control);
+  --mk-color-bg-hover: var(--mk-ref-light-bg-hover);
+  --mk-color-bg-selected: var(--mk-ref-light-bg-selected);
+  --mk-color-bg-panel-head: var(--mk-ref-light-bg-control);
+  --mk-color-bg-glass: var(--mk-ref-light-bg-control);
+  --mk-color-bg-glass-strong: var(--mk-ref-light-bg-hover);
+  --mk-color-bg-table-head: var(--mk-ref-light-bg-control);
+  --mk-color-bg-row-hover: var(--mk-ref-light-bg-hover);
+  --mk-color-bg-overlay: var(--mk-ref-light-bg-overlay);
+  --mk-color-text-primary: var(--mk-ref-light-text-primary);
+  --mk-color-text-secondary: var(--mk-ref-light-text-secondary);
+  --mk-color-text-tertiary: var(--mk-ref-light-text-tertiary);
+  --mk-color-text-disabled: var(--mk-ref-light-text-disabled);
+  --mk-color-text-on-action: var(--mk-ref-light-text-on-action);
+  --mk-color-text-on-status: var(--mk-ref-light-text-on-status);
+  --mk-color-text-link: var(--mk-ref-light-action-primary);
+  --mk-color-icon-primary: var(--mk-ref-light-text-primary);
+  --mk-color-icon-secondary: var(--mk-ref-light-text-secondary);
+  --mk-color-icon-disabled: var(--mk-ref-light-text-disabled);
+  --mk-color-border-subtle: var(--mk-ref-light-border-subtle);
+  --mk-color-border-default: var(--mk-ref-light-border-default);
+  --mk-color-border-strong: var(--mk-ref-light-border-strong);
+  --mk-color-border-interactive: var(--mk-ref-light-border-interactive);
+  --mk-color-border-accent: var(--mk-ref-light-action-primary);
+  --mk-color-border-focus: var(--mk-ref-light-action-primary);
+  --mk-color-action-primary: var(--mk-ref-light-action-primary);
+  --mk-color-action-primary-hover: var(--mk-ref-light-action-hover);
+  --mk-color-action-primary-active: var(--mk-ref-light-action-active);
+  --mk-color-action-primary-soft: var(--mk-ref-light-action-soft);
+  --mk-color-action-destructive: var(--mk-ref-light-destructive);
+  --mk-color-action-destructive-hover: var(--mk-ref-light-destructive-hover);
+  --mk-color-action-destructive-active: var(--mk-ref-light-destructive-active);
+  --mk-color-selection: var(--mk-ref-light-action-primary);
+  --mk-color-selection-soft: var(--mk-ref-light-bg-selected);
+  --mk-color-status-success: var(--mk-ref-light-success);
+  --mk-color-status-success-soft: var(--mk-ref-light-success-soft);
+  --mk-color-favorite: var(--mk-ref-light-favorite);
+  --mk-color-status-warning: var(--mk-ref-light-warning);
+  --mk-color-status-warning-soft: var(--mk-ref-light-warning-soft);
+  --mk-color-status-error: var(--mk-ref-light-error);
+  --mk-color-status-error-soft: var(--mk-ref-light-error-soft);
+  --mk-color-status-info: var(--mk-ref-light-info);
+  --mk-color-status-info-soft: var(--mk-ref-light-info-soft);
+  --mk-color-search-highlight: var(--mk-ref-light-search-highlight);
+  --mk-color-text-on-search-highlight: var(--mk-ref-light-text-on-search-highlight);
+
+  /* Global typography */
+  --mk-font-family-body: var(--mk-ref-font-sans);
+  --mk-font-family-mono: var(--mk-ref-font-mono);
+  --mk-font-size-xs: var(--mk-ref-font-size-11);
+  --mk-font-size-sm: var(--mk-ref-font-size-12);
+  --mk-font-size-base: var(--mk-ref-font-size-13);
+  --mk-font-size-md: var(--mk-ref-font-size-14);
+  --mk-font-size-lg: var(--mk-ref-font-size-16);
+  --mk-font-size-xl: var(--mk-ref-font-size-18);
+  --mk-font-size-2xl: var(--mk-ref-font-size-20);
+  --mk-font-weight-regular: var(--mk-ref-font-weight-regular);
+  --mk-font-weight-medium: var(--mk-ref-font-weight-medium);
+  --mk-font-weight-semibold: var(--mk-ref-font-weight-semibold);
+  --mk-font-weight-bold: var(--mk-ref-font-weight-bold);
+  --mk-line-height-tight: var(--mk-ref-line-height-tight);
+  --mk-line-height-normal: var(--mk-ref-line-height-normal);
+  --mk-line-height-relaxed: var(--mk-ref-line-height-relaxed);
+  --mk-letter-spacing-default: var(--mk-ref-letter-spacing-default);
+
+  /* Global spacing and dimensions */
+  --mk-space-0: var(--mk-ref-size-0);
+  --mk-space-1: var(--mk-ref-size-2);
+  --mk-space-2: var(--mk-ref-size-4);
+  --mk-space-3: var(--mk-ref-size-6);
+  --mk-space-4: var(--mk-ref-size-8);
+  --mk-space-5: var(--mk-ref-size-12);
+  --mk-space-6: var(--mk-ref-size-16);
+  --mk-space-7: var(--mk-ref-size-20);
+  --mk-space-8: var(--mk-ref-size-24);
+  --mk-space-9: var(--mk-ref-size-32);
+  --mk-space-10: var(--mk-ref-size-40);
+  --mk-space-11: var(--mk-ref-size-48);
+  --mk-radius-none: var(--mk-ref-size-0);
+  --mk-radius-sm: var(--mk-ref-size-4);
+  --mk-radius-md: var(--mk-ref-size-6);
+  --mk-radius-lg: var(--mk-ref-size-8);
+  --mk-radius-full: var(--mk-ref-radius-full);
+  --mk-border-width-default: var(--mk-ref-border-width-default);
+  --mk-border-width-strong: var(--mk-ref-border-width-strong);
+  --mk-size-control-sm: var(--mk-ref-size-28);
+  --mk-size-control-md: var(--mk-ref-size-32);
+  --mk-size-control-lg: var(--mk-ref-size-36);
+  --mk-size-control-touch: var(--mk-ref-size-44);
+  --mk-size-sidebar: var(--mk-ref-size-216);
+  --mk-size-icon-sm: var(--mk-ref-size-14);
+  --mk-size-icon-md: var(--mk-ref-size-16);
+  --mk-size-icon-lg: var(--mk-ref-size-20);
+
+  /* Global elevation, motion and layers */
+  --mk-shadow-none: var(--mk-ref-shadow-none);
+  --mk-shadow-popover: var(--mk-ref-shadow-popover);
+  --mk-shadow-modal: var(--mk-ref-shadow-modal);
+  --mk-shadow-focus: var(--mk-ref-shadow-focus);
+  --mk-opacity-disabled: var(--mk-ref-opacity-disabled);
+  --mk-duration-instant: var(--mk-ref-duration-none);
+  --mk-duration-fast: var(--mk-ref-duration-fast);
+  --mk-duration-normal: var(--mk-ref-duration-normal);
+  --mk-duration-slow: var(--mk-ref-duration-slow);
+  --mk-easing-default: var(--mk-ref-easing-default);
+  --mk-easing-in: var(--mk-ref-easing-in);
+  --mk-easing-out: var(--mk-ref-easing-out);
+  --mk-z-base: var(--mk-ref-z-base);
+  --mk-z-sticky: var(--mk-ref-z-sticky);
+  --mk-z-dropdown: var(--mk-ref-z-dropdown);
+  --mk-z-overlay: var(--mk-ref-z-overlay);
+  --mk-z-modal: var(--mk-ref-z-modal);
+  --mk-z-toast: var(--mk-ref-z-toast);
+  --mk-z-tooltip: var(--mk-ref-z-tooltip);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --mk-color-bg-app: var(--mk-ref-dark-bg-app);
+  --mk-color-bg-sidebar: var(--mk-ref-dark-bg-sidebar);
+  --mk-color-bg-workspace: var(--mk-ref-dark-bg-workspace);
+  --mk-color-bg-panel: var(--mk-ref-dark-bg-panel);
+  --mk-color-bg-control: var(--mk-ref-dark-bg-control);
+  --mk-color-bg-hover: var(--mk-ref-dark-bg-hover);
+  --mk-color-bg-selected: var(--mk-ref-dark-bg-selected);
+  --mk-color-bg-panel-head: var(--mk-ref-dark-bg-panel-head);
+  --mk-color-bg-glass: var(--mk-ref-dark-bg-glass);
+  --mk-color-bg-glass-strong: var(--mk-ref-dark-bg-glass-strong);
+  --mk-color-bg-table-head: var(--mk-ref-dark-bg-table-head);
+  --mk-color-bg-row-hover: var(--mk-ref-dark-bg-row-hover);
+  --mk-color-bg-overlay: var(--mk-ref-dark-bg-overlay);
+  --mk-color-text-primary: var(--mk-ref-dark-text-primary);
+  --mk-color-text-secondary: var(--mk-ref-dark-text-secondary);
+  --mk-color-text-tertiary: var(--mk-ref-dark-text-tertiary);
+  --mk-color-text-disabled: var(--mk-ref-dark-text-disabled);
+  --mk-color-text-on-action: var(--mk-ref-dark-text-on-action);
+  --mk-color-text-on-status: var(--mk-ref-dark-text-on-status);
+  --mk-color-text-link: var(--mk-ref-dark-info);
+  --mk-color-icon-primary: var(--mk-ref-dark-text-primary);
+  --mk-color-icon-secondary: var(--mk-ref-dark-text-secondary);
+  --mk-color-icon-disabled: var(--mk-ref-dark-text-disabled);
+  --mk-color-border-subtle: var(--mk-ref-dark-border-subtle);
+  --mk-color-border-default: var(--mk-ref-dark-border-default);
+  --mk-color-border-strong: var(--mk-ref-dark-border-strong);
+  --mk-color-border-interactive: var(--mk-ref-dark-border-interactive);
+  --mk-color-border-accent: var(--mk-ref-dark-border-accent);
+  --mk-color-border-focus: var(--mk-ref-dark-info);
+  --mk-color-action-primary: var(--mk-ref-dark-action-primary);
+  --mk-color-action-primary-hover: var(--mk-ref-dark-action-hover);
+  --mk-color-action-primary-active: var(--mk-ref-dark-action-active);
+  --mk-color-action-primary-soft: var(--mk-ref-dark-action-soft);
+  --mk-color-action-destructive: var(--mk-ref-dark-destructive);
+  --mk-color-action-destructive-hover: var(--mk-ref-dark-destructive-hover);
+  --mk-color-action-destructive-active: var(--mk-ref-dark-destructive-active);
+  --mk-color-selection: var(--mk-ref-dark-info);
+  --mk-color-selection-soft: var(--mk-ref-dark-action-soft);
+  --mk-color-status-success: var(--mk-ref-dark-success);
+  --mk-color-status-success-soft: var(--mk-ref-dark-success-soft);
+  --mk-color-favorite: var(--mk-ref-dark-favorite);
+  --mk-color-status-warning: var(--mk-ref-dark-warning);
+  --mk-color-status-warning-soft: var(--mk-ref-dark-warning-soft);
+  --mk-color-status-error: var(--mk-ref-dark-error);
+  --mk-color-status-error-soft: var(--mk-ref-dark-error-soft);
+  --mk-color-status-info: var(--mk-ref-dark-info);
+  --mk-color-status-info-soft: var(--mk-ref-dark-info-soft);
+  --mk-color-search-highlight: var(--mk-ref-dark-search-highlight);
+  --mk-color-text-on-search-highlight: var(--mk-ref-dark-text-on-search-highlight);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --mk-color-bg-app: var(--mk-ref-dark-bg-app);
+    --mk-color-bg-sidebar: var(--mk-ref-dark-bg-sidebar);
+    --mk-color-bg-workspace: var(--mk-ref-dark-bg-workspace);
+    --mk-color-bg-panel: var(--mk-ref-dark-bg-panel);
+    --mk-color-bg-control: var(--mk-ref-dark-bg-control);
+    --mk-color-bg-hover: var(--mk-ref-dark-bg-hover);
+    --mk-color-bg-selected: var(--mk-ref-dark-bg-selected);
+    --mk-color-bg-panel-head: var(--mk-ref-dark-bg-panel-head);
+    --mk-color-bg-glass: var(--mk-ref-dark-bg-glass);
+    --mk-color-bg-glass-strong: var(--mk-ref-dark-bg-glass-strong);
+    --mk-color-bg-table-head: var(--mk-ref-dark-bg-table-head);
+    --mk-color-bg-row-hover: var(--mk-ref-dark-bg-row-hover);
+    --mk-color-bg-overlay: var(--mk-ref-dark-bg-overlay);
+    --mk-color-text-primary: var(--mk-ref-dark-text-primary);
+    --mk-color-text-secondary: var(--mk-ref-dark-text-secondary);
+    --mk-color-text-tertiary: var(--mk-ref-dark-text-tertiary);
+    --mk-color-text-disabled: var(--mk-ref-dark-text-disabled);
+    --mk-color-text-on-action: var(--mk-ref-dark-text-on-action);
+    --mk-color-text-on-status: var(--mk-ref-dark-text-on-status);
+    --mk-color-text-link: var(--mk-ref-dark-info);
+    --mk-color-icon-primary: var(--mk-ref-dark-text-primary);
+    --mk-color-icon-secondary: var(--mk-ref-dark-text-secondary);
+    --mk-color-icon-disabled: var(--mk-ref-dark-text-disabled);
+    --mk-color-border-subtle: var(--mk-ref-dark-border-subtle);
+    --mk-color-border-default: var(--mk-ref-dark-border-default);
+    --mk-color-border-strong: var(--mk-ref-dark-border-strong);
+    --mk-color-border-interactive: var(--mk-ref-dark-border-interactive);
+    --mk-color-border-accent: var(--mk-ref-dark-border-accent);
+    --mk-color-border-focus: var(--mk-ref-dark-info);
+    --mk-color-action-primary: var(--mk-ref-dark-action-primary);
+    --mk-color-action-primary-hover: var(--mk-ref-dark-action-hover);
+    --mk-color-action-primary-active: var(--mk-ref-dark-action-active);
+    --mk-color-action-primary-soft: var(--mk-ref-dark-action-soft);
+    --mk-color-action-destructive: var(--mk-ref-dark-destructive);
+    --mk-color-action-destructive-hover: var(--mk-ref-dark-destructive-hover);
+    --mk-color-action-destructive-active: var(--mk-ref-dark-destructive-active);
+    --mk-color-selection: var(--mk-ref-dark-info);
+    --mk-color-selection-soft: var(--mk-ref-dark-action-soft);
+    --mk-color-status-success: var(--mk-ref-dark-success);
+    --mk-color-status-success-soft: var(--mk-ref-dark-success-soft);
+    --mk-color-favorite: var(--mk-ref-dark-favorite);
+    --mk-color-status-warning: var(--mk-ref-dark-warning);
+    --mk-color-status-warning-soft: var(--mk-ref-dark-warning-soft);
+    --mk-color-status-error: var(--mk-ref-dark-error);
+    --mk-color-status-error-soft: var(--mk-ref-dark-error-soft);
+    --mk-color-status-info: var(--mk-ref-dark-info);
+    --mk-color-status-info-soft: var(--mk-ref-dark-info-soft);
+    --mk-color-search-highlight: var(--mk-ref-dark-search-highlight);
+    --mk-color-text-on-search-highlight: var(--mk-ref-dark-text-on-search-highlight);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --mk-duration-fast: var(--mk-ref-duration-none);
+    --mk-duration-normal: var(--mk-ref-duration-none);
+    --mk-duration-slow: var(--mk-ref-duration-none);
+  }
+}

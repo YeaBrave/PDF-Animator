@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">PDF Animator favicon</title>
+  
+  <rect width="64" height="64" rx="14" fill="#B8EDC2"/>
+  <rect x="21" y="10" width="33" height="42" rx="4" fill="#DDD3BA"/>
+  <rect x="14" y="17" width="33" height="42" rx="4" fill="#F8F3E6"/>
+  <path d="M23 27 L23 49 L41 38 Z" fill="#364D46"/>
+  <rect x="21" y="53" width="20" height="4" rx="2" fill="#FFE14C"/>
+
+</svg>

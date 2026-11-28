@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible issue without sharing private documents.
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: App/source version, OS, architecture, GPU/driver if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include expected and actual behavior. Use a minimal non-sensitive sample.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I reviewed attachments for private documents, paths, and credentials.
+          required: true

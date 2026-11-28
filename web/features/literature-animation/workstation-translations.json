@@ -1,0 +1,1850 @@
+{
+  "Drag a mark to move · Shift to draw over it · Scroll to zoom · Middle-drag to pan": {
+    "ja": "注釈をドラッグして移動 · Shiftで重ね描き · スクロールで拡大 · 中ボタンで移動",
+    "de": "Markierung ziehen · Mit Umschalt darüber zeichnen · Scrollen zum Zoomen · Mitteltaste zum Verschieben",
+    "fr": "Glisser une annotation · Maj pour dessiner dessus · Molette pour zoomer · Bouton central pour déplacer",
+    "es": "Arrastra una marca · Mayús para dibujar encima · Rueda para ampliar · Botón central para desplazar"
+  },
+  "Mask color": {
+    "ja": "マスクの色",
+    "de": "Maskenfarbe",
+    "fr": "Couleur du masque",
+    "es": "Color de la máscara"
+  },
+  "Page mask": {
+    "ja": "全体マスク",
+    "de": "Globale Maske",
+    "fr": "Masque global",
+    "es": "Máscara global"
+  },
+  "No annotations on this page": {
+    "ja": "このページには注釈がありません",
+    "de": "Keine Markierungen auf dieser Seite",
+    "fr": "Aucune annotation sur cette page",
+    "es": "No hay anotaciones en esta página"
+  },
+  "Type size": {
+    "ja": "文字サイズ",
+    "de": "Schriftgröße",
+    "fr": "Taille du texte",
+    "es": "Tamaño del texto"
+  },
+  "Color": {
+    "ja": "色",
+    "de": "Farbe",
+    "fr": "Couleur",
+    "es": "Color"
+  },
+  "Outline": {
+    "ja": "縁取り",
+    "de": "Kontur",
+    "fr": "Contour",
+    "es": "Contorno"
+  },
+  "Stroke width": {
+    "ja": "線の太さ",
+    "de": "Konturstärke",
+    "fr": "Épaisseur du contour",
+    "es": "Grosor del contorno"
+  },
+  "Feather": {
+    "ja": "ぼかし",
+    "de": "Weiche Kante",
+    "fr": "Contour progressif",
+    "es": "Desvanecimiento"
+  },
+  "Adjust clip start": {
+    "ja": "クリップの開始を調整",
+    "de": "Clip-Anfang anpassen",
+    "fr": "Ajuster le début du clip",
+    "es": "Ajustar inicio del clip"
+  },
+  "Adjust clip end": {
+    "ja": "クリップの終了を調整",
+    "de": "Clip-Ende anpassen",
+    "fr": "Ajuster la fin du clip",
+    "es": "Ajustar fin del clip"
+  },
+  "Show file in folder": {
+    "ja": "保存先を開く",
+    "de": "Datei im Ordner anzeigen",
+    "fr": "Afficher dans le dossier",
+    "es": "Mostrar en la carpeta"
+  },
+  "Use the local workspace Save dialog on macOS or Windows.": {
+    "ja": "macOSまたはWindowsのローカル版で保存してください。",
+    "de": "Verwenden Sie den lokalen Speicherdialog unter macOS oder Windows.",
+    "fr": "Utilisez la fenêtre d’enregistrement locale sous macOS ou Windows.",
+    "es": "Usa el diálogo de guardado local de macOS o Windows."
+  },
+  "Import PDF/jpeg/png/svg/": {
+    "ja": "PDF / JPEG / PNG / SVG を読み込む",
+    "de": "PDF / JPEG / PNG / SVG importieren",
+    "fr": "Importer PDF / JPEG / PNG / SVG",
+    "es": "Importar PDF / JPEG / PNG / SVG"
+  },
+  "Box": {
+    "ja": "囲み枠",
+    "de": "Rahmen",
+    "fr": "Cadre",
+    "es": "Marco"
+  },
+  "Arrow": {
+    "ja": "矢印",
+    "de": "Pfeil",
+    "fr": "Flèche",
+    "es": "Flecha"
+  },
+  "Text": {
+    "ja": "文字",
+    "de": "Text",
+    "fr": "Texte",
+    "es": "Texto"
+  },
+  "Spotlight": {
+    "ja": "スポットライト",
+    "de": "Spotlight",
+    "fr": "Projecteur",
+    "es": "Foco"
+  },
+  "Number": {
+    "ja": "番号",
+    "de": "Nummer",
+    "fr": "Numéro",
+    "es": "Número"
+  },
+  "Text content": {
+    "ja": "文字内容",
+    "de": "Textinhalt",
+    "fr": "Contenu du texte",
+    "es": "Contenido del texto"
+  },
+  "Annotation tools": {
+    "ja": "注釈ツール",
+    "de": "Markierungswerkzeuge",
+    "fr": "Outils d’annotation",
+    "es": "Herramientas de anotación"
+  },
+  "Drag selected pages to reorder, or use Alt + arrow keys.": {
+    "ja": "選択したページをドラッグ、またはAlt＋矢印キーで並べ替えます。",
+    "de": "Ausgewählte Seiten ziehen oder mit Alt + Pfeiltasten umordnen.",
+    "fr": "Glissez les pages sélectionnées ou utilisez Alt + flèches pour les réordonner.",
+    "es": "Arrastra las páginas seleccionadas o usa Alt + flechas para reordenarlas."
+  },
+  "Draw with the left button · Wheel to zoom · Middle-drag to pan · Play or seek to return": {
+    "ja": "左ボタンで描画 · ホイールで拡大 · 中ボタンで移動 · 再生またはシークで戻る",
+    "de": "Links zeichnen · Scrollen zum Zoomen · Mitteltaste zum Verschieben · Wiedergabe oder Suche zum Zurückkehren",
+    "fr": "Bouton gauche pour dessiner · Molette pour zoomer · Bouton central pour déplacer · Lecture ou déplacement temporel pour revenir",
+    "es": "Dibuja con el botón izquierdo · Rueda para ampliar · Botón central para mover · Reproduce o desplaza el cabezal para volver"
+  },
+  "Scroll to zoom · Drag to pan · Pick a tool to annotate": {
+    "ja": "スクロールで拡大 · ドラッグで移動 · ツールを選択して注釈",
+    "de": "Scrollen zum Zoomen · Ziehen zum Verschieben · Werkzeug zum Markieren wählen",
+    "fr": "Molette pour zoomer · Glisser pour déplacer · Choisir un outil pour annoter",
+    "es": "Rueda para ampliar · Arrastra para desplazar · Elige una herramienta para anotar"
+  },
+  "Click a page in the library to zoom, pan, and annotate.": {
+    "ja": "左のページをクリックして拡大・移動・注釈を行います。",
+    "de": "Klicken Sie eine Seite an, um sie zu zoomen, zu verschieben und zu markieren.",
+    "fr": "Cliquez sur une page pour zoomer, la déplacer et l’annoter.",
+    "es": "Haz clic en una página para ampliarla, desplazarla y anotarla."
+  },
+  "Choose a standalone static SVG image.": {
+    "ja": "単独で表示できる静止SVGを選択してください。",
+    "de": "Wählen Sie eine eigenständige statische SVG-Datei.",
+    "fr": "Choisissez un fichier SVG statique autonome.",
+    "es": "Elige un SVG estático e independiente."
+  },
+  "Literature Motion": {
+    "ja": "文献モーション",
+    "de": "Dokumentanimation",
+    "fr": "Animation de documents",
+    "es": "Animación de documentos"
+  },
+  "Literature Motion Workspace": {
+    "ja": "文献モーション・ワークスペース",
+    "de": "Arbeitsbereich für Dokumentanimation",
+    "fr": "Atelier d’animation de documents",
+    "es": "Taller de animación de documentos"
+  },
+  "Literature page order": {
+    "ja": "文献のページ順",
+    "de": "Dokument-Seitenfolge",
+    "fr": "Ordre des pages du document",
+    "es": "Orden de páginas del documento"
+  },
+  "Page order": {
+    "ja": "ページ順",
+    "de": "Seitenfolge",
+    "fr": "Ordre des pages",
+    "es": "Orden de páginas"
+  },
+  "pages": {
+    "ja": "ページ",
+    "de": "Seiten",
+    "fr": "pages",
+    "es": "páginas"
+  },
+  "Language": {
+    "ja": "言語",
+    "de": "Sprache",
+    "fr": "Langue",
+    "es": "Idioma"
+  },
+  "Switch to English": {
+    "ja": "英語に切り替え",
+    "de": "Zu Englisch wechseln",
+    "fr": "Passer en anglais",
+    "es": "Cambiar a inglés"
+  },
+  "Switch to Chinese": {
+    "ja": "中国語に切り替え",
+    "de": "Zu Chinesisch wechseln",
+    "fr": "Passer en chinois",
+    "es": "Cambiar a chino"
+  },
+  "Light theme": {
+    "ja": "ライトテーマ",
+    "de": "Helles Design",
+    "fr": "Thème clair",
+    "es": "Tema claro"
+  },
+  "Switch to dark theme": {
+    "ja": "ダークテーマに切り替え",
+    "de": "Zum dunklen Design wechseln",
+    "fr": "Passer au thème sombre",
+    "es": "Cambiar al tema oscuro"
+  },
+  "Switch to light theme": {
+    "ja": "ライトテーマに切り替え",
+    "de": "Zum hellen Design wechseln",
+    "fr": "Passer au thème clair",
+    "es": "Cambiar al tema claro"
+  },
+  "Resize page-order panel": {
+    "ja": "ページ欄の幅を変更",
+    "de": "Seitenbereich skalieren",
+    "fr": "Redimensionner le panneau des pages",
+    "es": "Cambiar ancho del panel de páginas"
+  },
+  "Resize parameters panel": {
+    "ja": "設定欄の幅を変更",
+    "de": "Einstellungsbereich skalieren",
+    "fr": "Redimensionner le panneau des paramètres",
+    "es": "Cambiar ancho del panel de parámetros"
+  },
+  "Resize timeline": {
+    "ja": "タイムラインのサイズを変更",
+    "de": "Zeitleiste skalieren",
+    "fr": "Redimensionner la chronologie",
+    "es": "Cambiar tamaño de la línea de tiempo"
+  },
+  "Import document": {
+    "ja": "文献を読み込む",
+    "de": "Dokument importieren",
+    "fr": "Importer un document",
+    "es": "Importar documento"
+  },
+  "Import image sequence": {
+    "ja": "画像列を読み込む",
+    "de": "Bildfolge importieren",
+    "fr": "Importer une séquence d’images",
+    "es": "Importar secuencia de imágenes"
+  },
+  "Thumbnail zoom": {
+    "ja": "サムネイルのサイズ",
+    "de": "Vorschaubildgröße",
+    "fr": "Taille des miniatures",
+    "es": "Tamaño de miniaturas"
+  },
+  "Import a PDF or image sequence to view and arrange its pages here.": {
+    "ja": "PDFまたは画像を読み込み、ここでページを並べ替えます。",
+    "de": "PDF oder Bilder importieren, um die Seiten hier anzuordnen.",
+    "fr": "Importez un PDF ou des images pour organiser leurs pages ici.",
+    "es": "Importa un PDF o imágenes para organizar aquí sus páginas."
+  },
+  "Stack order": {
+    "ja": "積層順",
+    "de": "Stapelreihenfolge",
+    "fr": "Ordre d’empilement",
+    "es": "Orden de apilado"
+  },
+  "Contains annotations": {
+    "ja": "注釈あり",
+    "de": "Mit Markierungen",
+    "fr": "Contient des annotations",
+    "es": "Contiene anotaciones"
+  },
+  "Previous group": {
+    "ja": "前のグループ",
+    "de": "Vorherige Gruppe",
+    "fr": "Groupe précédent",
+    "es": "Grupo anterior"
+  },
+  "Next group": {
+    "ja": "次のグループ",
+    "de": "Nächste Gruppe",
+    "fr": "Groupe suivant",
+    "es": "Grupo siguiente"
+  },
+  "Literature canvas and timeline": {
+    "ja": "文献キャンバスとタイムライン",
+    "de": "Dokumentfläche und Zeitleiste",
+    "fr": "Zone du document et chronologie",
+    "es": "Lienzo del documento y línea de tiempo"
+  },
+  "Literature annotation tools": {
+    "ja": "文献注釈ツール",
+    "de": "Dokument-Markierungswerkzeuge",
+    "fr": "Outils d’annotation du document",
+    "es": "Herramientas de anotación del documento"
+  },
+  "Preview": {
+    "ja": "プレビュー",
+    "de": "Vorschau",
+    "fr": "Aperçu",
+    "es": "Vista previa"
+  },
+  "Highlight": {
+    "ja": "ハイライト",
+    "de": "Hervorhebung",
+    "fr": "Surlignage",
+    "es": "Resaltado"
+  },
+  "Underline": {
+    "ja": "下線",
+    "de": "Unterstreichung",
+    "fr": "Soulignement",
+    "es": "Subrayado"
+  },
+  "Back to timeline": {
+    "ja": "編排に戻る",
+    "de": "Zur Sequenz zurück",
+    "fr": "Revenir au montage",
+    "es": "Volver al montaje"
+  },
+  "Aspect ratio": {
+    "ja": "画面比率",
+    "de": "Bildformat",
+    "fr": "Format d’image",
+    "es": "Relación de aspecto"
+  },
+  "Output": {
+    "ja": "出力",
+    "de": "Ausgabe",
+    "fr": "Sortie",
+    "es": "Salida"
+  },
+  "Not in stack": {
+    "ja": "積層順に未登録",
+    "de": "Nicht im Stapel",
+    "fr": "Hors de l’empilement",
+    "es": "Fuera del apilado"
+  },
+  "Reading document…": {
+    "ja": "文献を読み込み中…",
+    "de": "Dokument wird gelesen…",
+    "fr": "Lecture du document…",
+    "es": "Leyendo documento…"
+  },
+  "Draft not restored": {
+    "ja": "下書き未復元",
+    "de": "Entwurf nicht wiederhergestellt",
+    "fr": "Brouillon non restauré",
+    "es": "Borrador no restaurado"
+  },
+  "No source imported": {
+    "ja": "素材がありません",
+    "de": "Keine Quelle importiert",
+    "fr": "Aucune source importée",
+    "es": "No se ha importado material"
+  },
+  "The original draft was kept. Reload it before editing.": {
+    "ja": "元の下書きは保持されています。再読み込みしてください。",
+    "de": "Der ursprüngliche Entwurf wurde erhalten. Laden Sie ihn erneut.",
+    "fr": "Le brouillon d’origine a été conservé. Rechargez-le avant de le modifier.",
+    "es": "Se conservó el borrador original. Vuelve a cargarlo antes de editar."
+  },
+  "Import a document or image sequence from the Page order panel to start.": {
+    "ja": "ページ順欄から文献や画像を読み込んで開始します。",
+    "de": "Importieren Sie zunächst Dokumente oder Bilder im Seitenbereich.",
+    "fr": "Importez des documents ou des images depuis le panneau des pages pour commencer.",
+    "es": "Importa documentos o imágenes desde el panel de páginas para empezar."
+  },
+  "Reload draft": {
+    "ja": "下書きを再読込",
+    "de": "Entwurf neu laden",
+    "fr": "Recharger le brouillon",
+    "es": "Volver a cargar el borrador"
+  },
+  "First frame": {
+    "ja": "先頭フレーム",
+    "de": "Erstes Bild",
+    "fr": "Première image",
+    "es": "Primer fotograma"
+  },
+  "Pause": {
+    "ja": "一時停止",
+    "de": "Pause",
+    "fr": "Pause",
+    "es": "Pausar"
+  },
+  "Play": {
+    "ja": "再生",
+    "de": "Wiedergabe",
+    "fr": "Lecture",
+    "es": "Reproducir"
+  },
+  "sec": {
+    "ja": "秒",
+    "de": "Sek.",
+    "fr": "s",
+    "es": "s"
+  },
+  "frames": {
+    "ja": "フレーム",
+    "de": "Bilder",
+    "fr": "images",
+    "es": "fotogramas"
+  },
+  "Shot timeline": {
+    "ja": "ショットのタイムライン",
+    "de": "Kamera-Zeitleiste",
+    "fr": "Chronologie des plans",
+    "es": "Línea de tiempo de planos"
+  },
+  "Focus shot timeline": {
+    "ja": "フォーカスのタイムライン",
+    "de": "Fokus-Zeitleiste",
+    "fr": "Chronologie des plans rapprochés",
+    "es": "Línea de tiempo de enfoques"
+  },
+  "Click or drag the ruler to move the playhead": {
+    "ja": "目盛りをクリックまたはドラッグして再生位置を変更",
+    "de": "Lineal anklicken oder ziehen, um die Abspielposition zu ändern",
+    "fr": "Cliquez ou glissez sur la règle pour déplacer la tête de lecture",
+    "es": "Haz clic o arrastra en la regla para mover el cabezal"
+  },
+  "Playhead position": {
+    "ja": "再生位置",
+    "de": "Abspielposition",
+    "fr": "Position de lecture",
+    "es": "Posición del cabezal"
+  },
+  "Document stack entrance": {
+    "ja": "文献スタックの入場",
+    "de": "Dokumentstapel-Eintritt",
+    "fr": "Entrée de l’empilement",
+    "es": "Entrada del apilado"
+  },
+  "Exit": {
+    "ja": "退場",
+    "de": "Ausgang",
+    "fr": "Sortie",
+    "es": "Salida"
+  },
+  "Export task": {
+    "ja": "書き出しタスク",
+    "de": "Exportauftrag",
+    "fr": "Tâche d’exportation",
+    "es": "Tarea de exportación"
+  },
+  "You can keep editing while the video exports in the background.": {
+    "ja": "バックグラウンド書き出し中も編集できます。",
+    "de": "Während des Exports im Hintergrund können Sie weiterarbeiten.",
+    "fr": "Vous pouvez continuer à modifier pendant l’exportation en arrière-plan.",
+    "es": "Puedes seguir editando mientras se exporta el vídeo en segundo plano."
+  },
+  "The video rendered but could not be saved. Recovery files were kept. Check the disk and try again.": {
+    "ja": "生成済み動画の保存に失敗しました。復元ファイルは保持されています。ディスクを確認して再試行してください。",
+    "de": "Das Video wurde gerendert, aber nicht gespeichert. Wiederherstellungsdateien bleiben erhalten. Datenträger prüfen und erneut versuchen.",
+    "fr": "La vidéo a été rendue mais pas enregistrée. Les fichiers de récupération sont conservés. Vérifiez le disque et réessayez.",
+    "es": "El vídeo se generó, pero no se guardó. Se conservaron los archivos de recuperación. Revisa el disco y vuelve a intentarlo."
+  },
+  "Stopping…": {
+    "ja": "停止中…",
+    "de": "Wird angehalten…",
+    "fr": "Arrêt…",
+    "es": "Deteniendo…"
+  },
+  "Cancel export": {
+    "ja": "書き出しをキャンセル",
+    "de": "Export abbrechen",
+    "fr": "Annuler l’exportation",
+    "es": "Cancelar exportación"
+  },
+  "Download started": {
+    "ja": "ダウンロード開始",
+    "de": "Download gestartet",
+    "fr": "Téléchargement démarré",
+    "es": "Descarga iniciada"
+  },
+  "Video saved": {
+    "ja": "動画を保存しました",
+    "de": "Video gespeichert",
+    "fr": "Vidéo enregistrée",
+    "es": "Vídeo guardado"
+  },
+  "Save video": {
+    "ja": "動画を保存",
+    "de": "Video speichern",
+    "fr": "Enregistrer la vidéo",
+    "es": "Guardar vídeo"
+  },
+  "Show rendered file in Finder": {
+    "ja": "生成ファイルをFinderで表示",
+    "de": "Ergebnis im Finder anzeigen",
+    "fr": "Afficher la vidéo dans le Finder",
+    "es": "Mostrar el resultado en Finder"
+  },
+  "Saved to:": {
+    "ja": "保存先：",
+    "de": "Gespeichert unter:",
+    "fr": "Enregistré dans :",
+    "es": "Guardado en:"
+  },
+  "Literature controls": {
+    "ja": "文献の設定",
+    "de": "Dokumenteinstellungen",
+    "fr": "Paramètres du document",
+    "es": "Ajustes del documento"
+  },
+  "Controls": {
+    "ja": "設定",
+    "de": "Einstellungen",
+    "fr": "Paramètres",
+    "es": "Ajustes"
+  },
+  "Camera preset": {
+    "ja": "カメラプリセット",
+    "de": "Kameravorgabe",
+    "fr": "Mouvement prédéfini",
+    "es": "Movimiento de cámara"
+  },
+  "Page annotations": {
+    "ja": "ページの注釈",
+    "de": "Seitenmarkierungen",
+    "fr": "Annotations de la page",
+    "es": "Anotaciones de la página"
+  },
+  "No annotations yet. Use Highlight or Underline above the canvas.": {
+    "ja": "注釈はありません。上のハイライトや下線ツールを使います。",
+    "de": "Noch keine Markierungen. Verwenden Sie die Werkzeuge oberhalb der Fläche.",
+    "fr": "Aucune annotation. Utilisez les outils au-dessus de la zone de travail.",
+    "es": "No hay anotaciones. Usa las herramientas sobre el lienzo."
+  },
+  "Delete": {
+    "ja": "削除",
+    "de": "Löschen",
+    "fr": "Supprimer",
+    "es": "Eliminar"
+  },
+  "Annotation style": {
+    "ja": "注釈スタイル",
+    "de": "Markierungsstil",
+    "fr": "Style d’annotation",
+    "es": "Estilo de anotación"
+  },
+  "Opacity and weight": {
+    "ja": "不透明度と太さ",
+    "de": "Deckkraft und Stärke",
+    "fr": "Opacité et épaisseur",
+    "es": "Opacidad y grosor"
+  },
+  "Opacity": {
+    "ja": "不透明度",
+    "de": "Deckkraft",
+    "fr": "Opacité",
+    "es": "Opacidad"
+  },
+  "Annotation opacity": {
+    "ja": "注釈の不透明度",
+    "de": "Markierungsdeckkraft",
+    "fr": "Opacité de l’annotation",
+    "es": "Opacidad de la anotación"
+  },
+  "Line weight": {
+    "ja": "線の太さ",
+    "de": "Linienstärke",
+    "fr": "Épaisseur du trait",
+    "es": "Grosor de línea"
+  },
+  "Underline weight": {
+    "ja": "下線の太さ",
+    "de": "Unterstreichungsstärke",
+    "fr": "Épaisseur du soulignement",
+    "es": "Grosor del subrayado"
+  },
+  "Drag edges to retime · Move clips to reorder · Magnetic snap": {
+    "ja": "端をドラッグして長さ変更 · クリップを並べ替え · 自動吸着",
+    "de": "Kanten ziehen: Dauer · Clips verschieben: Reihenfolge · Magnetisches Einrasten",
+    "fr": "Glisser les bords : durée · Déplacer les clips : ordre · Alignement magnétique",
+    "es": "Arrastra bordes: duración · Mueve clips: orden · Ajuste magnético"
+  },
+  "Page lift": {
+    "ja": "ページ移動",
+    "de": "Kamerafahrt",
+    "fr": "Mouvement",
+    "es": "Movimiento"
+  },
+  "Shot duration": {
+    "ja": "ショット時間",
+    "de": "Shot-Dauer",
+    "fr": "Durée du plan",
+    "es": "Duración del plano"
+  },
+  "Hold": {
+    "ja": "静止",
+    "de": "Halten",
+    "fr": "Maintien",
+    "es": "Pausa"
+  },
+  "Video quality": {
+    "ja": "動画品質",
+    "de": "Videoqualität",
+    "fr": "Qualité vidéo",
+    "es": "Calidad de vídeo"
+  },
+  "Export background": {
+    "ja": "書き出し背景",
+    "de": "Exporthintergrund",
+    "fr": "Arrière-plan exporté",
+    "es": "Fondo de exportación"
+  },
+  "Dark": {
+    "ja": "暗色",
+    "de": "Dunkel",
+    "fr": "Sombre",
+    "es": "Oscuro"
+  },
+  "Light": {
+    "ja": "明色",
+    "de": "Hell",
+    "fr": "Clair",
+    "es": "Claro"
+  },
+  "Alpha channel (MOV · ProRes 4444)": {
+    "ja": "アルファ付き（MOV · ProRes 4444）",
+    "de": "Alphakanal (MOV · ProRes 4444)",
+    "fr": "Canal alpha (MOV · ProRes 4444)",
+    "es": "Canal alfa (MOV · ProRes 4444)"
+  },
+  "MOV · ProRes 4444 · Alpha": {
+    "ja": "MOV · ProRes 4444 · アルファ",
+    "de": "MOV · ProRes 4444 · Alpha",
+    "fr": "MOV · ProRes 4444 · Alpha",
+    "es": "MOV · ProRes 4444 · Alfa"
+  },
+  "Export video": {
+    "ja": "動画を書き出す",
+    "de": "Video exportieren",
+    "fr": "Exporter la vidéo",
+    "es": "Exportar vídeo"
+  },
+  "Choosing save location…": {
+    "ja": "保存先を選択中…",
+    "de": "Speicherort wird gewählt…",
+    "fr": "Choix de l’emplacement…",
+    "es": "Eligiendo ubicación…"
+  },
+  "Check again": {
+    "ja": "再確認",
+    "de": "Erneut prüfen",
+    "fr": "Vérifier à nouveau",
+    "es": "Volver a comprobar"
+  },
+  "The render environment is not ready. Check its dependencies and retry.": {
+    "ja": "描画環境が準備されていません。依存関係を確認してください。",
+    "de": "Die Renderumgebung ist nicht bereit. Abhängigkeiten prüfen und erneut versuchen.",
+    "fr": "L’environnement de rendu n’est pas prêt. Vérifiez ses dépendances.",
+    "es": "El entorno de renderizado no está listo. Revisa las dependencias."
+  },
+  "Remove this page and its focus shots?": {
+    "ja": "このページと関連ショットを削除しますか？",
+    "de": "Diese Seite und ihre Fokus-Shots entfernen?",
+    "fr": "Supprimer cette page et ses plans associés ?",
+    "es": "¿Eliminar esta página y sus planos asociados?"
+  },
+  "Remove page": {
+    "ja": "ページを削除",
+    "de": "Seite entfernen",
+    "fr": "Supprimer la page",
+    "es": "Eliminar página"
+  },
+  "Keep": {
+    "ja": "保持",
+    "de": "Behalten",
+    "fr": "Conserver",
+    "es": "Conservar"
+  },
+  "Draft not saved": {
+    "ja": "下書き未保存",
+    "de": "Entwurf nicht gespeichert",
+    "fr": "Brouillon non enregistré",
+    "es": "Borrador sin guardar"
+  },
+  "Leave": {
+    "ja": "離れる",
+    "de": "Verlassen",
+    "fr": "Quitter",
+    "es": "Salir"
+  },
+  "Keep editing": {
+    "ja": "編集を続ける",
+    "de": "Weiter bearbeiten",
+    "fr": "Continuer la modification",
+    "es": "Seguir editando"
+  },
+  "The original project was not overwritten. Leaving will discard unsaved changes.": {
+    "ja": "元のプロジェクトは上書きされていません。離れると未保存の変更は失われます。",
+    "de": "Das Original wurde nicht überschrieben. Beim Verlassen gehen ungespeicherte Änderungen verloren.",
+    "fr": "Le projet d’origine n’a pas été écrasé. Quitter supprimera les modifications non enregistrées.",
+    "es": "El proyecto original no se sobrescribió. Al salir perderás los cambios sin guardar."
+  },
+  "Import a source to choose camera motion and edit annotations.": {
+    "ja": "素材を読み込むと、カメラと注釈を編集できます。",
+    "de": "Importieren Sie eine Quelle, um Kamerafahrten und Markierungen zu bearbeiten.",
+    "fr": "Importez une source pour régler les mouvements et les annotations.",
+    "es": "Importa material para ajustar la cámara y las anotaciones."
+  },
+  "Annotate full page": {
+    "ja": "ページ全体に注釈",
+    "de": "Ganze Seite markieren",
+    "fr": "Annoter la page entière",
+    "es": "Anotar página completa"
+  },
+  "Underline source page": {
+    "ja": "原文に下線",
+    "de": "Quellseite unterstreichen",
+    "fr": "Souligner la page source",
+    "es": "Subrayar página original"
+  },
+  "Scroll to zoom, middle-drag to pan, left-drag to highlight, Home to fit, Escape to return": {
+    "ja": "スクロールで拡大、中ボタンで移動、左ボタンでハイライト、Homeで全体表示、Escで戻る",
+    "de": "Scrollen: Zoom; Mitteltaste: Verschieben; links ziehen: Hervorheben; Pos1: Einpassen; Esc: Zurück",
+    "fr": "Molette : zoom ; bouton central : déplacement ; glisser à gauche : surlignage ; Début : ajuster ; Échap : retour",
+    "es": "Rueda: zoom; botón central: mover; arrastre izquierdo: resaltar; Inicio: encajar; Esc: volver"
+  },
+  "Scroll to zoom, middle-drag to pan, left-drag to underline, Home to fit, Escape to return": {
+    "ja": "スクロールで拡大、中ボタンで移動、左ボタンで下線、Homeで全体表示、Escで戻る",
+    "de": "Scrollen: Zoom; Mitteltaste: Verschieben; links ziehen: Unterstreichen; Pos1: Einpassen; Esc: Zurück",
+    "fr": "Molette : zoom ; bouton central : déplacement ; glisser à gauche : soulignement ; Début : ajuster ; Échap : retour",
+    "es": "Rueda: zoom; botón central: mover; arrastre izquierdo: subrayar; Inicio: encajar; Esc: volver"
+  },
+  "Left-drag to highlight · Scroll to zoom · Middle-drag to pan · Esc to return": {
+    "ja": "左ドラッグでハイライト · スクロールで拡大 · 中ボタンで移動 · Escで戻る",
+    "de": "Links ziehen: Hervorheben · Scrollen: Zoom · Mitteltaste: Verschieben · Esc: Zurück",
+    "fr": "Glisser à gauche : surlignage · Molette : zoom · Bouton central : déplacement · Échap : retour",
+    "es": "Arrastre izquierdo: resaltar · Rueda: zoom · Botón central: mover · Esc: volver"
+  },
+  "Left-drag to underline · Scroll to zoom · Middle-drag to pan · Esc to return": {
+    "ja": "左ドラッグで下線 · スクロールで拡大 · 中ボタンで移動 · Escで戻る",
+    "de": "Links ziehen: Unterstreichen · Scrollen: Zoom · Mitteltaste: Verschieben · Esc: Zurück",
+    "fr": "Glisser à gauche : soulignement · Molette : zoom · Bouton central : déplacement · Échap : retour",
+    "es": "Arrastre izquierdo: subrayar · Rueda: zoom · Botón central: mover · Esc: volver"
+  },
+  "Next": {
+    "ja": "次へ",
+    "de": "Weiter",
+    "fr": "Suivant",
+    "es": "Siguiente"
+  },
+  "Selected": {
+    "ja": "選択中",
+    "de": "Ausgewählt",
+    "fr": "Sélectionné",
+    "es": "Seleccionado"
+  },
+  "Reading draft…": {
+    "ja": "下書きを読み込み中…",
+    "de": "Entwurf wird geladen…",
+    "fr": "Lecture du brouillon…",
+    "es": "Leyendo borrador…"
+  },
+  "Waiting to export": {
+    "ja": "書き出し待機中",
+    "de": "Wartet auf Export",
+    "fr": "En attente d’exportation",
+    "es": "Esperando exportación"
+  },
+  "Saving…": {
+    "ja": "保存中…",
+    "de": "Wird gespeichert…",
+    "fr": "Enregistrement…",
+    "es": "Guardando…"
+  },
+  "Draft saved": {
+    "ja": "下書き保存済み",
+    "de": "Entwurf gespeichert",
+    "fr": "Brouillon enregistré",
+    "es": "Borrador guardado"
+  },
+  "Save failed; the original record was kept": {
+    "ja": "保存失敗・元の記録は保持",
+    "de": "Speichern fehlgeschlagen; Original erhalten",
+    "fr": "Échec de l’enregistrement ; original conservé",
+    "es": "Error al guardar; se conservó el original"
+  },
+  "Unsaved changes…": {
+    "ja": "未保存の変更…",
+    "de": "Ungespeicherte Änderungen…",
+    "fr": "Modifications non enregistrées…",
+    "es": "Cambios sin guardar…"
+  },
+  "Draft restored": {
+    "ja": "下書きを復元しました",
+    "de": "Entwurf wiederhergestellt",
+    "fr": "Brouillon restauré",
+    "es": "Borrador restaurado"
+  },
+  "Waiting for a document": {
+    "ja": "文献の読み込み待ち",
+    "de": "Wartet auf ein Dokument",
+    "fr": "En attente d’un document",
+    "es": "Esperando documento"
+  },
+  "Draft not restored; the original record was kept": {
+    "ja": "下書き未復元・元の記録は保持",
+    "de": "Entwurf nicht geladen; Original erhalten",
+    "fr": "Brouillon non restauré ; original conservé",
+    "es": "Borrador no restaurado; original conservado"
+  },
+  "Keep at least one page.": {
+    "ja": "少なくとも1ページを残してください。",
+    "de": "Mindestens eine Seite behalten.",
+    "fr": "Conservez au moins une page.",
+    "es": "Conserva al menos una página."
+  },
+  "The source is not ready.": {
+    "ja": "素材が準備されていません。",
+    "de": "Die Quelle ist noch nicht bereit.",
+    "fr": "La source n’est pas prête.",
+    "es": "El material no está listo."
+  },
+  "Import a document first.": {
+    "ja": "先に文献を読み込んでください。",
+    "de": "Importieren Sie zuerst ein Dokument.",
+    "fr": "Importez d’abord un document.",
+    "es": "Importa primero un documento."
+  },
+  "Wait for the current read, submission, or save to finish before leaving.": {
+    "ja": "読み込み・送信・保存が完了するまでお待ちください。",
+    "de": "Warten Sie, bis Lesen, Übertragen oder Speichern abgeschlossen ist.",
+    "fr": "Attendez la fin de la lecture, de l’envoi ou de l’enregistrement.",
+    "es": "Espera a que termine la lectura, el envío o el guardado."
+  },
+  "Document imported. Pages stack in selection order; only annotated pages get focus shots.": {
+    "ja": "読み込み完了。選択順に積層し、注釈したページにフォーカスショットを作成します。",
+    "de": "Importiert. Seiten werden in Auswahlreihenfolge gestapelt; markierte Seiten erhalten Fokus-Shots.",
+    "fr": "Document importé. L’empilement suit la sélection ; les pages annotées reçoivent des plans rapprochés.",
+    "es": "Documento importado. Se apila por orden de selección; las páginas anotadas reciben planos de enfoque."
+  },
+  "Stack reveal": {
+    "ja": "積層をめくる",
+    "de": "Stapel aufdecken",
+    "fr": "Révélation de l’empilement",
+    "es": "Revelar apilado"
+  },
+  "Left statute stack · Top clauses": {
+    "ja": "左積層 · 上部の条項",
+    "de": "Linker Stapel · Obere Absätze",
+    "fr": "Pile gauche · Clauses supérieures",
+    "es": "Pila izquierda · Cláusulas superiores"
+  },
+  "Right statute stack · Rotating reveal": {
+    "ja": "右積層 · 回転めくり",
+    "de": "Rechter Stapel · Rotierende Enthüllung",
+    "fr": "Pile droite · Révélation rotative",
+    "es": "Pila derecha · Revelado giratorio"
+  },
+  "Left statute stack · Lower focus": {
+    "ja": "左積層 · 下段フォーカス",
+    "de": "Linker Stapel · Unterer Fokus",
+    "fr": "Pile gauche · Focus inférieur",
+    "es": "Pila izquierda · Enfoque inferior"
+  },
+  "Document wall · Diagonal sequence": {
+    "ja": "資料壁 · 斜め連続",
+    "de": "Dokumentwand · Diagonale Folge",
+    "fr": "Mur de documents · Séquence diagonale",
+    "es": "Muro documental · Secuencia diagonal"
+  },
+  "Manual · Horizontal scan": {
+    "ja": "マニュアル · 横方向走査",
+    "de": "Handbuch · Horizontaler Schwenk",
+    "fr": "Manuel · Balayage horizontal",
+    "es": "Manual · Barrido horizontal"
+  },
+  "Narrow article · Figure entry": {
+    "ja": "細列論文 · 図表へ移動",
+    "de": "Schmaler Artikel · Abbildung einblenden",
+    "fr": "Article étroit · Entrée de figure",
+    "es": "Artículo estrecho · Entrada de figura"
+  },
+  "Medical records · Four-edge spread": {
+    "ja": "記録資料 · 四辺展開",
+    "de": "Akten · Vierseitige Anordnung",
+    "fr": "Dossiers · Déploiement sur quatre côtés",
+    "es": "Expedientes · Despliegue a cuatro lados"
+  },
+  "Patent scatter · Uncover": {
+    "ja": "特許の散開 · めくり表示",
+    "de": "Patentstreuung · Aufdecken",
+    "fr": "Brevets dispersés · Découverte",
+    "es": "Patentes dispersas · Descubrir"
+  },
+  "Manual collage · Paragraph push-in": {
+    "ja": "マニュアルコラージュ · 段落へ接近",
+    "de": "Handbuch-Collage · Absatz vergrößern",
+    "fr": "Collage de manuel · Zoom sur paragraphe",
+    "es": "Collage de manual · Acercamiento al párrafo"
+  },
+  "Horizontal spread · Figure close-up": {
+    "ja": "横方向展開 · 図表の特写",
+    "de": "Horizontale Reihe · Abbildungsnahaufnahme",
+    "fr": "Déploiement horizontal · Gros plan de figure",
+    "es": "Despliegue horizontal · Primer plano de figura"
+  },
+  "Journal array · Central image": {
+    "ja": "誌面配列 · 中央画像",
+    "de": "Zeitschriftenraster · Zentrales Bild",
+    "fr": "Grille de revue · Image centrale",
+    "es": "Matriz de revista · Imagen central"
+  },
+  "Method stack · Rotating exit": {
+    "ja": "手順積層 · 回転退場",
+    "de": "Methodenstapel · Rotierender Ausgang",
+    "fr": "Pile de méthodes · Sortie rotative",
+    "es": "Pila de métodos · Salida giratoria"
+  },
+  "The canvas could not initialize. Close the annotation tool and retry.": {
+    "ja": "キャンバスを初期化できません。注釈ツールを閉じて再試行してください。",
+    "de": "Zeichenfläche konnte nicht initialisiert werden. Werkzeug schließen und erneut versuchen.",
+    "fr": "La zone de travail n’a pas pu démarrer. Fermez l’outil et réessayez.",
+    "es": "No se pudo iniciar el lienzo. Cierra la herramienta y vuelve a intentarlo."
+  },
+  "The page could not be read. Close the annotation tool and retry.": {
+    "ja": "ページを読み込めません。注釈ツールを閉じて再試行してください。",
+    "de": "Seite konnte nicht gelesen werden. Werkzeug schließen und erneut versuchen.",
+    "fr": "La page n’a pas pu être lue. Fermez l’outil et réessayez.",
+    "es": "No se pudo leer la página. Cierra la herramienta y vuelve a intentarlo."
+  },
+  "Focus shots must follow the entry stack order.": {
+    "ja": "フォーカスショットは積層順に従う必要があります。",
+    "de": "Fokus-Shots müssen der Stapelreihenfolge folgen.",
+    "fr": "Les plans rapprochés doivent suivre l’ordre d’empilement.",
+    "es": "Los planos de enfoque deben seguir el orden de apilado."
+  },
+  "The PDF contains no usable pages.": {
+    "ja": "PDFに使用可能なページがありません。",
+    "de": "Die PDF enthält keine nutzbaren Seiten.",
+    "fr": "Le PDF ne contient aucune page utilisable.",
+    "es": "El PDF no contiene páginas utilizables."
+  },
+  "Could not read the PDF. Select the file again.": {
+    "ja": "PDFを読み込めません。再選択してください。",
+    "de": "PDF konnte nicht gelesen werden. Erneut auswählen.",
+    "fr": "Le PDF n’a pas pu être lu. Sélectionnez-le à nouveau.",
+    "es": "No se pudo leer el PDF. Selecciónalo de nuevo."
+  },
+  "The PDF took too long to read. Re-export it or split it into smaller files.": {
+    "ja": "PDFの読み込みがタイムアウトしました。再書き出しまたは分割してください。",
+    "de": "PDF-Lesen dauerte zu lange. Neu exportieren oder in kleinere Dateien aufteilen.",
+    "fr": "La lecture du PDF a expiré. Réexportez-le ou divisez-le en fichiers plus petits.",
+    "es": "Se agotó el tiempo de lectura del PDF. Expórtalo de nuevo o divídelo."
+  },
+  "This PDF requires a password. Export an unlocked copy first.": {
+    "ja": "パスワード付きPDFです。保護を解除したコピーを書き出してください。",
+    "de": "Diese PDF ist passwortgeschützt. Zuerst eine ungeschützte Kopie exportieren.",
+    "fr": "Ce PDF est protégé par mot de passe. Exportez une copie déverrouillée.",
+    "es": "Este PDF requiere contraseña. Exporta primero una copia desbloqueada."
+  },
+  "The PDF is damaged or unsupported. Re-export it and upload again.": {
+    "ja": "PDFが破損しているか非対応です。再書き出ししてください。",
+    "de": "PDF beschädigt oder nicht unterstützt. Neu exportieren und erneut importieren.",
+    "fr": "Le PDF est endommagé ou non pris en charge. Réexportez-le et réimportez-le.",
+    "es": "El PDF está dañado o no es compatible. Expórtalo e impórtalo de nuevo."
+  },
+  "The PDF must contain between 1 and 300 pages.": {
+    "ja": "PDFは1～300ページである必要があります。",
+    "de": "Die PDF muss 1 bis 300 Seiten enthalten.",
+    "fr": "Le PDF doit contenir entre 1 et 300 pages.",
+    "es": "El PDF debe contener entre 1 y 300 páginas."
+  },
+  "Select a valid PDF.": {
+    "ja": "有効なPDFを選択してください。",
+    "de": "Eine gültige PDF auswählen.",
+    "fr": "Sélectionnez un PDF valide.",
+    "es": "Selecciona un PDF válido."
+  },
+  "Reading PDF": {
+    "ja": "PDFを読み込み中",
+    "de": "PDF wird gelesen",
+    "fr": "Lecture du PDF",
+    "es": "Leyendo PDF"
+  },
+  "The image is invalid or exceeds 40 megapixels. Resize it and retry.": {
+    "ja": "画像が無効、または4000万画素を超えています。縮小して再試行してください。",
+    "de": "Bild ungültig oder größer als 40 Megapixel. Verkleinern und erneut versuchen.",
+    "fr": "Image non valide ou supérieure à 40 mégapixels. Réduisez-la et réessayez.",
+    "es": "Imagen no válida o mayor de 40 megapíxeles. Redúcela y vuelve a intentarlo."
+  },
+  "The image sequence exceeds 3 GB. Reduce its total file size and retry.": {
+    "ja": "画像列が3GBを超えています。合計サイズを減らしてください。",
+    "de": "Bildfolge größer als 3 GB. Gesamtdateigröße verringern.",
+    "fr": "La séquence dépasse 3 Go. Réduisez sa taille totale.",
+    "es": "La secuencia supera los 3 GB. Reduce el tamaño total."
+  },
+  "The image canvas could not initialize.": {
+    "ja": "画像キャンバスを初期化できません。",
+    "de": "Bildfläche konnte nicht initialisiert werden.",
+    "fr": "La zone d’image n’a pas pu démarrer.",
+    "es": "No se pudo iniciar el lienzo de imagen."
+  },
+  "Reading the image timed out. Select the file again.": {
+    "ja": "画像の読み込みがタイムアウトしました。再選択してください。",
+    "de": "Bildlesen dauerte zu lange. Datei erneut auswählen.",
+    "fr": "La lecture de l’image a expiré. Sélectionnez-la à nouveau.",
+    "es": "Se agotó el tiempo de lectura de imagen. Selecciónala de nuevo."
+  },
+  "The previous render is no longer at its original location. Export again.": {
+    "ja": "前回の動画が元の場所にありません。再書き出ししてください。",
+    "de": "Vorheriges Video nicht mehr am ursprünglichen Ort. Erneut exportieren.",
+    "fr": "La vidéo précédente n’est plus à son emplacement. Exportez à nouveau.",
+    "es": "El vídeo anterior ya no está en su ubicación. Expórtalo de nuevo."
+  },
+  "The last render was interrupted. Export again.": {
+    "ja": "前回の書き出しが中断されました。再実行してください。",
+    "de": "Der letzte Export wurde unterbrochen. Erneut exportieren.",
+    "fr": "Le dernier rendu a été interrompu. Exportez à nouveau.",
+    "es": "La última exportación se interrumpió. Expórtala de nuevo."
+  },
+  "The last render record is damaged. The original file was kept.": {
+    "ja": "前回の出力記録が破損しています。元ファイルは保持されています。",
+    "de": "Letzter Exportdatensatz beschädigt. Originaldatei erhalten.",
+    "fr": "L’enregistrement du dernier rendu est endommagé. Le fichier d’origine est conservé.",
+    "es": "El registro del último resultado está dañado. Se conservó el original."
+  },
+  "Could not save the last export record. The current output was kept.": {
+    "ja": "出力記録を保存できません。現在の動画は保持されています。",
+    "de": "Letzter Exportdatensatz konnte nicht gespeichert werden. Video erhalten.",
+    "fr": "Impossible d’enregistrer le dernier rendu. La vidéo est conservée.",
+    "es": "No se pudo guardar el registro de exportación. Se conservó el vídeo."
+  },
+  "Could not write to the chosen location. The render was kept; use Save video to retry.": {
+    "ja": "選択した場所に保存できません。動画は保持されています。「動画を保存」で再試行してください。",
+    "de": "Speichern am gewählten Ort fehlgeschlagen. Video erhalten; mit „Video speichern“ erneut versuchen.",
+    "fr": "Écriture impossible à cet emplacement. La vidéo est conservée ; utilisez Enregistrer la vidéo.",
+    "es": "No se pudo escribir en esa ubicación. Se conservó el vídeo; usa Guardar vídeo."
+  },
+  "Another instance is exporting. Wait for it to finish.": {
+    "ja": "別のインスタンスが書き出し中です。完了までお待ちください。",
+    "de": "Eine andere Instanz exportiert. Warten Sie auf den Abschluss.",
+    "fr": "Une autre instance exporte déjà. Attendez la fin.",
+    "es": "Otra instancia está exportando. Espera a que termine."
+  },
+  "Export cancelled. Your project was kept and can be exported again.": {
+    "ja": "書き出しをキャンセルしました。プロジェクトは保持されています。",
+    "de": "Export abgebrochen. Projekt erhalten und erneut exportierbar.",
+    "fr": "Exportation annulée. Le projet est conservé et peut être réexporté.",
+    "es": "Exportación cancelada. El proyecto se conservó y puede exportarse otra vez."
+  },
+  "Saved source validation failed. The original source was kept.": {
+    "ja": "保存済み素材の検証に失敗しました。元素材は保持されています。",
+    "de": "Gespeicherte Quelle konnte nicht validiert werden. Original erhalten.",
+    "fr": "La validation de la source a échoué. L’original est conservé.",
+    "es": "Falló la validación del material guardado. Se conservó el original."
+  },
+  "The saved source no longer matches its page count or type. Your project was kept; select the source again.": {
+    "ja": "保存済み素材の種類またはページ数が一致しません。プロジェクトを保持しました。再選択してください。",
+    "de": "Gespeicherte Quelle passt nicht zu Typ oder Seitenzahl. Projekt erhalten; Quelle erneut auswählen.",
+    "fr": "Le type ou le nombre de pages ne correspond plus. Projet conservé ; sélectionnez la source à nouveau.",
+    "es": "El tipo o número de páginas ya no coincide. Se conservó el proyecto; selecciona el material otra vez."
+  },
+  "An export is already running. Wait for it to finish or cancel it.": {
+    "ja": "書き出し中です。完了を待つかキャンセルしてください。",
+    "de": "Ein Export läuft bereits. Warten oder abbrechen.",
+    "fr": "Une exportation est en cours. Attendez ou annulez-la.",
+    "es": "Ya hay una exportación en curso. Espera o cancélala."
+  },
+  "Finder is unavailable on this system. Use Download instead.": {
+    "ja": "このシステムではFinderを使えません。ダウンロードしてください。",
+    "de": "Finder ist hier nicht verfügbar. Download verwenden.",
+    "fr": "Le Finder n’est pas disponible. Utilisez le téléchargement.",
+    "es": "Finder no está disponible. Usa la descarga."
+  },
+  "The output no longer exists. Export again.": {
+    "ja": "動画が存在しません。再書き出ししてください。",
+    "de": "Ausgabedatei nicht mehr vorhanden. Erneut exportieren.",
+    "fr": "Le fichier de sortie n’existe plus. Exportez à nouveau.",
+    "es": "El archivo de salida ya no existe. Expórtalo de nuevo."
+  },
+  "The output contents changed. Export again.": {
+    "ja": "動画の内容が変更されました。再書き出ししてください。",
+    "de": "Ausgabedatei wurde verändert. Erneut exportieren.",
+    "fr": "Le contenu de la vidéo a changé. Exportez à nouveau.",
+    "es": "El contenido del vídeo cambió. Expórtalo de nuevo."
+  },
+  "The output could not be published. The render files were kept.": {
+    "ja": "動画を公開できません。生成ファイルは保持されています。",
+    "de": "Ausgabe konnte nicht veröffentlicht werden. Renderdateien erhalten.",
+    "fr": "La vidéo n’a pas pu être publiée. Les fichiers de rendu sont conservés.",
+    "es": "No se pudo publicar el resultado. Se conservaron los archivos generados."
+  },
+  "The output address is invalid. Export again.": {
+    "ja": "出力先が無効です。再書き出ししてください。",
+    "de": "Ausgabeadresse ungültig. Erneut exportieren.",
+    "fr": "L’adresse du résultat n’est pas valide. Exportez à nouveau.",
+    "es": "La dirección del resultado no es válida. Expórtalo de nuevo."
+  },
+  "The output is unavailable. Export again.": {
+    "ja": "動画を利用できません。再書き出ししてください。",
+    "de": "Ausgabe nicht verfügbar. Erneut exportieren.",
+    "fr": "Le résultat n’est pas disponible. Exportez à nouveau.",
+    "es": "El resultado no está disponible. Expórtalo de nuevo."
+  },
+  "The output could not be read. Try saving again.": {
+    "ja": "動画を読み取れません。保存を再試行してください。",
+    "de": "Ausgabe konnte nicht gelesen werden. Erneut speichern.",
+    "fr": "Le résultat n’a pas pu être lu. Réessayez l’enregistrement.",
+    "es": "No se pudo leer el resultado. Intenta guardarlo otra vez."
+  },
+  "The file is empty.": {
+    "ja": "ファイルが空です。",
+    "de": "Die Datei ist leer.",
+    "fr": "Le fichier est vide.",
+    "es": "El archivo está vacío."
+  },
+  "The file name is invalid.": {
+    "ja": "ファイル名が無効です。",
+    "de": "Der Dateiname ist ungültig.",
+    "fr": "Le nom de fichier n’est pas valide.",
+    "es": "El nombre de archivo no es válido."
+  },
+  "The file identity is invalid. The original source was kept.": {
+    "ja": "ファイルの識別情報が無効です。元素材は保持されています。",
+    "de": "Dateiidentität ungültig. Originalquelle erhalten.",
+    "fr": "L’identité du fichier n’est pas valide. La source originale est conservée.",
+    "es": "La identidad del archivo no es válida. Se conservó el original."
+  },
+  "PDF files are limited to 50 MiB.": {
+    "ja": "PDFは50MiBまでです。",
+    "de": "PDF-Dateien sind auf 50 MiB begrenzt.",
+    "fr": "Les PDF sont limités à 50 Mio.",
+    "es": "Los PDF tienen un límite de 50 MiB."
+  },
+  "Image files are limited to 30 MiB.": {
+    "ja": "画像は30MiBまでです。",
+    "de": "Bilder sind auf 30 MiB begrenzt.",
+    "fr": "Les images sont limitées à 30 Mio.",
+    "es": "Las imágenes tienen un límite de 30 MiB."
+  },
+  "The previous export is still cleaning up. Try again shortly.": {
+    "ja": "前回の処理を終了中です。しばらくして再試行してください。",
+    "de": "Vorheriger Export wird noch bereinigt. Kurz warten und erneut versuchen.",
+    "fr": "L’exportation précédente est en cours de nettoyage. Réessayez dans un instant.",
+    "es": "La exportación anterior sigue limpiándose. Vuelve a intentarlo en unos momentos."
+  },
+  "The export request is invalid.": {
+    "ja": "書き出しリクエストが無効です。",
+    "de": "Die Exportanfrage ist ungültig.",
+    "fr": "La demande d’exportation n’est pas valide.",
+    "es": "La solicitud de exportación no es válida."
+  },
+  "The project is incomplete or its source is outside this workspace. Re-import the source.": {
+    "ja": "プロジェクトが不完全、または素材がこの作業領域にありません。再読込してください。",
+    "de": "Projekt unvollständig oder Quelle außerhalb dieses Arbeitsbereichs. Quelle erneut importieren.",
+    "fr": "Projet incomplet ou source extérieure à cet espace. Réimportez la source.",
+    "es": "El proyecto está incompleto o el material no pertenece al espacio. Impórtalo de nuevo."
+  },
+  "The project could not be read. The original record was kept.": {
+    "ja": "プロジェクトを読み取れません。元の記録は保持されています。",
+    "de": "Projekt konnte nicht gelesen werden. Originaldatensatz erhalten.",
+    "fr": "Le projet n’a pas pu être lu. L’original est conservé.",
+    "es": "No se pudo leer el proyecto. Se conservó el registro original."
+  },
+  "Composition validation failed. Restore layout-v4 and retry.": {
+    "ja": "構図リソースの検証に失敗しました。layout-v4を再構築してください。",
+    "de": "Kompositionsprüfung fehlgeschlagen. layout-v4 wiederherstellen und erneut versuchen.",
+    "fr": "La validation de la composition a échoué. Reconstruisez layout-v4.",
+    "es": "Falló la validación de composición. Reconstruye layout-v4."
+  },
+  "Render environment ready": {
+    "ja": "描画環境は準備完了",
+    "de": "Renderumgebung bereit",
+    "fr": "Environnement de rendu prêt",
+    "es": "Entorno de renderizado listo"
+  },
+  "Export requires at least 4 GB of free disk space. Free up space and retry.": {
+    "ja": "書き出しには4GB以上の空き容量が必要です。空きを確保してください。",
+    "de": "Export benötigt mindestens 4 GB freien Speicher. Platz schaffen und erneut versuchen.",
+    "fr": "L’exportation exige au moins 4 Go libres. Libérez de l’espace.",
+    "es": "La exportación requiere al menos 4 GB libres. Libera espacio."
+  },
+  "Export requires local Chrome, Remotion, and FFprobe. Check the installation and retry.": {
+    "ja": "Chrome、Remotion、FFprobeが必要です。インストールを確認してください。",
+    "de": "Lokales Chrome, Remotion und FFprobe erforderlich. Installation prüfen.",
+    "fr": "Chrome, Remotion et FFprobe locaux sont requis. Vérifiez leur installation.",
+    "es": "Se requieren Chrome, Remotion y FFprobe locales. Revisa la instalación."
+  },
+  "The source contents do not match its file format.": {
+    "ja": "素材の内容と形式が一致しません。",
+    "de": "Quellinhalt passt nicht zum Dateiformat.",
+    "fr": "Le contenu ne correspond pas au format du fichier.",
+    "es": "El contenido no coincide con el formato del archivo."
+  },
+  "The source dimensions are too large or invalid.": {
+    "ja": "素材のサイズが大きすぎるか無効です。",
+    "de": "Quelldimensionen zu groß oder ungültig.",
+    "fr": "Les dimensions de la source sont trop grandes ou non valides.",
+    "es": "Las dimensiones del material son excesivas o no válidas."
+  },
+  "The draft or project list is invalid.": {
+    "ja": "下書きまたはプロジェクト一覧が無効です。",
+    "de": "Entwurf oder Projektliste ungültig.",
+    "fr": "Le brouillon ou la liste de projets n’est pas valide.",
+    "es": "El borrador o la lista de proyectos no es válido."
+  },
+  "Videos can be at most five minutes. Reduce the page count or focus duration.": {
+    "ja": "動画は最長5分です。ページ数またはショット時間を減らしてください。",
+    "de": "Videos dürfen höchstens fünf Minuten dauern. Seitenzahl oder Dauer reduzieren.",
+    "fr": "La durée maximale est de cinq minutes. Réduisez les pages ou la durée des plans.",
+    "es": "La duración máxima es cinco minutos. Reduce las páginas o la duración de los planos."
+  },
+  "The local workspace is closing.": {
+    "ja": "ローカル作業領域を終了中です。",
+    "de": "Der lokale Arbeitsbereich wird geschlossen.",
+    "fr": "L’espace local se ferme.",
+    "es": "Se está cerrando el espacio local."
+  },
+  "The local service session is invalid. Reload and retry.": {
+    "ja": "ローカルセッションが無効です。再読込してください。",
+    "de": "Lokale Sitzung ungültig. Neu laden.",
+    "fr": "La session locale n’est pas valide. Rechargez la page.",
+    "es": "La sesión local no es válida. Recarga la página."
+  },
+  "The local service is not ready. Reload and retry.": {
+    "ja": "ローカルサービス未準備です。再読込してください。",
+    "de": "Lokaler Dienst nicht bereit. Neu laden.",
+    "fr": "Le service local n’est pas prêt. Rechargez la page.",
+    "es": "El servicio local no está listo. Recarga la página."
+  },
+  "Switching to compatible rendering": {
+    "ja": "互換描画に切り替え中",
+    "de": "Wechsel zu kompatiblem Rendering",
+    "fr": "Passage au rendu compatible",
+    "es": "Cambiando a renderizado compatible"
+  },
+  "Preparing export": {
+    "ja": "書き出しを準備中",
+    "de": "Export wird vorbereitet",
+    "fr": "Préparation de l’exportation",
+    "es": "Preparando exportación"
+  },
+  "Cancelling": {
+    "ja": "キャンセル中",
+    "de": "Wird abgebrochen",
+    "fr": "Annulation",
+    "es": "Cancelando"
+  },
+  "Export cleanup failed. The render files were kept.": {
+    "ja": "後処理に失敗しました。生成ファイルは保持されています。",
+    "de": "Exportbereinigung fehlgeschlagen. Renderdateien erhalten.",
+    "fr": "Le nettoyage a échoué. Les fichiers de rendu sont conservés.",
+    "es": "Falló la limpieza de exportación. Se conservaron los archivos generados."
+  },
+  "The render task failed. Please retry.": {
+    "ja": "描画に失敗しました。再試行してください。",
+    "de": "Renderauftrag fehlgeschlagen. Erneut versuchen.",
+    "fr": "Le rendu a échoué. Réessayez.",
+    "es": "La tarea de renderizado falló. Vuelve a intentarlo."
+  },
+  "The render stopped after six hours. Shorten the project and retry.": {
+    "ja": "描画が6時間を超え停止しました。動画を短くしてください。",
+    "de": "Rendering nach sechs Stunden beendet. Projekt kürzen.",
+    "fr": "Le rendu s’est arrêté après six heures. Raccourcissez le projet.",
+    "es": "El renderizado se detuvo tras seis horas. Acorta el proyecto."
+  },
+  "The render process stopped unexpectedly. Check the environment and retry.": {
+    "ja": "描画処理が予期せず終了しました。環境を確認してください。",
+    "de": "Renderprozess unerwartet beendet. Umgebung prüfen.",
+    "fr": "Le processus de rendu s’est arrêté. Vérifiez l’environnement.",
+    "es": "El proceso de renderizado se detuvo inesperadamente. Revisa el entorno."
+  },
+  "The rendered video is incomplete. Try again.": {
+    "ja": "生成動画が不完全です。再試行してください。",
+    "de": "Gerendertes Video unvollständig. Erneut versuchen.",
+    "fr": "La vidéo rendue est incomplète. Réessayez.",
+    "es": "El vídeo generado está incompleto. Vuelve a intentarlo."
+  },
+  "The rendered video did not match verification. Diagnostic files were kept.": {
+    "ja": "生成動画の検証に失敗しました。診断ファイルは保持されています。",
+    "de": "Video stimmt nicht mit der Prüfung überein. Diagnosedateien erhalten.",
+    "fr": "La vérification de la vidéo a échoué. Les diagnostics sont conservés.",
+    "es": "La verificación del vídeo falló. Se conservaron los diagnósticos."
+  },
+  "A file with this name already exists. Choose another name; the existing file will not be overwritten.": {
+    "ja": "同名ファイルがあります。別の名前を選んでください。上書きは行いません。",
+    "de": "Datei existiert bereits. Anderen Namen wählen; kein Überschreiben.",
+    "fr": "Ce fichier existe déjà. Choisissez un autre nom ; il ne sera pas écrasé.",
+    "es": "Ya existe un archivo con ese nombre. Elige otro; no se sobrescribirá."
+  },
+  "Could not decode the image. Export it again and retry.": {
+    "ja": "画像をデコードできません。再書き出ししてください。",
+    "de": "Bild konnte nicht dekodiert werden. Neu exportieren.",
+    "fr": "L’image n’a pas pu être décodée. Réexportez-la.",
+    "es": "No se pudo decodificar la imagen. Expórtala de nuevo."
+  },
+  "Rendering": {
+    "ja": "生成中",
+    "de": "Rendering",
+    "fr": "Rendu",
+    "es": "Generando"
+  },
+  "The source is missing. Import it again.": {
+    "ja": "素材が見つかりません。再読込してください。",
+    "de": "Quelle fehlt. Erneut importieren.",
+    "fr": "La source est absente. Réimportez-la.",
+    "es": "Falta el material. Impórtalo de nuevo."
+  },
+  "The source contents changed. Import it again.": {
+    "ja": "素材が変更されました。再読込してください。",
+    "de": "Quellinhalt geändert. Erneut importieren.",
+    "fr": "La source a changé. Réimportez-la.",
+    "es": "El material cambió. Impórtalo de nuevo."
+  },
+  "The source copy failed its checksum. The original was not changed.": {
+    "ja": "素材コピーの検証に失敗しました。原本は変更されていません。",
+    "de": "Prüfsumme der Kopie ungültig. Original unverändert.",
+    "fr": "La somme de contrôle de la copie est incorrecte. L’original est intact.",
+    "es": "La suma de verificación de la copia falló. El original no cambió."
+  },
+  "The source has been released.": {
+    "ja": "素材は解放されました。",
+    "de": "Quelle wurde freigegeben.",
+    "fr": "La source a été libérée.",
+    "es": "El material se liberó."
+  },
+  "The source cannot exceed 3 GiB in total.": {
+    "ja": "素材の合計は3GiBまでです。",
+    "de": "Quellen dürfen insgesamt 3 GiB nicht überschreiten.",
+    "fr": "Les sources ne peuvent pas dépasser 3 Gio au total.",
+    "es": "El material no puede superar 3 GiB en total."
+  },
+  "Unsupported source format. Select a PDF, PNG, JPEG, or WebP.": {
+    "ja": "非対応形式です。PDF、PNG、JPEG、WebPを選択してください。",
+    "de": "Nicht unterstütztes Format. PDF, PNG, JPEG oder WebP wählen.",
+    "fr": "Format non pris en charge. Choisissez PDF, PNG, JPEG ou WebP.",
+    "es": "Formato no compatible. Elige PDF, PNG, JPEG o WebP."
+  },
+  "Source identity validation failed. Import it again.": {
+    "ja": "素材の識別検証に失敗しました。再読込してください。",
+    "de": "Quellidentität ungültig. Erneut importieren.",
+    "fr": "L’identification de la source a échoué. Réimportez-la.",
+    "es": "Falló la identificación del material. Impórtalo de nuevo."
+  },
+  "Video saved to the selected location": {
+    "ja": "動画を指定場所に保存しました",
+    "de": "Video am gewählten Ort gespeichert",
+    "fr": "Vidéo enregistrée à l’emplacement choisi",
+    "es": "Vídeo guardado en la ubicación elegida"
+  },
+  "Video rendered": {
+    "ja": "動画を生成しました",
+    "de": "Video gerendert",
+    "fr": "Vidéo rendue",
+    "es": "Vídeo generado"
+  },
+  "Invalid video quality.": {
+    "ja": "動画品質が無効です。",
+    "de": "Ungültige Videoqualität.",
+    "fr": "Qualité vidéo non valide.",
+    "es": "Calidad de vídeo no válida."
+  },
+  "Choose where to save the video before exporting.": {
+    "ja": "書き出し前に保存先を選択してください。",
+    "de": "Vor dem Export einen Speicherort wählen.",
+    "fr": "Choisissez où enregistrer avant d’exporter.",
+    "es": "Elige dónde guardar antes de exportar."
+  },
+  "Select a PDF, PNG, JPEG, or WebP file.": {
+    "ja": "PDF、PNG、JPEG、WebPを選択してください。",
+    "de": "PDF-, PNG-, JPEG- oder WebP-Datei wählen.",
+    "fr": "Choisissez un fichier PDF, PNG, JPEG ou WebP.",
+    "es": "Selecciona un archivo PDF, PNG, JPEG o WebP."
+  },
+  "Use the system Save dialog on the local macOS workspace.": {
+    "ja": "macOSローカル版の保存ダイアログを使ってください。",
+    "de": "Den macOS-Speicherdialog im lokalen Arbeitsbereich verwenden.",
+    "fr": "Utilisez la fenêtre d’enregistrement locale de macOS.",
+    "es": "Usa el diálogo de guardado de la versión local de macOS."
+  },
+  "The system Save dialog could not open. Try again.": {
+    "ja": "保存ダイアログを開けません。再試行してください。",
+    "de": "Speicherdialog konnte nicht geöffnet werden. Erneut versuchen.",
+    "fr": "La fenêtre d’enregistrement n’a pas pu s’ouvrir. Réessayez.",
+    "es": "No se pudo abrir el diálogo de guardado. Vuelve a intentarlo."
+  },
+  "The selected folder cannot be accessed. Choose a different folder.": {
+    "ja": "選択フォルダーにアクセスできません。別の場所を選択してください。",
+    "de": "Gewählter Ordner nicht erreichbar. Anderen Ordner wählen.",
+    "fr": "Le dossier est inaccessible. Choisissez un autre dossier.",
+    "es": "No se puede acceder a la carpeta. Elige otra."
+  },
+  "The export destination has changed.": {
+    "ja": "書き出し先が変更されました。",
+    "de": "Exportziel wurde geändert.",
+    "fr": "La destination d’exportation a changé.",
+    "es": "La ubicación de exportación cambió."
+  },
+  "The saved export could not be verified.": {
+    "ja": "保存動画を検証できません。",
+    "de": "Gespeicherter Export konnte nicht geprüft werden.",
+    "fr": "L’exportation enregistrée n’a pas pu être vérifiée.",
+    "es": "No se pudo verificar la exportación guardada."
+  },
+  "The output at the selected destination did not match verification.": {
+    "ja": "保存先の動画が検証結果と一致しません。",
+    "de": "Ausgabe am Ziel stimmt nicht mit der Prüfung überein.",
+    "fr": "Le résultat enregistré ne correspond pas à la vérification.",
+    "es": "El resultado guardado no coincide con la verificación."
+  },
+  "The page number is out of range.": {
+    "ja": "ページ番号が範囲外です。",
+    "de": "Seitenzahl außerhalb des Bereichs.",
+    "fr": "Le numéro de page est hors limites.",
+    "es": "El número de página está fuera de rango."
+  },
+  "The page canvas could not initialize.": {
+    "ja": "ページのキャンバスを初期化できません。",
+    "de": "Seitenfläche konnte nicht initialisiert werden.",
+    "fr": "La zone de la page n’a pas pu démarrer.",
+    "es": "No se pudo iniciar el lienzo de página."
+  },
+  "The preview size is invalid. Reopen the annotation tool.": {
+    "ja": "プレビューサイズが無効です。注釈ツールを開き直してください。",
+    "de": "Vorschaugröße ungültig. Werkzeug erneut öffnen.",
+    "fr": "La taille d’aperçu n’est pas valide. Rouvrez l’outil.",
+    "es": "El tamaño de vista previa no es válido. Abre la herramienta de nuevo."
+  },
+  "The preview is too large. Zoom out and retry.": {
+    "ja": "プレビューが大きすぎます。縮小してください。",
+    "de": "Vorschau zu groß. Herauszoomen und erneut versuchen.",
+    "fr": "L’aperçu est trop grand. Dézoomez et réessayez.",
+    "es": "La vista previa es excesiva. Reduce el zoom."
+  },
+  "Preparing render assets": {
+    "ja": "描画素材を準備中",
+    "de": "Renderressourcen werden vorbereitet",
+    "fr": "Préparation des ressources",
+    "es": "Preparando recursos"
+  },
+  "Muxing video": {
+    "ja": "動画を合成中",
+    "de": "Video wird zusammengefügt",
+    "fr": "Assemblage de la vidéo",
+    "es": "Combinando vídeo"
+  },
+  "Rendering frames": {
+    "ja": "フレームを生成中",
+    "de": "Bilder werden gerendert",
+    "fr": "Rendu des images",
+    "es": "Generando fotogramas"
+  },
+  "Verifying video": {
+    "ja": "動画を検証中",
+    "de": "Video wird geprüft",
+    "fr": "Vérification de la vidéo",
+    "es": "Verificando vídeo"
+  },
+  "Video rendered; saving…": {
+    "ja": "動画生成完了・保存中…",
+    "de": "Video gerendert; wird gespeichert…",
+    "fr": "Vidéo rendue ; enregistrement…",
+    "es": "Vídeo generado; guardando…"
+  },
+  "Render failed. Check the source files and render environment, then retry.": {
+    "ja": "描画失敗。素材と描画環境を確認して再試行してください。",
+    "de": "Rendering fehlgeschlagen. Quelldateien und Umgebung prüfen.",
+    "fr": "Le rendu a échoué. Vérifiez les sources et l’environnement.",
+    "es": "El renderizado falló. Revisa los archivos y el entorno."
+  },
+  "Source verification failed. Import the document again.": {
+    "ja": "素材の検証失敗。文献を再読込してください。",
+    "de": "Quellprüfung fehlgeschlagen. Dokument erneut importieren.",
+    "fr": "La vérification de source a échoué. Réimportez le document.",
+    "es": "La verificación del material falló. Importa el documento de nuevo."
+  },
+  "Preparing media": {
+    "ja": "メディアを準備中",
+    "de": "Medien werden vorbereitet",
+    "fr": "Préparation des médias",
+    "es": "Preparando medios"
+  },
+  "Checking source": {
+    "ja": "素材を確認中",
+    "de": "Quelle wird geprüft",
+    "fr": "Vérification de la source",
+    "es": "Comprobando material"
+  },
+  "Calculating shots": {
+    "ja": "ショットを計算中",
+    "de": "Shots werden berechnet",
+    "fr": "Calcul des plans",
+    "es": "Calculando planos"
+  },
+  "Loading composition": {
+    "ja": "構図を読み込み中",
+    "de": "Komposition wird geladen",
+    "fr": "Chargement de la composition",
+    "es": "Cargando composición"
+  },
+  "Rendering motion": {
+    "ja": "モーションを生成中",
+    "de": "Animation wird gerendert",
+    "fr": "Rendu de l’animation",
+    "es": "Generando animación"
+  },
+  "Verifying output": {
+    "ja": "出力を検証中",
+    "de": "Ausgabe wird geprüft",
+    "fr": "Vérification du résultat",
+    "es": "Verificando resultado"
+  },
+  "Complete": {
+    "ja": "完了",
+    "de": "Abgeschlossen",
+    "fr": "Terminé",
+    "es": "Completado"
+  },
+  "Open source": {
+    "ja": "ソースコード",
+    "de": "Quellcode",
+    "fr": "Code source",
+    "es": "Código fuente"
+  },
+  "Open source homepage": {
+    "ja": "オープンソースのホームページ",
+    "de": "Open-Source-Projektseite",
+    "fr": "Page du projet open source",
+    "es": "Página del proyecto de código abierto"
+  },
+  "Canvas": {
+    "ja": "キャンバス",
+    "de": "Bildfläche",
+    "fr": "Zone de travail",
+    "es": "Lienzo"
+  },
+  "Tools": {
+    "ja": "ツール",
+    "de": "Werkzeuge",
+    "fr": "Outils",
+    "es": "Herramientas"
+  },
+  "Document stack": {
+    "ja": "文献スタック",
+    "de": "Dokumentstapel",
+    "fr": "Empilement",
+    "es": "Apilado documental"
+  },
+  "Entrance": {
+    "ja": "入場",
+    "de": "Eintritt",
+    "fr": "Entrée",
+    "es": "Entrada"
+  },
+  "Highlight effect": {
+    "ja": "ハイライト効果",
+    "de": "Hervorhebung",
+    "fr": "Effet de surlignage",
+    "es": "Efecto de resaltado"
+  },
+  "Underline effect": {
+    "ja": "下線効果",
+    "de": "Unterstreichung",
+    "fr": "Effet de soulignement",
+    "es": "Efecto de subrayado"
+  },
+  "Box effect": {
+    "ja": "枠効果",
+    "de": "Rahmeneffekt",
+    "fr": "Effet de cadre",
+    "es": "Efecto de marco"
+  },
+  "Arrow effect": {
+    "ja": "矢印効果",
+    "de": "Pfeileffekt",
+    "fr": "Effet de flèche",
+    "es": "Efecto de flecha"
+  },
+  "Text effect": {
+    "ja": "文字効果",
+    "de": "Texteffekt",
+    "fr": "Effet de texte",
+    "es": "Efecto de texto"
+  },
+  "Spotlight effect": {
+    "ja": "スポットライト効果",
+    "de": "Spotlight-Effekt",
+    "fr": "Effet de projecteur",
+    "es": "Efecto de foco"
+  },
+  "Number effect": {
+    "ja": "番号効果",
+    "de": "Nummerneffekt",
+    "fr": "Effet de numéro",
+    "es": "Efecto de número"
+  },
+  "Drag an edge to retime": {
+    "ja": "端をドラッグして時間を変更",
+    "de": "Kante ziehen, um die Dauer zu ändern",
+    "fr": "Glissez un bord pour changer la durée",
+    "es": "Arrastra un borde para cambiar la duración"
+  },
+  "Drag the clip to reorder": {
+    "ja": "クリップをドラッグして並べ替え",
+    "de": "Clip ziehen, um die Reihenfolge zu ändern",
+    "fr": "Glissez le clip pour changer l’ordre",
+    "es": "Arrastra el clip para cambiar el orden"
+  },
+  "Preview failed to load. Import the document again and retry.": {
+    "ja": "プレビューを読み込めません。文献を再読込してください。",
+    "de": "Vorschau konnte nicht geladen werden. Dokument erneut importieren.",
+    "fr": "L’aperçu n’a pas pu être chargé. Réimportez le document.",
+    "es": "No se pudo cargar la vista previa. Importa el documento de nuevo."
+  },
+  "Choose where to save the exported video": {
+    "ja": "動画の保存先を選択",
+    "de": "Speicherort für das Video wählen",
+    "fr": "Choisir l’emplacement de la vidéo",
+    "es": "Elegir dónde guardar el vídeo"
+  },
+  "The workspace could not complete this operation. Retry, or switch to Chinese for the original error message.": {
+    "ja": "操作を完了できません。再試行するか、中国語表示で元のエラーを確認してください。",
+    "de": "Vorgang fehlgeschlagen. Erneut versuchen oder für die Originalmeldung zu Chinesisch wechseln.",
+    "fr": "L’opération n’a pas abouti. Réessayez ou passez en chinois pour le message d’origine.",
+    "es": "No se pudo completar la operación. Reintenta o cambia a chino para ver el error original."
+  },
+  "Page {n}": {
+    "ja": "{n}ページ",
+    "de": "Seite {n}",
+    "fr": "Page {n}",
+    "es": "Página {n}"
+  },
+  "View page {n}": {
+    "ja": "{n}ページを表示",
+    "de": "Seite {n} anzeigen",
+    "fr": "Afficher la page {n}",
+    "es": "Ver página {n}"
+  },
+  "PDF page {n}": {
+    "ja": "PDF {n}ページ",
+    "de": "PDF-Seite {n}",
+    "fr": "PDF page {n}",
+    "es": "PDF página {n}"
+  },
+  "Image {n}": {
+    "ja": "画像 {n}",
+    "de": "Bild {n}",
+    "fr": "Image {n}",
+    "es": "Imagen {n}"
+  },
+  "Document page {n}": {
+    "ja": "文献 {n}ページ",
+    "de": "Dokumentseite {n}",
+    "fr": "Page {n} du document",
+    "es": "Página {n} del documento"
+  },
+  "Loading page {n}…": {
+    "ja": "{n}ページを読み込み中…",
+    "de": "Seite {n} wird geladen…",
+    "fr": "Chargement de la page {n}…",
+    "es": "Cargando página {n}…"
+  },
+  "Page {n}: Stack position {i}": {
+    "ja": "{n}ページ：積層順 {i}",
+    "de": "Seite {n}: Stapelposition {i}",
+    "fr": "Page {n} : position {i}",
+    "es": "Página {n}: posición {i}"
+  },
+  "Page {n}: Stack order": {
+    "ja": "{n}ページ：積層順",
+    "de": "Seite {n}: Stapelreihenfolge",
+    "fr": "Page {n} : ordre d’empilement",
+    "es": "Página {n}: orden de apilado"
+  },
+  "Page {n}’s focus shots will also be removed. Other pages and shots will not change.": {
+    "ja": "{n}ページのフォーカスショットも削除します。他のページやショットは変更しません。",
+    "de": "Die Fokus-Shots von Seite {n} werden ebenfalls entfernt. Andere Seiten und Shots bleiben unverändert.",
+    "fr": "Les plans de la page {n} seront aussi supprimés. Les autres pages et plans restent inchangés.",
+    "es": "También se eliminarán los planos de la página {n}. Las demás páginas y planos no cambian."
+  },
+  "Page {n} · {mark} {i}": {
+    "ja": "{n}ページ · {mark} {i}",
+    "de": "Seite {n} · {mark} {i}",
+    "fr": "Page {n} · {mark} {i}",
+    "es": "Página {n} · {mark} {i}"
+  },
+  "Stack {n}": {
+    "ja": "積層 {n}",
+    "de": "Stapel {n}",
+    "fr": "Pile {n}",
+    "es": "Pila {n}"
+  },
+  "{n} annotations": {
+    "ja": "注釈 {n}個",
+    "de": "{n} Markierungen",
+    "fr": "{n} annotations",
+    "es": "{n} anotaciones"
+  },
+  "{n} annotation": {
+    "ja": "注釈 {n}個",
+    "de": "{n} Markierung",
+    "fr": "{n} annotation",
+    "es": "{n} anotación"
+  },
+  "{n} focus shots": {
+    "ja": "フォーカスショット {n}個",
+    "de": "{n} Fokus-Shots",
+    "fr": "{n} plans rapprochés",
+    "es": "{n} planos de enfoque"
+  },
+  "{n} focus shot": {
+    "ja": "フォーカスショット {n}個",
+    "de": "{n} Fokus-Shot",
+    "fr": "{n} plan rapproché",
+    "es": "{n} plano de enfoque"
+  },
+  "Camera preset: {name}": {
+    "ja": "カメラプリセット：{name}",
+    "de": "Kameravorgabe: {name}",
+    "fr": "Mouvement prédéfini : {name}",
+    "es": "Movimiento de cámara: {name}"
+  },
+  "Delete {mark} {i}": {
+    "ja": "{mark} {i}を削除",
+    "de": "{mark} {i} löschen",
+    "fr": "Supprimer {mark} {i}",
+    "es": "Eliminar {mark} {i}"
+  },
+  "{mark} color": {
+    "ja": "{mark}の色",
+    "de": "{mark}: Farbe",
+    "fr": "Couleur de {mark}",
+    "es": "Color de {mark}"
+  },
+  "{which} {mark}": {
+    "ja": "{which} {mark}",
+    "de": "{which} {mark}",
+    "fr": "{which} {mark}",
+    "es": "{which} {mark}"
+  },
+  "Document stack entrance {value}": {
+    "ja": "文献スタックの入場 {value}",
+    "de": "Dokumentstapel-Eintritt {value}",
+    "fr": "Entrée de l’empilement {value}",
+    "es": "Entrada del apilado {value}"
+  },
+  "Stack {value}": {
+    "ja": "積層 {value}",
+    "de": "Stapel {value}",
+    "fr": "Pile {value}",
+    "es": "Pila {value}"
+  },
+  "{n} sec": {
+    "ja": "{n} 秒",
+    "de": "{n} Sek.",
+    "fr": "{n} s",
+    "es": "{n} s"
+  },
+  "{n} frame": {
+    "ja": "{n} フレーム",
+    "de": "{n} Bild",
+    "fr": "{n} image",
+    "es": "{n} fotograma"
+  },
+  "{n} frames": {
+    "ja": "{n} フレーム",
+    "de": "{n} Bilder",
+    "fr": "{n} images",
+    "es": "{n} fotogramas"
+  },
+  "{n}% of page height": {
+    "ja": "ページ高の{n}%",
+    "de": "{n}% der Seitenhöhe",
+    "fr": "{n} % de la hauteur de page",
+    "es": "{n}% de la altura de página"
+  },
+  "Choose a valid {ext} file name.": {
+    "ja": "有効な{ext}ファイル名を選択してください。",
+    "de": "Einen gültigen {ext}-Dateinamen wählen.",
+    "fr": "Choisissez un nom de fichier {ext} valide.",
+    "es": "Elige un nombre de archivo {ext} válido."
+  },
+  "Choose a non-empty file. The {source} limit is {n} MiB.": {
+    "ja": "空でないファイルを選択してください。{source}の上限は{n}MiBです。",
+    "de": "Eine nicht leere Datei wählen. Das Limit für {source} beträgt {n} MiB.",
+    "fr": "Choisissez un fichier non vide. La limite pour {source} est de {n} Mio.",
+    "es": "Elige un archivo no vacío. El límite de {source} es {n} MiB."
+  },
+  "image": {
+    "ja": "画像",
+    "de": "Bilder",
+    "fr": "image",
+    "es": "imagen"
+  },
+  "Loading PDF pages…": {
+    "ja": "PDFページを読み込み中…",
+    "de": "PDF-Seiten werden geladen…",
+    "fr": "Chargement des pages PDF…",
+    "es": "Cargando páginas PDF…"
+  },
+  "Could not read the PDF": {
+    "ja": "PDFを読み込めません",
+    "de": "PDF konnte nicht gelesen werden",
+    "fr": "Le PDF n’a pas pu être lu",
+    "es": "No se pudo leer el PDF"
+  },
+  "Import a PDF document": {
+    "ja": "PDF文献を読み込んでください",
+    "de": "Ein PDF-Dokument importieren",
+    "fr": "Importer un document PDF",
+    "es": "Importa un documento PDF"
+  },
+  "Motion": {
+    "ja": "モーション",
+    "de": "Bewegung",
+    "fr": "Mouvement",
+    "es": "Movimiento"
+  },
+  "Annotations": {
+    "ja": "注釈",
+    "de": "Markierungen",
+    "fr": "Annotations",
+    "es": "Anotaciones"
+  },
+  "Undo": {
+    "ja": "元に戻す",
+    "de": "Rückgängig",
+    "fr": "Annuler",
+    "es": "Deshacer"
+  },
+  "Redo": {
+    "ja": "やり直す",
+    "de": "Wiederholen",
+    "fr": "Rétablir",
+    "es": "Rehacer"
+  },
+  "QuickTime video with alpha": {
+    "ja": "アルファ付きQuickTime動画",
+    "de": "QuickTime-Video mit Alpha",
+    "fr": "Vidéo QuickTime avec alpha",
+    "es": "Vídeo QuickTime con alfa"
+  },
+  "MP4 video": {
+    "ja": "MP4動画",
+    "de": "MP4-Video",
+    "fr": "Vidéo MP4",
+    "es": "Vídeo MP4"
+  }
+}
