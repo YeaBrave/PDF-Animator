@@ -4,11 +4,44 @@
 
 [English](../README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · Deutsch · [Français](README.fr.md) · [Español](README.es.md)
 
-![Echter Arbeitsbereich](assets/workbench.png)
-
-[▶ Product montage · MP4](assets/product-demo.mp4)
-
 Ein lokal arbeitendes Werkzeug für PDF- und Bildimporte, präzise Anmerkungen und kamerageführte Videos. Verfügbar als lokale Webanwendung sowie als native App für macOS und Windows.
+
+## Herunterladen und starten
+
+Wählen Sie Ihr Gerät. **Die Desktop-Apps enthalten alle Laufzeitkomponenten – Node.js, Python, Browser oder FFmpeg müssen nicht separat installiert werden.**
+
+| Gerät | Direkter Download | Start |
+|---|---|---|
+| **Windows 10/11 · 64 Bit** | **[Windows-Installer (.exe)](https://github.com/YeaBrave/PDF-Animator/releases/latest/download/PDF-Animator-Windows-x64-Setup.exe)** | Installer ausführen und PDF Animator im Startmenü öffnen. |
+| **Mac · Apple silicon (M1 / M2 / M3 / M4 / M5…)** | **[Apple-silicon-Version (.dmg)](https://github.com/YeaBrave/PDF-Animator/releases/latest/download/PDF-Animator-macOS-Apple-Silicon.dmg)** | Disk-Image öffnen, App nach Programme ziehen und starten. |
+| **Mac · Intel** | **[Intel-Version (.dmg)](https://github.com/YeaBrave/PDF-Animator/releases/latest/download/PDF-Animator-macOS-Intel.dmg)** | Disk-Image öffnen, App nach Programme ziehen und starten. |
+| **Web · lokal ausführen** | **[Webversion einrichten](INSTALL.md#web)** | Einmalige Einrichtung; optional durch einen Coding-Agenten. |
+
+Den Mac-Typ finden Sie unter **Apple-Menü → Über diesen Mac**: „Chip: Apple M…“ bedeutet Apple silicon, „Prozessor: Intel…“ bedeutet Intel. [Installationsanleitung](INSTALL.md) · [Alle Downloads](https://github.com/YeaBrave/PDF-Animator/releases/latest)
+
+Hilfreich? [Unterstützen Sie das Projekt mit einem Star ⭐](https://github.com/YeaBrave/PDF-Animator/stargazers).
+
+[![Animierte Produktvorschau](assets/product-overview.gif)](assets/product-demo.mp4)
+
+[Produktfilm ansehen · 64 Sekunden](assets/product-demo.mp4)
+
+### In Bewegung
+
+| Kamerabewegung | Gezielte Anmerkungen | Dokumentanordnung |
+|---|---|---|
+| ![Kamerabewegung](assets/demo-camera.gif) | ![Gezielte Anmerkungen](assets/demo-highlight.gif) | ![Dokumentanordnung](assets/demo-layout.gif) |
+
+### Der Arbeitsbereich
+
+**English**
+
+![English](assets/workbench.png)
+
+**简体中文**
+
+![简体中文](assets/workbench-zh.png)
+
+Die Sprache lässt sich oben in der App ändern. Der Dokumentinhalt bleibt in seiner Originalsprache.
 
 ## Funktionen
 
@@ -20,7 +53,15 @@ Ein lokal arbeitendes Werkzeug für PDF- und Bildimporte, präzise Anmerkungen u
 - 1080/4K, vier Seitenverhältnisse, 60 fps. H.264 MP4 oder ProRes 4444 MOV mit echtem Alpha.
 - Englisch, Chinesisch, Japanisch, Deutsch, Französisch und Spanisch. Neue Installationen starten auf Englisch.
 
-![Echter Arbeitsablauf](assets/workflow.gif)
+### Transparente Ausgabe zum Kombinieren
+
+| Papierstapel | Dokumentwand |
+|---|---|
+| ![Papierstapel](assets/alpha-stack.gif) | ![Dokumentwand](assets/alpha-wall.gif) |
+| **Journal-Layout** | **Hochformat** |
+| ![Journal-Layout](assets/alpha-journal.gif) | ![Hochformat](assets/alpha-portrait.gif) |
+
+Diese GIFs zeigen den tatsächlich exportierten Alphakanal auf verschiedenen Hintergründen – kein Greenscreen und kein eingebranntes Schachbrett. Die GIFs dienen der Vorschau; transparente Videos werden als **ProRes 4444 MOV** exportiert.
 
 ## Webversion starten
 

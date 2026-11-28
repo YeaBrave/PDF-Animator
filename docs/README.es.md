@@ -4,11 +4,44 @@
 
 [English](../README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · Español
 
-![Espacio de trabajo real](assets/workbench.png)
-
-[▶ Product montage · MP4](assets/product-demo.mp4)
-
 Un espacio de trabajo local para importar PDF e imágenes, marcar lo importante y crear vídeos con movimientos de cámara. Incluye versión web local y aplicaciones nativas para macOS y Windows.
+
+## Descargar y empezar
+
+Elige tu dispositivo. **Las aplicaciones de escritorio incluyen sus componentes; no necesitas instalar Node.js, Python, navegador ni FFmpeg por separado.**
+
+| Dispositivo | Descarga directa | Cómo abrir |
+|---|---|---|
+| **Windows 10/11 · 64 bits** | **[Instalador de Windows (.exe)](https://github.com/YeaBrave/PDF-Animator/releases/latest/download/PDF-Animator-Windows-x64-Setup.exe)** | Ejecuta el instalador y abre PDF Animator desde el menú Inicio. |
+| **Mac · Apple silicon (M1 / M2 / M3 / M4 / M5…)** | **[Versión Apple silicon (.dmg)](https://github.com/YeaBrave/PDF-Animator/releases/latest/download/PDF-Animator-macOS-Apple-Silicon.dmg)** | Abre la imagen de disco, arrastra la app a Aplicaciones y ábrela. |
+| **Mac · Intel** | **[Versión Intel (.dmg)](https://github.com/YeaBrave/PDF-Animator/releases/latest/download/PDF-Animator-macOS-Intel.dmg)** | Abre la imagen de disco, arrastra la app a Aplicaciones y ábrela. |
+| **Web · ejecución local** | **[Configurar la versión web](INSTALL.md#web)** | Configuración inicial; también puedes pedirla a un agente de programación. |
+
+Comprueba el tipo de Mac en **menú Apple → Acerca de este Mac**: «Chip: Apple M…» es Apple silicon; «Procesador: Intel…» es Intel. [Guía de instalación](INSTALL.md) · [Todas las descargas](https://github.com/YeaBrave/PDF-Animator/releases/latest)
+
+Si te resulta útil, [apoya el proyecto con una Star ⭐](https://github.com/YeaBrave/PDF-Animator/stargazers).
+
+[![Vista animada del producto](assets/product-overview.gif)](assets/product-demo.mp4)
+
+[Ver el vídeo completo · 64 segundos](assets/product-demo.mp4)
+
+### Mira las animaciones
+
+| Movimiento de cámara | Anotaciones de enfoque | Composición de documentos |
+|---|---|---|
+| ![Movimiento de cámara](assets/demo-camera.gif) | ![Anotaciones de enfoque](assets/demo-highlight.gif) | ![Composición de documentos](assets/demo-layout.gif) |
+
+### El espacio de trabajo
+
+**English**
+
+![English](assets/workbench.png)
+
+**简体中文**
+
+![简体中文](assets/workbench-zh.png)
+
+Cambia el idioma en la parte superior. El documento conserva su idioma original.
 
 ## Funciones
 
@@ -20,7 +53,15 @@ Un espacio de trabajo local para importar PDF e imágenes, marcar lo importante 
 - 1080/4K, cuatro proporciones, 60 fps. H.264 MP4 o ProRes 4444 MOV con alfa real.
 - Inglés, chino, japonés, alemán, francés y español. Las instalaciones nuevas comienzan en inglés.
 
-![Flujo real](assets/workflow.gif)
+### Salida transparente para componer
+
+| Pila de páginas | Muro de documentos |
+|---|---|
+| ![Pila de páginas](assets/alpha-stack.gif) | ![Muro de documentos](assets/alpha-wall.gif) |
+| **Diseño de revista** | **Composición vertical** |
+| ![Diseño de revista](assets/alpha-journal.gif) | ![Composición vertical](assets/alpha-portrait.gif) |
+
+Estos GIF usan el canal alfa realmente exportado sobre fondos diferentes: no es croma verde ni un tablero incrustado. Los GIF son vistas previas; la exportación transparente es **ProRes 4444 MOV**.
 
 ## Iniciar la versión web
 

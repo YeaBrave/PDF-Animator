@@ -1,19 +1,48 @@
 <div align="center">
   <img src="docs/assets/brand.svg" alt="PDF Animator" width="760">
   <p><strong>Turn documents into clear, focused motion.</strong></p>
-  <p>A local-first workspace for PDF, images, annotations, and camera-driven video.</p>
+  <p>Turn PDF pages and images into animated explainers with focused annotations and camera moves.</p>
   <p>Web · Native macOS · Native Windows · English by default</p>
   <p><a href="docs/README.zh-CN.md">简体中文</a> · <a href="docs/README.ja.md">日本語</a> · <a href="docs/README.de.md">Deutsch</a> · <a href="docs/README.fr.md">Français</a> · <a href="docs/README.es.md">Español</a></p>
-  <p><a href="#quick-start-web">Quick start</a> · <a href="docs/USER_GUIDE.md">User guide</a> · <a href="docs/BUILD.md">Native builds</a> · <a href="docs/ACKNOWLEDGMENTS.md">Credits</a> · <a href="LICENSE">MIT</a></p>
+  <p><a href="#download-and-start">Download</a> · <a href="docs/INSTALL.md">Installation</a> · <a href="docs/USER_GUIDE.md">User guide</a> · <a href="docs/BUILD.md">Native builds</a> · <a href="docs/ACKNOWLEDGMENTS.md">Credits</a> · <a href="LICENSE">MIT</a></p>
 </div>
 
-[![Watch the PDF Animator product montage](docs/assets/product-demo-poster.jpg)](docs/assets/product-demo.mp4)
+## Download and start
 
-<p align="center"><a href="docs/assets/product-demo.mp4"><strong>Watch the product montage · 64 seconds</strong></a></p>
+Choose your device. **Desktop downloads are ready to use—no Node.js, Python, browser, or separate FFmpeg installation.**
+
+| Your device | Download | Start using it |
+|---|---|---|
+| **Windows 10/11 · 64-bit** | **[Download Windows installer (.exe)](https://github.com/YeaBrave/PDF-Animator/releases/latest/download/PDF-Animator-Windows-x64-Setup.exe)** | Run the installer, then open PDF Animator from the Start menu. |
+| **Mac · Apple silicon (M1, M2, M3, M4, M5…)** | **[Download Apple silicon (.dmg)](https://github.com/YeaBrave/PDF-Animator/releases/latest/download/PDF-Animator-macOS-Apple-Silicon.dmg)** | Open the disk image, drag the app to Applications, then open it. |
+| **Mac · Intel** | **[Download Intel (.dmg)](https://github.com/YeaBrave/PDF-Animator/releases/latest/download/PDF-Animator-macOS-Intel.dmg)** | Open the disk image, drag the app to Applications, then open it. |
+| **Web · run on your computer** | **[Set up the local web version](docs/INSTALL.md#web)** | Install once, or ask your coding agent to do it. |
+
+Not sure which Mac? Open **Apple menu → About This Mac**: “Chip: Apple M…” means Apple silicon; “Processor: Intel…” means Intel. [Installation details](docs/INSTALL.md) · [All release downloads](https://github.com/YeaBrave/PDF-Animator/releases/latest)
+
+If PDF Animator helps your work, **[give the project a Star ⭐](https://github.com/YeaBrave/PDF-Animator/stargazers)** to support it.
+
+[![PDF Animator animated product overview](docs/assets/product-overview.gif)](docs/assets/product-demo.mp4)
+
+<p align="center"><a href="docs/assets/product-demo.mp4">Watch the full product film · 64 seconds</a></p>
+
+## See it in motion
+
+| Camera motion | Focused annotation | Document composition |
+|---|---|---|
+| ![Camera motion demonstration](docs/assets/demo-camera.gif) | ![Focused annotation demonstration](docs/assets/demo-highlight.gif) | ![Document composition demonstration](docs/assets/demo-layout.gif) |
 
 ## The workspace
 
-![PDF Animator workbench](docs/assets/workbench.png)
+**English**
+
+![English PDF Animator workbench](docs/assets/workbench.png)
+
+**简体中文**
+
+![中文完整工作台](docs/assets/workbench-zh.png)
+
+Choose your language at the top of the app. The document itself stays in its original language.
 
 ## Make the evidence the subject
 
@@ -45,11 +74,15 @@ The workbench screenshots and workflow capture come from the running application
 
 ### Transparent output, ready to composite
 
-![Real alpha-channel output over two backgrounds](docs/assets/alpha-preview.gif)
+| Paper stack | Document wall |
+|---|---|
+| ![Transparent paper-stack animation](docs/assets/alpha-stack.gif) | ![Transparent document-wall animation](docs/assets/alpha-wall.gif) |
+| **Journal layout** | **Portrait composition** |
+| ![Transparent journal animation](docs/assets/alpha-journal.gif) | ![Transparent portrait animation](docs/assets/alpha-portrait.gif) |
 
-The document animation above uses the exported alpha channel over changing backgrounds—not a green-screen key or a baked checkerboard. The preview is flattened for display in Markdown; the application's transparent export is ProRes 4444 MOV.
+These examples use the exported alpha channel over different backgrounds—not a green-screen key or a baked checkerboard. They are GIF previews for this page; transparent export is **ProRes 4444 MOV** for compositing in your video editor.
 
-## Platforms
+## Platform details
 
 | Version | Interface and rendering | To run |
 |---|---|---|
@@ -59,7 +92,9 @@ The document animation above uses the exported alpha channel over changing backg
 
 Native applications are not WebView wrappers and do not need Node.js or Chrome installed. GPU paths depend on the platform, driver, and codec. Windows H.264 prefers NVENC or Media Foundation when available, with a software fallback; installing CUDA Toolkit is not required. ProRes compression uses the CPU.
 
-## Quick start: web
+## Local web setup (optional)
+
+Prefer the desktop app? Use the [installers above](#download-and-start); no build steps are needed. The following is only for running the web version locally.
 
 ### 1. Install prerequisites
 
@@ -120,7 +155,12 @@ Report the actual URL, commands run, and any unresolved setup issue.
 
 See the [full guide](docs/USER_GUIDE.md) for canvas navigation, spotlight behavior, transparency, and export settings.
 
-## Build native applications
+## Build from source (developers)
+
+Desktop users can install the ready-made app from [Releases](https://github.com/YeaBrave/PDF-Animator/releases/latest). The commands below are for compiling your own native binaries.
+
+<details>
+<summary>Show native build commands</summary>
 
 ~~~sh
 # macOS: run on a Mac with Xcode Command Line Tools
@@ -132,6 +172,8 @@ bash desktop-native/windows/build.sh ./release/windows
 ~~~
 
 See [Build from source](docs/BUILD.md) for toolchain requirements and packaging. The Windows recipe downloads and verifies its build dependencies; those tools are not shipped inside the application.
+
+</details>
 
 ## Project layout
 

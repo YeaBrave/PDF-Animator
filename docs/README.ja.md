@@ -4,11 +4,44 @@
 
 [English](../README.md) · [简体中文](README.zh-CN.md) · 日本語 · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md)
 
-![実際のワークスペース](assets/workbench.png)
-
-[▶ Product montage · MP4](assets/product-demo.mp4)
-
 PDF・画像を読み込み、重要な箇所に注釈を付け、カメラワークを並べて動画にするローカル優先のアプリです。Web版、ネイティブmacOS版、ネイティブWindows版があります。
+
+## ダウンロードして使う
+
+お使いの環境を選んでください。**デスクトップ版は必要な実行部品を同梱。Node.js、Python、ブラウザー、FFmpegを別途インストールする必要はありません。**
+
+| 環境 | ダウンロード | 起動方法 |
+|---|---|---|
+| **Windows 10/11 · 64ビット** | **[Windowsインストーラー (.exe)](https://github.com/YeaBrave/PDF-Animator/releases/latest/download/PDF-Animator-Windows-x64-Setup.exe)** | インストーラーを実行し、スタートメニューから開きます。 |
+| **Mac · Apple silicon（M1 / M2 / M3 / M4 / M5…）** | **[Apple silicon版 (.dmg)](https://github.com/YeaBrave/PDF-Animator/releases/latest/download/PDF-Animator-macOS-Apple-Silicon.dmg)** | ディスクイメージを開き、Applicationsにドラッグして起動します。 |
+| **Mac · Intel** | **[Intel版 (.dmg)](https://github.com/YeaBrave/PDF-Animator/releases/latest/download/PDF-Animator-macOS-Intel.dmg)** | ディスクイメージを開き、Applicationsにドラッグして起動します。 |
+| **Web · ローカル実行** | **[Web版セットアップ](INSTALL.md#web)** | 初回のみセットアップ。コーディングエージェントにも依頼できます。 |
+
+Macの種類は **Appleメニュー → このMacについて** で確認できます。「チップ：Apple M…」はApple silicon、「プロセッサ：Intel…」はIntelを選択します。 [インストールの詳細](INSTALL.md) · [すべてのダウンロード](https://github.com/YeaBrave/PDF-Animator/releases/latest)
+
+役に立ったら [Star ⭐ でプロジェクトを応援してください](https://github.com/YeaBrave/PDF-Animator/stargazers)。
+
+[![製品アニメーション](assets/product-overview.gif)](assets/product-demo.mp4)
+
+[製品動画を見る · 64秒](assets/product-demo.mp4)
+
+### 動きを見る
+
+| カメラワーク | 注釈の強調 | 文書レイアウト |
+|---|---|---|
+| ![カメラワーク](assets/demo-camera.gif) | ![注釈の強調](assets/demo-highlight.gif) | ![文書レイアウト](assets/demo-layout.gif) |
+
+### ワークスペース
+
+**English**
+
+![English](assets/workbench.png)
+
+**简体中文**
+
+![简体中文](assets/workbench-zh.png)
+
+画面上部で言語を切り替えられます。読み込んだ文書の言語は変わりません。
 
 ## 主な機能
 
@@ -20,7 +53,15 @@ PDF・画像を読み込み、重要な箇所に注釈を付け、カメラワ�
 - 1080/4K、4画角、60fps。H.264 MP4または実際のアルファを含むProRes 4444 MOV。
 - 英語・中国語・日本語・ドイツ語・フランス語・スペイン語。初期言語は英語です。
 
-![実際の操作](assets/workflow.gif)
+### 透明出力を合成する
+
+| 紙のスタック | 文書ウォール |
+|---|---|
+| ![紙のスタック](assets/alpha-stack.gif) | ![文書ウォール](assets/alpha-wall.gif) |
+| **ジャーナル** | **縦長構図** |
+| ![ジャーナル](assets/alpha-journal.gif) | ![縦長構図](assets/alpha-portrait.gif) |
+
+実際のアルファ付き出力を別の背景に重ねたGIFです。グリーンバック合成や焼き込みチェッカーではありません。GIFは表示用のプレビューで、透明書き出しは **ProRes 4444 MOV** です。
 
 ## Web版を起動
 

@@ -1,5 +1,7 @@
 # Build from source
 
+**Just want to use PDF Animator? [Download a ready-made installer](INSTALL.md).** Building from source is optional and intended for developers. Native desktop downloads do not require Node.js, Python, or an external FFmpeg installation.
+
 ## Local web
 
 Requirements: Node.js 22.22.3 in the 22.x line, npm, Chrome/Edge, FFmpeg and ffprobe. The OS save dialog supports macOS and Windows.

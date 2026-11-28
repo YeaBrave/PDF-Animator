@@ -6,13 +6,44 @@
   <p><a href="../README.md">English</a> · 简体中文 · <a href="README.ja.md">日本語</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a></p>
 </div>
 
-[![产品混剪](assets/product-demo-poster.jpg)](assets/product-demo.mp4)
-
-[观看产品混剪 · 约64秒](assets/product-demo.mp4)
-
-![真实工作台](assets/workbench.png)
-
 PDF Animator 面向研究解读、课程、报告和文档演示：导入原件、标出重点、编排镜头，再导出视频。不必为每段内容重新搭建关键帧。
+
+## 下载并开始使用
+
+按设备选择即可。**桌面安装包已包含运行组件，无需另外安装 Node.js、Python、浏览器或 FFmpeg。**
+
+| 你的设备 | 直接下载 | 如何打开 |
+|---|---|---|
+| **Windows 10/11 · 64 位** | **[下载 Windows 安装程序（.exe）](https://github.com/YeaBrave/PDF-Animator/releases/latest/download/PDF-Animator-Windows-x64-Setup.exe)** | 运行安装程序，再从开始菜单打开 PDF Animator。 |
+| **Mac · Apple 芯片（M1 / M2 / M3 / M4 / M5…）** | **[下载 Apple 芯片版（.dmg）](https://github.com/YeaBrave/PDF-Animator/releases/latest/download/PDF-Animator-macOS-Apple-Silicon.dmg)** | 打开磁盘映像，拖入 Applications，然后打开应用。 |
+| **Mac · Intel 芯片** | **[下载 Intel 芯片版（.dmg）](https://github.com/YeaBrave/PDF-Animator/releases/latest/download/PDF-Animator-macOS-Intel.dmg)** | 打开磁盘映像，拖入 Applications，然后打开应用。 |
+| **Web · 在本机浏览器运行** | **[网页版安装说明](INSTALL.md#web)** | 首次安装一次，也可交给智能体完成。 |
+
+不知道 Mac 芯片？点击 **苹果菜单 → 关于本机**：“芯片 Apple M…”选 Apple 版，“处理器 Intel…”选 Intel 版。 [安装详情](INSTALL.md) · [全部发布下载](https://github.com/YeaBrave/PDF-Animator/releases/latest)
+
+觉得好用的话，欢迎 [点个 Star ⭐ 支持项目](https://github.com/YeaBrave/PDF-Animator/stargazers)。
+
+[![产品动效预览](assets/product-overview.gif)](assets/product-demo.mp4)
+
+[观看完整产品混剪 · 64 秒](assets/product-demo.mp4)
+
+### 动效演示
+
+| 运镜演示 | 重点标注 | 文献编排 |
+|---|---|---|
+| ![运镜演示](assets/demo-camera.gif) | ![重点标注](assets/demo-highlight.gif) | ![文献编排](assets/demo-layout.gif) |
+
+### 完整工作台
+
+**English 界面**
+
+![English 界面](assets/workbench.png)
+
+**简体中文界面**
+
+![简体中文界面](assets/workbench-zh.png)
+
+在软件顶部切换语言；导入的文献内容保持原语言。
 
 ## 核心能力
 
@@ -25,11 +56,21 @@ PDF Animator 面向研究解读、课程、报告和文档演示：导入原件�
 - **本地优先**：网页服务只监听回环地址；原生端不套 WebView，不依赖安装 Node.js 或浏览器。
 - **六语言**：英文、简体中文、日文、德文、法文、西班牙文，新安装默认英文，可保存语言偏好。
 
-![真实操作](assets/workflow.gif)
+### 透明通道：接到你的画面里
+
+| 纸张堆叠 | 资料墙 |
+|---|---|
+| ![纸张堆叠](assets/alpha-stack.gif) | ![资料墙](assets/alpha-wall.gif) |
+| **期刊编排** | **竖屏构图** |
+| ![期刊编排](assets/alpha-journal.gif) | ![竖屏构图](assets/alpha-portrait.gif) |
+
+这些 GIF 使用真实导出的透明通道叠在不同背景上，不是绿幕抠像，也不是把棋盘格烘进视频。网页动图仅用于预览；软件透明导出为 **ProRes 4444 MOV**。
 
 演示使用软件自带的示例 PDF，来自真实运行界面。示例图表只用于展示功能，不代表研究结论。
 
-## 网页版快速安装
+## 本地网页版安装（可选）
+
+桌面用户直接下载上方安装包即可，无需以下构建步骤。下列说明仅适用于本地运行 Web 版。
 
 准备 Node.js 22.22.3（22.x）、Chrome/Edge、FFmpeg 和 ffprobe。macOS 可安装 brew install node@22 ffmpeg；Windows 使用对应安装程序或包管理器，并确保 ffmpeg/ffprobe 位于 PATH。
 
@@ -85,7 +126,12 @@ Delete/Backspace 删除选中标注；Cmd/Ctrl+Z 撤销，Cmd+Shift+Z、Ctrl+Shi
 
 全部60fps。透明 ProRes 文件较大；不需要透明时选 MP4。项目最长五分钟，无音频时间轴。
 
-## 原生端编译
+## 从源码构建（开发者）
+
+普通用户直接下载 [发布页安装包](https://github.com/YeaBrave/PDF-Animator/releases/latest)。以下命令只用于自行编译。
+
+<details>
+<summary>展开原生端构建命令</summary>
 
 在安装 Xcode Command Line Tools 的 Mac 上：
 
@@ -98,6 +144,8 @@ bash desktop-native/windows/build.sh ./release/windows
 Windows 命令是 macOS 上的固定交叉构建方案，不是 PowerShell 命令。详细依赖和包装见 [BUILD.md](BUILD.md)。
 
 macOS 使用原生 Metal 和 AVFoundation/VideoToolbox；Windows 使用 D3D11/Direct2D、PDFium/WIC/LunaSVG，并在驱动支持时优先硬件 H.264。无需安装 CUDA Toolkit；透明 ProRes 压缩仍由 CPU 完成。具体硬件速度以实际设备为准。
+
+</details>
 
 ## 说明、贡献与鸣谢
 
