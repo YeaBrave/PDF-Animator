@@ -29,16 +29,29 @@ function continuation(spec: PresetSpec, rest: RevealPage[], extra: number[], pro
     return {page: id, index: rest.length + k, x, y, width, height: width / ratio, rotation, zIndex: z - k, depth: -(rest.length + k), shadow: Math.max(6, last.shadow * .8)};
   };
 
-  if (family === 'stack' || family === 'column') {
-    // Keep the deck's own offset rhythm. Only when the next sheet would leave the frame does the
-    // step turn downward, so the tail continues the pile instead of starting a second one.
+  if (family === 'stack') {
+    // A gentle fan pinned to the last sheet's bottom edge: the tail stays on the deck while every
+    // extra edge separates by a degree and a half, so fifteen sheets never read as one page.
+    const pivot = {x: last.x + last.width / 2, y: last.y + last.height};
+    const base = {x: last.x + last.width / 2, y: last.y + last.height / 2};
+    const dir = base.x < 960 ? 1 : -1;
+    return extra.map((id, k) => {
+      const angle = dir * 1.8 * (k + 1), radians = angle * Math.PI / 180;
+      const dx = base.x - pivot.x, dy = base.y - pivot.y;
+      const cx = pivot.x + dx * Math.cos(radians) - dy * Math.sin(radians);
+      const cy = pivot.y + dx * Math.sin(radians) + dy * Math.cos(radians);
+      return slot(id, k, cx - last.width / 2, cy - last.height / 2, last.width, last.rotation + angle);
+    });
+  }
+
+  if (family === 'column') {
+    // The narrow column reads better continuing its own offset than fanning; when it reaches the
+    // left margin the step turns downward and keeps the same pitch.
     const step = {x: (last.x - rest[0].x) / Math.max(1, rest.length - 1), y: (last.y - rest[0].y) / Math.max(1, rest.length - 1)};
     const pitch = Math.hypot(step.x, step.y) || 12;
-    const margin = 12;
     let x = last.x, y = last.y, dx = step.x, dy = step.y;
     return extra.map((id, k) => {
-      if (dx < 0 && x + dx < margin) { dx = 0; dy = (dy < 0 ? -1 : 1) * pitch; }
-      else if (dx > 0 && x + dx + last.width > 1920 - margin) { dx = 0; dy = (dy < 0 ? -1 : 1) * pitch; }
+      if (dx < 0 && x + dx < 12) { dx = 0; dy = pitch; }
       x += dx; y += dy;
       return slot(id, k, x, y, last.width, last.rotation);
     });
