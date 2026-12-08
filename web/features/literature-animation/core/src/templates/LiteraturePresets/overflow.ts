@@ -30,18 +30,17 @@ function continuation(spec: PresetSpec, rest: RevealPage[], extra: number[], pro
   };
 
   if (family === 'stack' || family === 'column') {
-    // The deck is out of room on its own axis, so the tail fans around the last sheet's bottom
-    // edge: the sheets stay in one cluster and each new edge appears inside it.
-    const pivot = {x: last.x + last.width / 2, y: last.y + last.height};
-    const base = {x: last.x + last.width / 2, y: last.y + last.height / 2};
-    const dir = base.x < 960 ? 1 : -1;
-    const step = family === 'column' ? 1.35 : 1.15;
+    // Keep the deck's own offset rhythm. Only when the next sheet would leave the frame does the
+    // step turn downward, so the tail continues the pile instead of starting a second one.
+    const step = {x: (last.x - rest[0].x) / Math.max(1, rest.length - 1), y: (last.y - rest[0].y) / Math.max(1, rest.length - 1)};
+    const pitch = Math.hypot(step.x, step.y) || 12;
+    const margin = 12;
+    let x = last.x, y = last.y, dx = step.x, dy = step.y;
     return extra.map((id, k) => {
-      const angle = dir * step * (k + 1), radians = angle * Math.PI / 180;
-      const dx = base.x - pivot.x, dy = base.y - pivot.y;
-      const cx = pivot.x + dx * Math.cos(radians) - dy * Math.sin(radians);
-      const cy = pivot.y + dx * Math.sin(radians) + dy * Math.cos(radians) + 2 * (k + 1);
-      return slot(id, k, cx - last.width / 2, cy - last.height / 2, last.width, last.rotation + angle);
+      if (dx < 0 && x + dx < margin) { dx = 0; dy = (dy < 0 ? -1 : 1) * pitch; }
+      else if (dx > 0 && x + dx + last.width > 1920 - margin) { dx = 0; dy = (dy < 0 ? -1 : 1) * pitch; }
+      x += dx; y += dy;
+      return slot(id, k, x, y, last.width, last.rotation);
     });
   }
 
