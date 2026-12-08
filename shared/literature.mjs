@@ -1,5 +1,5 @@
-import {getPreset} from '../src/templates/LiteraturePresets/catalog.ts';
-import {getPresetTiming} from '../src/templates/LiteraturePresets/focus-scenarios.ts';
+import {getPreset} from '../web/features/literature-animation/core/src/templates/LiteraturePresets/catalog.ts';
+import {getPresetTiming} from '../web/features/literature-animation/core/src/templates/LiteraturePresets/focus-scenarios.ts';
 
 export const LOCKED_TIMING = Object.freeze({entryFrames:24,settleFrames:6,layerFrames:24,layerGap:3,returnFrames:18,tailFrames:12});
 export const OPACITY = Object.freeze({weak:.22,medium:.38,strong:.55});

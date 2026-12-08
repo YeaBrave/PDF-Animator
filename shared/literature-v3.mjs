@@ -1,5 +1,5 @@
-import {getPreset} from '../src/templates/LiteraturePresets/catalog.ts';
-import {getPresetTiming} from '../src/templates/LiteraturePresets/focus-scenarios.ts';
+import {getPreset} from '../web/features/literature-animation/core/src/templates/LiteraturePresets/catalog.ts';
+import {getPresetTiming} from '../web/features/literature-animation/core/src/templates/LiteraturePresets/focus-scenarios.ts';
 import {getEntranceEnd} from './literature.mjs';
 
 const choices=(value,allowed,label)=>{if(!allowed.includes(value))throw Error(`${label}无效`);return value;};

@@ -85,7 +85,8 @@ std::vector<Paper> sample(const LAProject& p,const std::vector<int>& ids,float f
   const int id=ids[i],extra=i>=count?i/count:0;
   const float ratio=p.ratios&&id<p.ratio_count&&std::isfinite(p.ratios[id])&&p.ratios[id]>0?p.ratios[id]:210.f/297;
   const float originalWidth=get(2),nominalHeight=get(3);
-  const float w=size>8?std::min(originalWidth,nominalHeight*ratio):originalWidth,h=w/ratio;
+  // The baked table already encodes the 9-15 continuation; never rescale a page by page count.
+  const float w=originalWidth,h=w/ratio;
   const float offset=extra?std::min(92.f,extra*8.f):0;
   papers.push_back({{id,{get(0)+(originalWidth-w)/2-offset,get(1)+(nominalHeight-h)/2+offset,w,h},get(4)-std::min(extra,6)*.45f,get(5)},
     static_cast<int>(get(6)*4)-extra});
