@@ -22,3 +22,6 @@ public/literature-animation/pdfjs/
 *.mov
 *.wav
 !docs/assets/product-demo.mp4
+
+# 项目材料：安装包、验证记录、归档、备份。只留在本地，不进版本库。
+_材料/

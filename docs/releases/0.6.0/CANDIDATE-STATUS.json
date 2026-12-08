@@ -1,0 +1,11 @@
+{
+  "version": "0.6.0",
+  "candidateOnly": true,
+  "remoteHEADUnchanged": "eb564908999b9511f665a591d91ab96de31db095",
+  "publicReleaseStill": "v0.5.0",
+  "manualApprovalRequired": true,
+  "allSourcePackageEntriesReopened": true,
+  "nativeSourceHashesMatchTestedBuilds": true,
+  "sourceChangedPaths": 42,
+  "webURL": "http://127.0.0.1:5206/"
+}

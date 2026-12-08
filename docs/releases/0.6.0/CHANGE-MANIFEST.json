@@ -1,0 +1,170 @@
+{
+  "CHANGELOG.md": {
+    "before": null,
+    "after": "2d25a5ab17d203c40dcc8a874d06276802a223d9ba1fea6ef62b25ee907a7cf5"
+  },
+  "README.md": {
+    "before": "98c9078c35cba16f19e7c5bd61a5fb226d525998c03298edb9ca79ea2ea3b6e7",
+    "after": "035ff2dca160675eb105bf403887bcf63847e700db601ca75605ecf284a67fa7"
+  },
+  "desktop-native/core/src/literature_scene.cpp": {
+    "before": "696e99fb9d58dcfcef5ca63b435875d0f239b5780d2cc8669079e36a74f3dbbe",
+    "after": "b1b58da58a4a40b3fe75f5598e8f069a29b48e6f0f8baa7ea70a507f0298734e"
+  },
+  "desktop-native/core/src/preset_poses.inc": {
+    "before": "55ed30fda7263cf2c05b6d93cd62856720eea9389da19369adac0c1a9c10449b",
+    "after": "86d84fbf19fc5324e7923eb92fbb5ef0f23141b30aa680b489d8e5c6bf7e5f41"
+  },
+  "desktop-native/core/tests/fifteen_page_test.cpp": {
+    "before": null,
+    "after": "1938b37b3ce9cac8ec6fa368a52c7b588a8275829386b686fbd1455d15ff4d8a"
+  },
+  "desktop-native/macos/App/MetalCompositionView.swift": {
+    "before": null,
+    "after": "43ec5c6b030abc0a1aeca3c0b90c6bbc40e961992fd061d2aff1ea778bfe2390"
+  },
+  "desktop-native/macos/App/WorkbenchModel.swift": {
+    "before": "ac7842f516a9bd906e91bcff55569e1c14a807772809fa90a8afaffb38a1ae86",
+    "after": "f1a486079465e4e09c0a51fb4441a073f445d520ea9ca1a604ade2b87f36e19a"
+  },
+  "desktop-native/macos/App/WorkbenchView.swift": {
+    "before": "3266b7d366b233e98b19bea18dee6a301246b328fe348a091abd7d9d0f54b485",
+    "after": "9615dffa5e92fc9335c478c988eca81357cb80218e844c7a6feece8254636d0a"
+  },
+  "desktop-native/macos/App/main.swift": {
+    "before": "fb37fead3e028f7e9ecdae45c60a7249b546eeca87998cd92bfe6f58ce147e62",
+    "after": "5fa637e708ddfbad50b249afc2f234772a4d6ccb30d7cc1b878d857dfa1dbb19"
+  },
+  "desktop-native/macos/Renderer/NativeLanguage.swift": {
+    "before": "615bcde3d96e2757cef723ece01f064cc0c233e05e1b2dbd05bbbb1e3d82ba6c",
+    "after": "9887b952ecde527dfdc9f1ea3fe9c7fd109322108c288b2cdb450f3e8404bd76"
+  },
+  "desktop-native/macos/Renderer/NativeMetalPreview.swift": {
+    "before": "ba92feaa3f45afafb34ab068815692e7b692e309dd3e3b06ead965148587520c",
+    "after": "f649c41194d52f6b748ef46022161eabf42bf4cdc35b0c9c5b46716bf8b927c6"
+  },
+  "desktop-native/macos/Renderer/NativePreviewShadow.swift": {
+    "before": null,
+    "after": "57fc93963fbed415217d1e2bf02129861f0178b7c4cd465e4aa6596d5ad29ee2"
+  },
+  "desktop-native/macos/Renderer/NativeProject.swift": {
+    "before": "bd090f8d9c2b948342b99d9971ee9772446670ef457afdbe62369eed648f7986",
+    "after": "b9d2848064f2d58d42d5a8e6e7726722e72cf4bcf9d304a922d6d05b629bd6ec"
+  },
+  "desktop-native/macos/Renderer/NativeUpdate.swift": {
+    "before": null,
+    "after": "d036a4b1fdb1ac55545165cc21ec9970c37e93b2c6ab88f2828eb05240d0c741"
+  },
+  "desktop-native/tools/build-macos.sh": {
+    "before": "785d6a1c72e20f0630f6915c4b42038103140d68a29fe0a324a603d6fa52a2e7",
+    "after": "fed9b792af96ac71a06e3e27483bb041757181a539e45658bca28704882df9e2"
+  },
+  "desktop-native/windows/build.sh": {
+    "before": "a173a6f8a692a63f0361edbf4d3b0ae91e26cd8c5b90e7b3df929026719851e8",
+    "after": "f3571a5ab4d8180c712a8b326d31fdbbbe45aa72bce190124de1bf7c99217aff"
+  },
+  "desktop-native/windows/localization.hpp": {
+    "before": "85567bd5a5da11e406b5bb04de1bbdc8b6e56c87bb124fbbde51105a4f0f57ef",
+    "after": "419547c37c1d2efe8af50a1ea79cff1a6b11644ac190007112d56a4405b1002e"
+  },
+  "desktop-native/windows/main.cpp": {
+    "before": "2961995830bf332c468fe725d714f956ce1cbf7e194be52deb13bbebc0eb1d90",
+    "after": "c0a641153b1dc19047a1c89afa28a1c77f372f73b680fd627b8aeea400eb8dd7"
+  },
+  "desktop-native/windows/render.hpp": {
+    "before": "35ab3c8e8da4f2b1743d9b1cb5bf49669dc4a9b59910e960e835f8755e3a9446",
+    "after": "142a8e8b7b2caf16a81ef504b17f7cfb96fca9fa5701a2c27d5545ddec311f4d"
+  },
+  "desktop-native/windows/setup.nsi": {
+    "before": "e50b82366d6c9406ae3ad39460cd3356d10fbb32dd686235d84c9bbc50a12774",
+    "after": "327d2854b04415bab729d95c1be0dc9cf7d24af48497543902aba550e136c437"
+  },
+  "desktop-native/windows/update.hpp": {
+    "before": null,
+    "after": "556f6123920e5e89e4a9e45ac83573041768c459b0021eeaf67f4dacffcd9a15"
+  },
+  "desktop-native/windows/version.hpp": {
+    "before": null,
+    "after": "d88ff45af853c0a7cf2cefcc8c85f862dce05b773bc1687288e1b601d36e411b"
+  },
+  "desktop-native/windows/version.rc": {
+    "before": null,
+    "after": "e32bd304597338c7c5674b8e473ad9421b6a21f0b461c086035f8bd974f0a7db"
+  },
+  "docs/USER_GUIDE.md": {
+    "before": "716c2f6ce50454ab8ba43a124dda03a8193765870c04eafb79050af61d2297b4",
+    "after": "2bdac244a9a2a4d9087334603bf1b9b8a0ab7d90b85ae56e299c54404fefe132"
+  },
+  "package-lock.json": {
+    "before": "2a036e1f17cfae8085ccbea97b5f906898e6732aa35e3ffb9e327261ac609753",
+    "after": "deafbaa567dcb1396e2d7bdeef080e1f9cb5bf4536e6a9896c180ef548b7f3b7"
+  },
+  "package.json": {
+    "before": "2b4b7841f8209859e083f38e07800bbde9a94a49dd77cdbf8cec39e5880b7ba0",
+    "after": "65d25bc359989f95fafe616c7f833292b255951838bf549b7838a88af5a2aa7c"
+  },
+  "scripts/bake-native-presets.mjs": {
+    "before": null,
+    "after": "a8bbbbdb0e72322a97d94c22cc053ec5e62917c58700fce4e32400e641a0d2a7"
+  },
+  "server/final-literature.mjs": {
+    "before": "22298f78499698d0b620a241f0e52a1a84cff0b81729ba916279f5e7fd204e01",
+    "after": "4c48c6013f2e7c9ea38a0cbf5680c41af12376b7dd0fe15e66945bc3ebcf078d"
+  },
+  "server/update-check.mjs": {
+    "before": null,
+    "after": "1e02a51cea10d752c620ae3a20f7dd29a5d1bc22260f0e5c3abfa324c3df18ed"
+  },
+  "tests/presets-expanded.test.mjs": {
+    "before": null,
+    "after": "c89d610a987c24eabe6977fa47072649be5b46a98dfb234434e3b47f4a31df5e"
+  },
+  "tests/update-check.test.mjs": {
+    "before": null,
+    "after": "1d39b14b05c619ddee2a6d287249b319e38a3babbebc75d48ac1ec147ae0bf40"
+  },
+  "tests/version.test.mjs": {
+    "before": null,
+    "after": "e61e05bf8e9f5867aa27ef3e027e603b3ad76264dcfee57d73b18cfb41a22f49"
+  },
+  "tests/web-library.test.mjs": {
+    "before": null,
+    "after": "60b117bf00e8cab13c10315cacedd61cd2b27fd2cf7f95f775f36c5d1e318e40"
+  },
+  "web/features/literature-animation/LiteratureAnimationPage.vue": {
+    "before": "72ac5f712cb0a347a4f8b2516bef7e228e54fff12efd506a6a6c9503d7e1f804",
+    "after": "383d8e1b097075415bee69a9fa4107e77d0891f894888089bba39f5b07880e37"
+  },
+  "web/features/literature-animation/core/shared/literature-v3.d.mts": {
+    "before": "a708b2886da1ecd646b2f3a1e0f0d60e9217eb8aaf9d8078dc5a26da74d08045",
+    "after": "dfb00cddc1abfa835dcf92d6f278d6778cf43a0b662b7a9c2936d92ae1f691af"
+  },
+  "web/features/literature-animation/core/shared/literature-v3.mjs": {
+    "before": "002b96b48ecadca87de71f151776e99f6d2d7c154e04afb4718cfc979b5d33e7",
+    "after": "76fa01351c04e0f54fa124bcc5d200a29c9f8fdbe42579b32e08b897d6a48c28"
+  },
+  "web/features/literature-animation/core/src/templates/LiteraturePresets/catalog.ts": {
+    "before": "332323144c28bd9e0a6bea2cf95d15aa616fcc6f634fffd351236dee0be0bf77",
+    "after": "6fb086a4c77181462a2a49e4bce3fc351b8aa1f144d7d36cf4bd7e6f99efe7a6"
+  },
+  "web/features/literature-animation/core/src/templates/LiteraturePresets/expanded-layout.ts": {
+    "before": null,
+    "after": "7b29f4e336e05566b45947cf5484c94ee77d39ed6e492bc369578682abe2cf52"
+  },
+  "web/features/literature-animation/core/src/templates/LiteraturePresets/viewport.ts": {
+    "before": "bed7b0351fdd2e00ca2e7ba0467c013a810dd6caa4bbefb79c7a1d9a40e8f6c6",
+    "after": "784ff627838861862b20230a26b32e6be3821bbadba98ff2f6224ed3e18bef7c"
+  },
+  "web/features/literature-animation/workstation-language.ts": {
+    "before": "85fc222a320ab9a0a28eb5771ae04c19ab5a158080efc91bcb07a4cc04b5ccb3",
+    "after": "6cb60959464e78920aebd81c208f5e3d2f554ee50b197bc637da48175e78f5ea"
+  },
+  "web/features/literature-animation/workstation-translations.json": {
+    "before": "48555daceefa782c111b3cdbca87f9522f120697a293108b79c220cca6dd3993",
+    "after": "da98354c0f525cedec37e9e0644618e9910949431b1dde71ac735246fb7d24a1"
+  },
+  "web/services/update-service.ts": {
+    "before": null,
+    "after": "a80d2cf04a9bdfb476632c6b3be4eca8e11185f00c170a3d0e7c980a2a0cc9b1"
+  }
+}
