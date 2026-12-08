@@ -42,7 +42,7 @@ void store_language(int value){
  const auto code=app_locale::codes[app_locale::language];
  RegSetKeyValueW(HKEY_CURRENT_USER,L"Software\\PDFAnimator",L"Language",REG_SZ,code,DWORD((wcslen(code)+1)*sizeof(wchar_t)));
 }
-enum Id {openPdf=100,openImages,zoom,materials,preview,preset,aspect,quality,background,highlight,underline,play,timeline,exportId,cancelId,statusId,presetToggle,markColor,styleToggle,opacityId,weightId,timingToggle,liftId,holdId,revealId,saveVideoId,
+enum Id {openPdf=100,openImages,zoom,materials,preview,preset,aspect,quality,background,highlight,underline,play,timeline,exportId,cancelId,statusId,presetToggle,markColor,styleToggle,opacityId,weightId,timingToggle,liftId,holdId,revealId,saveVideoId,instantFocusId,
   returnCanvas,textValue,firstExtraTool,firstFrameButton=160,removeSelection,fontScaleId,strokeColorId,strokeWeightId,featherId,undoAction,redoAction,languageId,githubId,selectAllAssets,invertAssets,removeAssets,checkUpdates,firstPreset=200,firstMark=300,firstDelete=3500};
 constexpr UINT exported=WM_APP+1,progressed=WM_APP+2,previewComposed=WM_APP+3,updateChecked=WM_APP+4;
 constexpr UINT_PTR playTimer=1,presetTimer=2,markRasterTimer=91;
@@ -65,7 +65,7 @@ struct State {
   HWND languageBox{},githubButton{},frameLabel{},allAssets{},invertAssetsButton{},removeAssetsButton{},updateButton{};
   int libraryZoomY{202};
   app_update::Client updater;std::mutex updateLock;app_update::Result updateResult,pendingUpdate;bool updateComplete{};
-  HWND window{},pages{},view{},seek{},trackTip{},status{},import{},images{},zoomSlider{},presetBox{},aspectBox{},qualityBox{},bgBox{},markHigh{},markLine{},transport{},exportButton{},cancel{},inspector{},styleButton{},colorButton{},opacity{},weight{},timingButton{},lift{},hold{},reveal{},saveVideo{};
+  HWND window{},pages{},view{},seek{},trackTip{},status{},import{},images{},zoomSlider{},presetBox{},aspectBox{},qualityBox{},bgBox{},markHigh{},markLine{},transport{},exportButton{},cancel{},inspector{},styleButton{},colorButton{},opacity{},weight{},timingButton{},lift{},hold{},reveal{},saveVideo{},instantFocus{};
   HWND canvasReturn{},textInput{};std::array<HWND,5> extraTools{};
   bool sourceView{},syncingText{},binMoving{};int dragSource{-1};POINT binStart{};
   std::wstring nextText;MarkExtra nextTextStyle{},nextSpotStyle{};HWND firstFrameControl{},deleteMark{},fontScale{},strokeColor{},strokeWeight{},feather{};
@@ -165,15 +165,16 @@ MarkExtra* style_meta(State& s){
 }
 bool mark_selected(State& s){return active_mark(s)&&styled_mark(s)==active_mark(s);}
 void captions(State& s);
-void stop_play(State&);void cancel_mark_drag(State&);void end_style_focus(State&);void close_mark_view(State&);void synchronize(State&,bool=true);bool page_is_selected(const State&);
+void stop_play(State&);void cancel_mark_drag(State&);void end_style_focus(State&);void close_mark_view(State&);void synchronize(State&,bool=true);bool page_is_selected(const State&);void set_status(State&,const std::wstring&);
 std::vector<int> library_pages(const Edit& edit){
  std::vector<int> result;if(!edit.source)return result;
  for(int i=0;i<int(edit.source->ratios.size());++i)if(std::find(edit.removedPages.begin(),edit.removedPages.end(),i)==edit.removedPages.end())result.push_back(i);
  return result;
 }
 void update_caption(State& s){
- std::wstring title=app_locale::text(s.updater.running()?L"Checking updates…":!s.updateComplete?L"Check updates":s.updateResult.status==app_update::Status::Available?L"Update available":s.updateResult.status==app_update::Status::Current?L"Up to date":L"Updates unavailable");
- SetWindowTextW(s.updateButton,title.c_str());EnableWindow(s.updateButton,!s.updater.running());
+ // The version is drawn as a fixed label; this control only starts a check.
+ const auto title=app_locale::text(s.updater.running()?L"Checking updates…":L"Check updates");
+ SetWindowTextW(s.updateButton,title);EnableWindow(s.updateButton,!s.updater.running());
 }
 void check_updates(State& s){
  if(s.updater.running())return;
@@ -199,6 +200,7 @@ void select_assets(State& s,bool invert){
  auto visible=library_pages(s.edit);std::vector<int32_t> next;
  if(!invert)for(int page:s.edit.pages)if(std::find(visible.begin(),visible.end(),page)!=visible.end()&&std::find(next.begin(),next.end(),page)==next.end())next.push_back(page);
  for(int page:visible)if(invert?std::find(s.edit.pages.begin(),s.edit.pages.end(),page)==s.edit.pages.end():std::find(next.begin(),next.end(),page)==next.end())next.push_back(page);
+ if(next.size()>15){next.resize(15);set_status(s,app_locale::text(L"A preset arranges at most 15 pages; the first 15 were kept."));}
  s.edit.pages=std::move(next);if(s.edit.pages.empty()){s.compositionBuffer.reset();s.previewFrame=-1;}if(!page_is_selected(s)){close_mark_view(s);s.selectedMark=-1;s.selectedSegment=-3;}synchronize(s);
 }
 
@@ -237,6 +239,7 @@ void check_span_structure(State& s){
 const std::vector<ClipSpan>& clip_spans(State&);
 void scroll_info(State&);void reveal_clip(State&,int);
 void synchronize(State& s,bool controls){
+  if(s.instantFocus)SendMessageW(s.instantFocus,BM_SETCHECK,s.edit.instantFocus?BST_CHECKED:BST_UNCHECKED,0);
   if(controls){
     check_span_structure(s);s.previewDirty=true;s.timelineDirty=true;s.timelineFrames=duration(s);
     if(s.previewSnapshot&&s.previewSnapshot->source!=s.edit.source)s.compositionBuffer.reset();
@@ -443,6 +446,7 @@ void align_canvas_tools(State& s,int middle,int width){
   place(s.strokeColor,text,98);place(s.strokeWeight,text,146,s.propLabels[3]);place(s.deleteMark,active&&mark_selected(s),std::max(68,widest(L"Delete")+20));
   const bool cap=s.selectedSegment==-1||s.selectedSegment==-2;
   place(s.lift,(active||cap)&&s.edit.source,154,s.propLabels[5]);place(s.hold,active&&!cap,149,s.propLabels[6]);
+  place(s.instantFocus,s.edit.source!=nullptr,208);
   if(properties)y+=33;
   if(s.sourceView){
     // Keep the source viewport fixed while switching tools; long translations wrap within the reserved inspector band.
@@ -799,7 +803,7 @@ void draw_preset_icon(Graphics& g,int presetIndex,Rect tile,int movingFrame){
   constexpr int pages[]{0,1,2,3,4,5,6,7};
   constexpr float ratios[]{.7071f,.7071f,.7071f,.7071f,.7071f,.7071f,.7071f,.7071f};
   constexpr int pageCounts[]{4,4,4,4,5,6,5,8,7,6,5,5,5};
-  LAProject project{pages,pageCounts[presetIndex],ratios,int32_t(std::size(ratios)),nullptr,0,presetIndex,0,0};
+  LAProject project{pages,pageCounts[presetIndex],ratios,int32_t(std::size(ratios)),nullptr,0,presetIndex,0,0,0,0,0};
   std::array<LALayer,std::size(pages)> layers{};
   const int last=std::max(0,la_intro(&project)-1);
   const auto scene=la_scene(&project,movingFrame<0?last:std::min(movingFrame,last),layers.data(),int32_t(layers.size()),nullptr,0);
@@ -1391,8 +1395,10 @@ LRESULT CALLBACK child(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
       if(x%(tile.width+tile.gap)>=tile.width||y%(tile.height+tile.gap)>=tile.height)return 0;
       if(y%(tile.height+tile.gap)>=tile.height-28){OneEdit operation(*s);
         auto found=std::find(s->edit.pages.begin(),s->edit.pages.end(),index);
-        if(found==s->edit.pages.end())s->edit.pages.push_back(index);
-        else s->edit.pages.erase(found);
+        if(found==s->edit.pages.end()){
+          if(s->edit.pages.size()>=15)set_status(*s,app_locale::text(L"A preset arranges at most 15 pages; clear one first."));
+          else s->edit.pages.push_back(index);
+        }else s->edit.pages.erase(found);
       }else{
         s->dragSource=index;s->binMoving=false;s->binStart={GET_X_LPARAM(l),GET_Y_LPARAM(l)};SetCapture(hwnd);
         stop_play(*s);if(!s->sourceView)s->previousFrame=s->frame;
@@ -1673,6 +1679,7 @@ LRESULT CALLBACK main_window(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
       s->firstFrameControl=control(*s,L"BUTTON",L10(L"首帧",L"First"),btn,firstFrameButton);
       s->lift=slider(liftId,L10(L"运镜时长",L"Motion duration"),48,300);
       s->hold=slider(holdId,L10(L"停留",L"Hold"),0,360);
+      s->instantFocus=control(*s,L"BUTTON",app_locale::text(L"Snap to the mark"),WS_TABSTOP|BS_AUTOCHECKBOX,instantFocusId);
       for(HWND timing:{s->lift,s->hold})SetWindowSubclass(timing,inspector_slider_mouse,1,reinterpret_cast<DWORD_PTR>(s));
       s->qualityBox=control(*s,L"COMBOBOX",app_locale::text(L"Quality"),tab|CBS_DROPDOWNLIST|CBS_OWNERDRAWFIXED|CBS_HASSTRINGS,quality);combo(s->qualityBox,L"1080");combo(s->qualityBox,L"4K");
       s->bgBox=control(*s,L"COMBOBOX",app_locale::text(L"Background"),tab|CBS_DROPDOWNLIST|CBS_OWNERDRAWFIXED|CBS_HASSTRINGS,background);for(auto t:{L10(L"深色",L"Dark"),L10(L"浅色",L"Light"),L10(L"透明通道（MOV · ProRes 4444）",L"Transparency (MOV · ProRes 4444)")})combo(s->bgBox,t);
@@ -1746,6 +1753,7 @@ LRESULT CALLBACK main_window(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
           if(MessageBoxW(hwnd,prompt.c_str(),L"PDF Animator",MB_YESNO|MB_ICONINFORMATION)==IDYES){const auto link=text_from_utf8(s->updateResult.url.c_str());ShellExecuteW(hwnd,L"open",link.c_str(),nullptr,nullptr,SW_SHOWNORMAL);}
         }else check_updates(*s);return 0;
       }
+      if(id==instantFocusId&&notice==BN_CLICKED){OneEdit operation(*s);s->edit.instantFocus=SendMessageW(s->instantFocus,BM_GETCHECK,0,0)==BST_CHECKED;synchronize(*s);return 0;}
       if(id==selectAllAssets&&notice==BN_CLICKED){select_assets(*s,false);return 0;}
       if(id==invertAssets&&notice==BN_CLICKED){select_assets(*s,true);return 0;}
       if(id==removeAssets&&notice==BN_CLICKED){remove_assets(*s,std::vector<int>(s->edit.pages.begin(),s->edit.pages.end()));return 0;}

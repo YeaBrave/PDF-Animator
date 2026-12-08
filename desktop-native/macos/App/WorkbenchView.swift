@@ -9,6 +9,9 @@ private struct GalleryFrames: PreferenceKey {
 struct WorkbenchView: View {
     @State private var galleryFrames: [Int:CGRect] = [:]
     @State private var hoveringPage: Int?
+    @State private var compositionZoom: CGFloat = 1
+    @State private var compositionPan = CGSize.zero
+    @State private var compositionSize = CGSize(width: 1, height: 1)
     @ObservedObject var model: WorkbenchModel
     @Environment(\.displayScale) private var displayScale
     private var accent: Color { model.dark ? Color(hex: 0xB8EDC2) : Color(hex: 0x285D48) }
@@ -20,6 +23,37 @@ struct WorkbenchView: View {
     private var border: Color { model.dark ? Color(hex: 0x414345) : Color(hex: 0xC5BFB7) }
     private var secondary: Color { model.dark ? Color(hex: 0xBCBEBC) : Color(hex: 0x5B5751) }
     private var mutedStroke: Color { model.dark ? Color(hex: 0x626565) : Color(hex: 0xA7A29A) }
+
+    // The displayed composition can be inspected without touching project coordinates or the clock.
+    private func panned(_ dx: CGFloat, _ dy: CGFloat) {
+        guard compositionZoom > 1 else { return }
+        compositionPan.width += dx
+        compositionPan.height += dy
+        clampCompositionPan()
+    }
+
+    private func zoomed(_ factor: CGFloat, at point: CGPoint) {
+        let next = min(4, max(1, compositionZoom * factor))
+        guard next != compositionZoom else { return }
+        let ratio = next / compositionZoom
+        let cx = point.x - compositionSize.width / 2, cy = point.y - compositionSize.height / 2
+        compositionPan.width = cx - (cx - compositionPan.width) * ratio
+        compositionPan.height = cy - (cy - compositionPan.height) * ratio
+        compositionZoom = next
+        clampCompositionPan()
+    }
+
+    private func resetCompositionView() {
+        compositionZoom = 1
+        compositionPan = .zero
+    }
+
+    private func clampCompositionPan() {
+        let maxX = (compositionZoom - 1) * compositionSize.width / 2
+        let maxY = (compositionZoom - 1) * compositionSize.height / 2
+        compositionPan.width = min(maxX, max(-maxX, compositionPan.width))
+        compositionPan.height = min(maxY, max(-maxY, compositionPan.height))
+    }
 
     private func action(_ emphasis: Bool = false) -> WorkbenchButtonStyle {
         WorkbenchButtonStyle(fill: emphasis ? accent : control, text: emphasis ? inkOnAccent : .primary,
@@ -142,22 +176,27 @@ struct WorkbenchView: View {
             .help(model.t("切换深浅主题", "Toggle dark and light appearance"))
             .accessibilityLabel(model.t("切换深浅主题", "Toggle dark and light appearance"))
             Spacer(minLength: 12)
-            Menu {
-                Text(model.updateStatus)
-                Button(model.t("检查更新","Check for updates")) {model.checkForUpdates()}
-                    .disabled(model.updateState == .checking)
-                if case .available = model.updateState {
-                    Button(model.t("下载更新","Download update")) {model.openUpdate()}
+            HStack(spacing: 8) {
+                Text("v"+NativeAppVersion.current).font(.system(size:12,weight:.semibold,design:.monospaced))
+                    .foregroundStyle(secondary).fixedSize()
+                    .accessibilityIdentifier("workspace-version")
+                Button(model.updateState == .checking ? model.t("正在检查…","Checking…") : model.t("检查更新","Check for updates")) {
+                    model.checkForUpdates()
                 }
-            } label: {
-                HStack(spacing:4) {
-                    Text("v"+NativeAppVersion.current).font(.system(size:12,weight:.semibold,design:.monospaced))
-                    if case .available(let release) = model.updateState {Text("→ "+release.version).font(.system(size:12,weight:.semibold))}
-                    if case .available = model.updateState {Image(systemName:"arrow.down.circle.fill").foregroundStyle(accent)}
+                .buttonStyle(action())
+                .disabled(model.updateState == .checking)
+                .help(model.updateStatus)
+                .accessibilityIdentifier("workspace-check-updates")
+                if let progress = model.updateProgress {
+                    Text(progress < 1 ? model.t("正在下载更新…","Downloading update…") : model.t("正在安装更新…","Installing update…"))
+                        .font(.system(size:11)).foregroundStyle(secondary).fixedSize()
+                } else if case .available(let release) = model.updateState {
+                    Button(model.t("安装更新","Update to")+" "+release.version) {model.installUpdate()}
+                        .buttonStyle(action(true))
+                        .accessibilityIdentifier("workspace-download-update")
                 }
             }
-            .menuStyle(.borderlessButton).fixedSize()
-            .help(model.updateStatus).accessibilityIdentifier("workspace-version")
+            .help(model.updateStatus)
             Button { NSWorkspace.shared.open(URL(string: "https://github.com/YeaBrave")!) } label: {
                 HStack(spacing: 7) {
                     if let url=Bundle.main.url(forResource:"GitHubMark",withExtension:"svg"),let mark=NSImage(contentsOf:url) {
@@ -380,7 +419,7 @@ struct WorkbenchView: View {
                                     if let kind = model.drawing { model.addMark(rect,kind:kind,from:a,to:b) }
                                 }, play: model.playToggle, close: model.returnToComposition)
                                 .padding(.horizontal, 12)
-                            Text(model.t("拖动标注移动 · 滚轮缩放 · 拖动播放头返回编排", "Drag a mark to move · Scroll to zoom · Scrub to preview"))
+                            Text(model.t("拖动标注移动 · 双指平移 · 捏合缩放 · 拖动播放头返回编排", "Drag a mark to move · Two-finger pan · Pinch to zoom · Scrub to preview"))
                                 .font(.system(size: 12)).foregroundStyle(secondary)
                                 .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.bottom, 6)
                         }
@@ -394,7 +433,18 @@ struct WorkbenchView: View {
                                 waiting: model.t("正在准备预览", "Preparing preview"))
                         }
                         .frame(width: fitting.width, height: fitting.height)
+                        .background(GeometryReader { proxy in
+                            Color.clear
+                                .onAppear { compositionSize = proxy.size }
+                                .onChange(of: proxy.size) { size in compositionSize = size }
+                        })
+                        .scaleEffect(compositionZoom)
+                        .offset(compositionPan)
                         .clipped()
+                        .overlay(CompositionGestureLayer(
+                            onPan: panned,
+                            onZoom: zoomed,
+                            onReset: resetCompositionView))
                         .overlay(Rectangle().strokeBorder(mutedStroke.opacity(0.7)))
                         .shadow(color: .black.opacity(model.dark ? 0.24 : 0.14), radius: 12, y: 5)
                         .overlay(alignment: .topLeading) {
@@ -629,6 +679,13 @@ struct WorkbenchView: View {
             .buttonStyle(action())
             .accessibilityLabel(model.t("运镜预设", "Camera preset"))
             .accessibilityValue(presetsExpanded ? model.t("已展开", "Expanded") : model.t("已折叠", "Collapsed"))
+            Toggle(isOn: Binding(get: { model.project.instantFocus == true },
+                                 set: { model.project.instantFocus = $0 })) {
+                Text(model.t("定位即播放", "Snap to the mark")).font(.system(size: 12))
+            }
+            .toggleStyle(.checkbox)
+            .help(model.t("镜头直接定位到标注，不再先飞行一段", "Place the camera on the mark instead of lifting into it"))
+            .accessibilityIdentifier("workspace-instant-focus")
             if presetsExpanded {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 6)], spacing: 6) {
                     ForEach(0..<13, id: \.self) { index in

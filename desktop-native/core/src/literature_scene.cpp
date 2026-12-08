@@ -189,7 +189,7 @@ LAScene la_scene(const LAProject *project,int32_t frame,LALayer *layers,int32_t 
    const auto& s=all[index];
    const auto target=focus(base,*s.mark,w,h);
    if(frame<all.back().end){
-    current=blend(index?focus(base,*all[index-1].mark,w,h):base,target,settle((frame-s.start)/static_cast<float>(s.lift)));
+    current=blend(index?focus(base,*all[index-1].mark,w,h):base,target,p.focus_cut?1.f:settle((frame-s.start)/static_cast<float>(s.lift)));
    }else{
     const auto f=unit((frame-all.back().end)/static_cast<float>(std::max(1,end-1-all.back().end)));
     current=target;
@@ -209,7 +209,7 @@ LAScene la_scene(const LAProject *project,int32_t frame,LALayer *layers,int32_t 
   presentation=smooth((frame-all[begin].start)/15.f);
   // The first light may appear after the page run begins; fade the canvas, not the lit target.
   for(int i=0;i<=index;++i)if(all[i].mark->page==spotPage&&all[i].mark->kind==LA_SPOTLIGHT){
-   presentation*=settle((frame-all[i].start-36)/float(std::max(1,all[i].lift-36)));
+   presentation*=settle((frame-all[i].start-(p.focus_cut?0:36))/float(std::max(1,all[i].lift-(p.focus_cut?0:36))));
    break;
   }
   if(after<int(all.size()))presentation*=1-smooth((frame-(all[after].start-15))/15.f);
@@ -228,7 +228,8 @@ LAScene la_scene(const LAProject *project,int32_t frame,LALayer *layers,int32_t 
  }
  for(int i=0;paints&&i<=index&&m<paintCapacity;++i){
   const auto& shot=all[i];const auto& mark=*shot.mark;
-  const auto progress=settle((frame-shot.start-36)/static_cast<float>(std::max(1,shot.lift-36)));
+  const int lead=p.focus_cut?0:36;
+  const auto progress=settle((frame-shot.start-lead)/static_cast<float>(std::max(1,shot.lift-lead)));
   if(progress<=0||!std::isfinite(mark.opacity)||mark.opacity<=0)continue;
   auto r=mark.rect;
   if(mark.kind<=LA_UNDERLINE)r.w*=progress;

@@ -1,9 +1,11 @@
+import CryptoKit
 import Foundation
 
 enum NativeAppVersion {
-    static let current = "0.6.0"
+    static let current = "0.7.0"
     static let repository = "YeaBrave/PDF-Animator"
     static let endpoint = URL(string: "https://api.github.com/repos/YeaBrave/PDF-Animator/releases/latest")!
+    static let manifest = URL(string: "https://github.com/YeaBrave/PDF-Animator/releases/latest/download/latest.json")!
 }
 
 struct NativeReleaseVersion: Comparable, Equatable {
@@ -29,7 +31,11 @@ final class NativeUpdateRedirectPolicy:NSObject,URLSessionTaskDelegate,@unchecke
     static func permits(_ url:URL)->Bool {
         guard url.scheme=="https",(url.port==nil || url.port==443),url.user==nil,url.password==nil,url.query==nil,url.fragment==nil else{return false}
         if url.host=="api.github.com" {return url.path=="/repos/\(NativeAppVersion.repository)/releases/latest"}
+        // Release archives are served from GitHub's signed CDN hosts; paths there are opaque.
+        if url.host=="objects.githubusercontent.com" || url.host=="release-assets.githubusercontent.com" {return true}
         guard url.host=="github.com" else{return false}
+        if url.path=="/\(NativeAppVersion.repository)/releases/latest/download/latest.json" {return true}
+        if url.path.hasPrefix("/\(NativeAppVersion.repository)/releases/download/") {return true}
         if url.path=="/\(NativeAppVersion.repository)/releases/latest" {return true}
         let prefix="/\(NativeAppVersion.repository)/releases/tag/"
         guard url.path.hasPrefix(prefix) else{return false}
@@ -113,4 +119,112 @@ struct NativeReleaseUpdate: Equatable, Sendable {
 
 enum NativeUpdateState: Equatable {
     case idle,checking,current,unavailable,available(NativeReleaseUpdate)
+}
+
+// MARK: - In-app update download
+
+/// The release manifest carries the exact archive, digest and size for this machine.
+struct NativeManifestUpdate: Equatable, Sendable {
+    let version: String
+    let archive: URL
+    let sha256: String
+
+    static func check() async throws -> Self? {
+        var request = URLRequest(url: NativeAppVersion.manifest, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 8)
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("PDF-Animator/\(NativeAppVersion.current)", forHTTPHeaderField: "User-Agent")
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.timeoutIntervalForRequest = 8
+        let session = URLSession(configuration: configuration, delegate: NativeUpdateRedirectPolicy(), delegateQueue: nil)
+        defer { session.invalidateAndCancel() }
+        let (data, response) = try await session.data(for: request)
+        guard let http = response as? HTTPURLResponse, (200...299).contains(http.statusCode), data.count <= 512 * 1024 else {
+            throw URLError(.badServerResponse)
+        }
+        return try parse(data)
+    }
+
+    static func parse(_ data: Data, current: String = NativeAppVersion.current, architecture: String = NativeReleaseUpdate.architecture) throws -> Self? {
+        struct Asset: Decodable { let url: String; let sha256: String }
+        struct Manifest: Decodable { let version: String; let assets: [String: Asset] }
+        let manifest = try JSONDecoder().decode(Manifest.self, from: data)
+        guard let latest = NativeReleaseVersion(manifest.version), let installed = NativeReleaseVersion(current), latest > installed else { return nil }
+        let key = "macos-\(architecture == "Apple-Silicon" ? "arm64" : "intel")"
+        guard let asset = manifest.assets[key], asset.sha256.count == 64, asset.sha256.allSatisfy({ $0.isHexDigit }) else {
+            throw URLError(.badServerResponse)
+        }
+        let name = "PDF-Animator-macOS-\(architecture)-\(manifest.version).zip"
+        guard let url = URL(string: asset.url), url.scheme == "https", url.host == "github.com", (url.port == nil || url.port == 443),
+              url.path == "/YeaBrave/PDF-Animator/releases/download/v\(manifest.version)/\(name)", url.query == nil else {
+            throw URLError(.badServerResponse)
+        }
+        return Self(version: manifest.version, archive: url, sha256: asset.sha256)
+    }
+}
+
+enum NativeUpdateInstaller {
+    static func download(_ url: URL, to destination: URL, progress: @escaping (Double) -> Void) async throws {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.timeoutIntervalForRequest = 30
+        configuration.timeoutIntervalForResource = 600
+        let session = URLSession(configuration: configuration, delegate: NativeUpdateRedirectPolicy(), delegateQueue: nil)
+        defer { session.invalidateAndCancel() }
+        let (temporary, response) = try await session.download(from: url)
+        guard let http = response as? HTTPURLResponse, (200...299).contains(http.statusCode) else { throw URLError(.badServerResponse) }
+        progress(1)
+        try? FileManager.default.removeItem(at: destination)
+        try FileManager.default.moveItem(at: temporary, to: destination)
+    }
+
+    static func verify(_ file: URL, sha256: String) throws {
+        let data = try Data(contentsOf: file, options: .mappedIfSafe)
+        let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        guard digest == sha256.lowercased() else { throw NativeRenderError.verification }
+    }
+
+    /// Unpack next to the running bundle, then hand the swap to a detached shell that waits for this
+    /// process to exit. A failed copy restores the previous bundle instead of leaving none.
+    static func install(_ archive: URL) throws {
+        let bundle = URL(fileURLWithPath: Bundle.main.bundlePath)
+        let parent = bundle.deletingLastPathComponent()
+        guard FileManager.default.isWritableFile(atPath: parent.path) else { throw NativeRenderError.destination }
+        let work = FileManager.default.temporaryDirectory.appendingPathComponent("pdf-animator-update-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
+        let unzip = Process()
+        unzip.executableURL = URL(fileURLWithPath: "/usr/bin/ditto")
+        unzip.arguments = ["-x", "-k", archive.path, work.path]
+        try unzip.run()
+        unzip.waitUntilExit()
+        guard unzip.terminationStatus == 0,
+              let source = try FileManager.default.contentsOfDirectory(at: work, includingPropertiesForKeys: nil)
+                .first(where: { $0.pathExtension == "app" }) else {
+            throw NativeRenderError.verification
+        }
+        let script = work.appendingPathComponent("apply.sh")
+        let body = """
+        #!/bin/sh
+        set -e
+        TARGET="$1"; SOURCE="$2"; PID="$3"
+        while kill -0 "$PID" 2>/dev/null; do sleep 0.3; done
+        OLD="$TARGET.previous"
+        rm -rf "$OLD"
+        mv "$TARGET" "$OLD" 2>/dev/null || true
+        if /usr/bin/ditto "$SOURCE" "$TARGET"; then
+          rm -rf "$OLD"
+          /usr/bin/open "$TARGET"
+        else
+          rm -rf "$TARGET"
+          [ -d "$OLD" ] && mv "$OLD" "$TARGET"
+          /usr/bin/osascript -e 'display notification "更新失败，已恢复旧版本" with title "PDF Animator"'
+        fi
+        """
+        try body.write(to: script, atomically: true, encoding: .utf8)
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: script.path)
+        let helper = Process()
+        helper.executableURL = URL(fileURLWithPath: "/bin/sh")
+        helper.arguments = [script.path, bundle.path, source.path, String(ProcessInfo.processInfo.processIdentifier)]
+        helper.standardOutput = FileHandle.nullDevice
+        helper.standardError = FileHandle.nullDevice
+        try helper.run()
+    }
 }

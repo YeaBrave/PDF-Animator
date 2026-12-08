@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.7.0 — Unreleased
+
+### Fixed
+- Adding pages 9–15 no longer reflows the first eight. Each preset keeps its eight-sheet
+  composition and the extra sheets continue it behind the deck, in every aspect ratio.
+- The non-16:9 viewport adapter is frozen at eight sheets, so portrait and 4:3 layouts stay put too.
+- Exports now use the same layout as the preview: the offline runtime is rebuilt from the editor
+  sources instead of shipping an older copy.
+- Removed a duplicate preset implementation that the Remotion composition was still rendering.
+
+### Added
+- Trackpad support: two-finger pan and pinch zoom on the composition canvas and the page canvas
+  (macOS), Command/Control-wheel zoom and two-finger pan on the web canvas.
+- "Snap to the mark": an optional project switch that places the camera on the annotation instead of
+  lifting into it first. Available on all four editions.
+- In-app macOS update: the release manifest, SHA-256 verification, bundle replacement and relaunch,
+  with the previous bundle restored if the swap fails.
+- A 15-page cap: a preset arranges at most 15 pages, and older drafts are clamped on load.
+
+### Changed
+- The version number is a fixed label on every platform; "Check for updates" is its own button.
+- Windows update button keeps a stable caption; availability stays in the startup prompt.
+
 ## 0.6.0 — Unreleased
 
 Local candidate for acceptance testing.

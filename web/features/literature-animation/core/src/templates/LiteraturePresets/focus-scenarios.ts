@@ -3,7 +3,7 @@ import {entryForViewport,layoutForViewport,resolveLiteratureFrame,type Literatur
 import {legacyEditorMark,type EditorMark} from '../../../shared/literature-marks.ts';
 
 export type FocusCue = {page:number; rect:RevealRect; start?:number; move?:number; hold?:number; highlight?:boolean; mark?:EditorMark};
-export type PresetInput = RevealProps & {introFrames?:number;outroFrames?:number;focusCues?:FocusCue[];cumulativeMarks?:boolean;sourceKind?:'pdf'|'image'|'image-set'|'mixed';sourceWidth?:number;sourceHeight?:number};
+export type PresetInput = RevealProps & {introFrames?:number;outroFrames?:number;focusCues?:FocusCue[];cumulativeMarks?:boolean;instantFocus?:boolean;sourceKind?:'pdf'|'image'|'image-set'|'mixed';sourceWidth?:number;sourceHeight?:number};
 const origin = {centerX:960,centerY:540,scale:1};
 const MOVE=2.2,HOLD=.9;
 // Beta(3,8): one speed peak and a long C2 settling tail, without an endpoint snap.
@@ -140,13 +140,16 @@ export function samplePreset(spec:PresetSpec,inputTime:number,props:PresetInput,
   let index=-1;for(let i=0;i<timing.windows.length;i++)if(t>=timing.windows[i].start)index=i;
   const cue=index<0?null:cues[index],window=index<0?null:timing.windows[index];
   const local=window?t-window.start:0;
-  let pages=index<0?base:blendPages(index?layouts[index-1]:base,layouts[index],settle(local/window!.move));
+  // Instant focus snaps the camera onto the mark at the first frame of its window, then draws.
+  const instant=props.instantFocus===true;
+  let pages=index<0?base:blendPages(index?layouts[index-1]:base,layouts[index],instant?1:settle(local/window!.move));
   const opacity=legacyEditorMark(props.opacity).opacity/100,highlights:PresetScene['highlights']=[];
   // Marks are a projection of the timeline, not playback history; seeking or deletion simply recomputes them.
   for(let i=props.cumulativeMarks?0:index;i>=0&&i<=index;i++){
     const item=cues[i],mark=item.mark;
     if(item.highlight===false)continue;
-    highlights.push({id:`adaptive-${i}`,page:item.page,rect:item.rect,progress:i===index?settle(progress(local,.6,window!.move)):1,
+    highlights.push({id:`adaptive-${i}`,page:item.page,rect:item.rect,
+      progress:i===index?(instant?settle(progress(local,0,Math.max(.18,window!.move))):settle(progress(local,.6,window!.move))):1,
       opacity:mark?mark.opacity/100:opacity,...(mark?{mark}:{})});
   }
   if(t>=timing.exitStart){

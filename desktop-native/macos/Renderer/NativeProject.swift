@@ -71,6 +71,8 @@ struct NativeProject: Codable, Equatable, Sendable {
     var background: NativeBackground = .transparent
     var introFrames: Int?
     var outroFrames: Int?
+    /// Optional so documents written before 0.7 still decode.
+    var instantFocus: Bool?
 
     var frameCount: Int { max(1, withCore(ratios: []) { Int(la_duration($0)) }) }
     var intro: Int { withCore(ratios: []) { Int(la_intro($0)) } }
@@ -131,7 +133,7 @@ struct NativeProject: Codable, Equatable, Sendable {
                     var project = LAProject(pages: pages.baseAddress, page_count: Int32(clamping: pages.count),
                         ratios: ratios.baseAddress, ratio_count: Int32(clamping: ratios.count),
                         marks: marks.baseAddress, mark_count: Int32(clamping: marks.count), preset: Int32(clamping: preset),
-                        aspect: ratio.index, uhd: quality == .uhd ? 1 : 0,intro_frames:Int32(clamping:introFrames ?? 0),outro_frames:Int32(clamping:outroFrames ?? 0))
+                        aspect: ratio.index, uhd: quality == .uhd ? 1 : 0,intro_frames:Int32(clamping:introFrames ?? 0),outro_frames:Int32(clamping:outroFrames ?? 0),focus_cut:instantFocus == true ? 1 : 0)
                     return withUnsafePointer(to: &project, use)
                 }
             }

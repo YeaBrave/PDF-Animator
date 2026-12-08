@@ -23,8 +23,8 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
  <key>CFBundlePackageType</key><string>APPL</string>
  <key>CFBundleDevelopmentRegion</key><string>en</string>
  <key>CFBundleLocalizations</key><array><string>en</string><string>zh-Hans</string><string>ja</string><string>de</string><string>fr</string><string>es</string></array>
- <key>CFBundleShortVersionString</key><string>0.6.0</string>
- <key>CFBundleVersion</key><string>6</string>
+ <key>CFBundleShortVersionString</key><string>0.7.0</string>
+ <key>CFBundleVersion</key><string>7</string>
  <key>CFBundleIconFile</key><string>AppIcon</string>
  <key>LSMinimumSystemVersion</key><string>13.0</string>
  <key>NSHighResolutionCapable</key><true/>

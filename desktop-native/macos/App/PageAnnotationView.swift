@@ -415,18 +415,28 @@ final class PageAnnotationCanvas: NSView {
     }
 
     override func scrollWheel(with event: NSEvent) {
-        guard ready, gesture == nil, configuration?.focusRegion == nil, event.momentumPhase.isEmpty, event.scrollingDeltaY != 0 else { return }
-        geometry.zoom(by: PageAnnotationGeometry.wheelFactor(event.scrollingDeltaY, precise: event.hasPreciseScrollingDeltas), at: local(event))
+        guard ready, gesture == nil else { return }
+        let command = event.modifierFlags.contains(.command) || event.modifierFlags.contains(.option)
+        if command || !event.hasPreciseScrollingDeltas {
+            guard event.scrollingDeltaY != 0 else { return }
+            geometry.zoom(by: PageAnnotationGeometry.wheelFactor(event.scrollingDeltaY, precise: event.hasPreciseScrollingDeltas), at: local(event))
+        } else {
+            // A trackpad swipe moves the sheet; pinch and command-scroll zoom it.
+            guard event.scrollingDeltaX != 0 || event.scrollingDeltaY != 0 else { return }
+            geometry.translate(dx: event.scrollingDeltaX, dy: event.scrollingDeltaY)
+        }
         redraw()
         queueQuality()
     }
 
     override func magnify(with event: NSEvent) {
-        guard ready, gesture == nil, configuration?.focusRegion == nil, event.magnification.isFinite else { return }
+        guard ready, gesture == nil, event.magnification.isFinite else { return }
         geometry.zoom(by: 1 + min(0.22, max(-0.22, event.magnification)), at: local(event))
         redraw()
         queueQuality()
     }
+
+    override func smartMagnify(with event: NSEvent) { fit() }
 
     override func keyDown(with event: NSEvent) {
         let center = CGPoint(x: bounds.midX, y: bounds.midY)

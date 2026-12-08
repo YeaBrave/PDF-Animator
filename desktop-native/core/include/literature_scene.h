@@ -1,7 +1,7 @@
 #ifndef LITERATURE_SCENE_H
 #define LITERATURE_SCENE_H
 #include <stdint.h>
-#define LA_SCENE_API_VERSION 3
+#define LA_SCENE_API_VERSION 4
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -24,6 +24,8 @@ typedef struct {
   int32_t mark_count, preset, aspect, uhd;
   /* Exported 60 fps frames; zero preserves the preset duration. */
   int32_t intro_frames, outro_frames;
+  /* 1 = place the camera on the mark at once instead of lifting into it. */
+  int32_t focus_cut;
 } LAProject;
 typedef struct { int32_t page; LARect rect; float angle, shadow; } LALayer;
 typedef struct { int32_t page; LARect rect; uint32_t color; float opacity; int32_t kind; int32_t source_index; float progress; float presentation; } LAPaint;

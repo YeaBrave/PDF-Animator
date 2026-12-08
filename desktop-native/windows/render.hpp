@@ -43,9 +43,10 @@ struct Edit {
   std::vector<LAMark> marks;
   std::vector<MarkExtra> extra; int nextNumber{1};
   int32_t preset{}, aspect{}, uhd{}, background{2},introFrames{},outroFrames{};
+  bool instantFocus{};
   LAProject scene() const {
     return {pages.data(),int32_t(pages.size()),source->ratios.data(),int32_t(source->ratios.size()),
-        marks.data(),int32_t(marks.size()),preset,aspect,uhd,introFrames,outroFrames};
+        marks.data(),int32_t(marks.size()),preset,aspect,uhd,introFrames,outroFrames,instantFocus?1:0};
   }
 };
 

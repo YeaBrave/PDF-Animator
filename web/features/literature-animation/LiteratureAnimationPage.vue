@@ -5,7 +5,7 @@ import {onBeforeRouteLeave} from 'vue-router';
 import {MkButton,MkField,MkSelect,MkRange,MkCheckbox,MkConfirmDialog,MkProgressBar} from '@/design-system';
 import {disposeWorkbenchModule} from '@/services/media-workbench-service';
 import {createLiteratureStore,type LiteratureDocument} from '@/services/literature-animation-service';
-import {addEditorShot,buildEditorFocusCues,buildEditorProps,createEditorProject,migrateEditorProject,normalizeEditorProject,reconcileEditorPages,removeEditorShot,resolveEditorMark,updateEditorShot,scheduleEditorShots,removeEditorPages,availableEditorPages,type EditorProject,type EditorShot,type EditorMark} from './core/shared/literature-v3.mjs';
+import {addEditorShot,buildEditorFocusCues,buildEditorProps,createEditorProject,migrateEditorProject,normalizeEditorProject,reconcileEditorPages,removeEditorShot,resolveEditorMark,updateEditorShot,scheduleEditorShots,removeEditorPages,availableEditorPages,MAX_EDITOR_PAGES,type EditorProject,type EditorShot,type EditorMark} from './core/shared/literature-v3.mjs';
 import {DEFAULT_EDITOR_MARKS} from './core/shared/literature-marks';
 import {getEntranceEnd,type HighlightRect} from './core/shared/literature.mjs';
 import {PRESETS,getPreset} from './core/src/templates/LiteraturePresets/catalog';
@@ -66,6 +66,25 @@ const leaveOpen=ref(false);let leaveResolve:((ok:boolean)=>void)|undefined;
 const armed=ref(false),editingNext=ref(false);
 let returnFrame=0;
 const canvasViewport=ref<HTMLElement>(),viewportSize=ref({width:0,height:0});let viewportObserver:ResizeObserver|undefined;
+const canvasZoom=ref(1),canvasPan=ref({x:0,y:0});
+const canvasTransform=computed(()=>canvasZoom.value===1&&!canvasPan.value.x&&!canvasPan.value.y?'':`transform:translate(${canvasPan.value.x}px,${canvasPan.value.y}px) scale(${canvasZoom.value})`);
+function clampCanvasPan(box:DOMRect){const maxX=(canvasZoom.value-1)*box.width/2,maxY=(canvasZoom.value-1)*box.height/2;
+ canvasPan.value={x:Math.min(maxX,Math.max(-maxX,canvasPan.value.x)),y:Math.min(maxY,Math.max(-maxY,canvasPan.value.y))};}
+function zoomCanvas(e:WheelEvent){
+ if(!project.value)return;e.preventDefault();
+ const box=(e.currentTarget as HTMLElement).getBoundingClientRect();
+ if(e.ctrlKey||e.metaKey){
+  const next=Math.min(4,Math.max(1,canvasZoom.value*Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.003)));
+  if(next===canvasZoom.value)return;
+  const cx=e.clientX-box.left-box.width/2,cy=e.clientY-box.top-box.height/2,ratio=next/canvasZoom.value;
+  canvasPan.value={x:cx-(cx-canvasPan.value.x)*ratio,y:cy-(cy-canvasPan.value.y)*ratio};
+  canvasZoom.value=next;
+ }else if(canvasZoom.value>1){
+  canvasPan.value={x:canvasPan.value.x-e.deltaX,y:canvasPan.value.y-e.deltaY};
+ }
+ clampCanvasPan(box);
+}
+function resetCanvasView(){canvasZoom.value=1;canvasPan.value={x:0,y:0};}
 let dragOrigin:EditorProject|null=null,dragResult:EditorProject|null=null;
 const activeShot=computed(()=>project.value?.shots.find(s=>s.id===activeShotId.value)),pageShots=computed(()=>project.value?.shots.filter(s=>s.page===selectedPage.value)??[]);
 const drawingMark=shallowRef<EditorMark>(DEFAULT_EDITOR_MARKS.highlight);
@@ -163,14 +182,15 @@ function undo(redo=false){endHistory();const from=redo?redoStack:undoStack,to=re
  drawingMark.value=old.p.shots.find(s=>s.id===old.id)?.mark??old.pen;change(old.p);}finally{restoring=false;}}
 function change(next:EditorProject,refreshPreview=true){try{const valid=checked(next);remember();project.value=valid;revision++;if(!inspecting.value)pause();if(refreshPreview){syncPreview();if(!inspecting.value)seek(frame.value);else if(frame.value>=duration.value){returnFrame=duration.value-1;seek(returnFrame);}}saveState.value='待保存…';clearTimeout(timer);timer=setTimeout(()=>void persist().catch(fail),600);}catch(e){fail(e);}}
 function setOption(key:'presetId'|'background',value:string){if(project.value)change({...project.value,[key]:value} as EditorProject);}
-function togglePage(page:number,value:boolean,confirmed=false){if(!project.value)return;if(!value&&!confirmed&&project.value.shots.some(s=>s.page===page)){removePage.value=page;return;}const selected=value?[...project.value.pages,page]:project.value.pages.filter(n=>n!==page);change(reconcileEditorPages(project.value,selected));if(!project.value.shots.some(s=>s.id===activeShotId.value))activeShotId.value='';}
+function setInstantFocus(value:boolean){const p=project.value;if(!p)return;const next={...p};if(value)next.instantFocus=true;else delete next.instantFocus;change(next);}
+function togglePage(page:number,value:boolean,confirmed=false){if(!project.value)return;if(value&&!project.value.pages.includes(page)&&project.value.pages.length>=MAX_EDITOR_PAGES){notice.value=ui('单个预设最多编排 15 页，请先取消一页');return;}if(!value&&!confirmed&&project.value.shots.some(s=>s.page===page)){removePage.value=page;return;}const selected=value?[...project.value.pages,page]:project.value.pages.filter(n=>n!==page);change(reconcileEditorPages(project.value,selected));if(!project.value.shots.some(s=>s.id===activeShotId.value))activeShotId.value='';}
 function selectPages(next:number[]){
  const p=project.value;if(!p||loading.value)return;
  const drops=p.shots.some(s=>!next.includes(s.page));
  if(drops){pageAction.value={kind:'select',pages:next};return;}
  applyPageSelection(next);
 }
-function applyPageSelection(next:number[]){const p=project.value;if(!p)return;change(reconcileEditorPages(p,next));if(!next.length)leaveSource();if(!project.value?.shots.some(s=>s.id===activeShotId.value))activeShotId.value='';}
+function applyPageSelection(next:number[]){const p=project.value;if(!p)return;if(next.length>MAX_EDITOR_PAGES){next=next.slice(0,MAX_EDITOR_PAGES);notice.value=ui('单个预设最多编排 15 页，已选前 15 页');}change(reconcileEditorPages(p,next));if(!next.length)leaveSource();if(!project.value?.shots.some(s=>s.id===activeShotId.value))activeShotId.value='';}
 function selectAllPages(){const p=project.value;if(p)selectPages([...p.pages,...pages.value.filter(n=>!p.pages.includes(n))]);}
 function invertPages(){const p=project.value;if(p)selectPages(pages.value.filter(n=>!p.pages.includes(n)));}
 function removeAssets(ids:number[]){const p=project.value;if(!p||!ids.length||loading.value)return;
@@ -543,6 +563,7 @@ onBeforeUnmount(()=>{viewportObserver?.disconnect();alive=false;importToken++;li
             <h3>{{ui('镜头时长')}}</h3>
             <label>{{ui('抽页')}} <input id="literature-lift" type="number" min="0.8" max="5" step="0.1" :disabled="!activeShot" :value="activeShot?(activeShot.liftDuration/30).toFixed(2):''" @change="patchShot({liftDuration:Math.max(24,Math.min(150,Math.round(+($event.target as HTMLInputElement).value*30)))})"/> {{ui('秒')}}</label>
             <label>{{ui('停留')}} <input id="literature-hold" type="number" min="0" max="6" step="0.1" :disabled="!activeShot" :value="activeShot?(activeShot.holdDuration/30).toFixed(2):''" @change="patchShot({holdDuration:Math.max(0,Math.min(180,Math.round(+($event.target as HTMLInputElement).value*30)))})"/> {{ui('秒')}}</label>
+            <label class="instant-focus" :title="ui('开启后镜头直接定位到标注，不再先飞行一段')"><input id="literature-instant-focus" type="checkbox" :checked="!!project?.instantFocus" @change="setInstantFocus(($event.target as HTMLInputElement).checked)"/> {{ui('定位即播放')}}</label>
           </section>
         </header>
         <div
@@ -554,10 +575,13 @@ onBeforeUnmount(()=>{viewportObserver?.disconnect();alive=false;importToken++;li
             class="film-frame"
             :class="{'player--transparent':project.background==='transparent'}"
             :style="playerStyle"
+            @wheel="zoomCanvas"
+            @dblclick="resetCanvasView"
           >
             <div
               ref="previewRoot"
               class="player"
+              :style="canvasTransform"
             />
             <span class="film-format">{{ ui("成片") }} {{ outputSize.aspectRatio }}</span>
           </div>

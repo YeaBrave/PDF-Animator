@@ -1966,5 +1966,29 @@
     "de": "Vor dem Export mindestens eine Seite auswählen.",
     "fr": "Sélectionnez au moins une page avant l’exportation.",
     "es": "Selecciona al menos una página antes de exportar."
+  },
+  "Snap to the mark": {
+    "ja": "マークに即座に移動",
+    "de": "Direkt zur Markierung",
+    "fr": "Aller directement à l'annotation",
+    "es": "Ir directamente a la marca"
+  },
+  "Place the camera on the mark instead of lifting into it": {
+    "ja": "カメラをマークへ直接合わせる（移動アニメーションなし）",
+    "de": "Kamera direkt auf die Markierung setzen",
+    "fr": "Placer la caméra sur l'annotation sans mouvement",
+    "es": "Colocar la cámara en la marca sin desplazamiento"
+  },
+  "A preset arranges at most 15 pages; clear one first": {
+    "ja": "1つのプリセットは最大15ページです。先に1ページ解除してください",
+    "de": "Ein Preset ordnet höchstens 15 Seiten; zuerst eine entfernen",
+    "fr": "Un préréglage gère au plus 15 pages ; en retirez une",
+    "es": "Un ajuste admite como máximo 15 páginas; quita una"
+  },
+  "A preset arranges at most 15 pages; the first 15 were kept": {
+    "ja": "1つのプリセットは最大15ページです。先頭15ページを保持しました",
+    "de": "Ein Preset ordnet höchstens 15 Seiten; die ersten 15 bleiben",
+    "fr": "Un préréglage gère au plus 15 pages ; les 15 premières sont gardées",
+    "es": "Un ajuste admite como máximo 15 páginas; se conservan las 15 primeras"
   }
 }

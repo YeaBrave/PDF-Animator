@@ -113,6 +113,8 @@ final class WorkbenchModel: ObservableObject {
     @Published private(set) var exportMessage: String?
     @Published var issue: String?
     @Published private(set) var updateState: NativeUpdateState = .idle
+    @Published private(set) var updateProgress: Double?
+    private var availableManifest: NativeManifestUpdate?
     private var checkedAtStartup = false
     func checkForUpdates(automatic: Bool = false) {
         if automatic { if checkedAtStartup{return};checkedAtStartup=true }
@@ -122,7 +124,30 @@ final class WorkbenchModel: ObservableObject {
             do {
                 let release=try await NativeReleaseUpdate.check()
                 self?.updateState=release.map(NativeUpdateState.available) ?? .current
+                self?.availableManifest = release == nil ? nil : (try? await NativeManifestUpdate.check()) ?? nil
             }catch{self?.updateState = .unavailable}
+        }
+    }
+    /// Download the signed archive, verify it, then hand the swap to a helper that waits for this
+    /// process to exit. Anything unexpected falls back to the release page instead of guessing.
+    func installUpdate() {
+        guard updateProgress == nil, let manifest = availableManifest else { openUpdate(); return }
+        updateProgress = 0
+        Task { [weak self] in
+            do {
+                let file = FileManager.default.temporaryDirectory.appendingPathComponent("pdf-animator-\(manifest.version).zip")
+                try await NativeUpdateInstaller.download(manifest.archive, to: file) { progress in
+                    Task { @MainActor in self?.updateProgress = progress }
+                }
+                try NativeUpdateInstaller.verify(file, sha256: manifest.sha256)
+                try NativeUpdateInstaller.install(file)
+                await MainActor.run { NSApp.terminate(nil) }
+            } catch {
+                await MainActor.run {
+                    self?.updateProgress = nil
+                    self?.issue = self?.language.error(error)
+                }
+            }
         }
     }
     func openUpdate() {
@@ -303,6 +328,11 @@ final class WorkbenchModel: ObservableObject {
 
     private func selectPages(_ pages: [Int]) {
         pause()
+        var pages=pages
+        if pages.count>15 {
+            pages=Array(pages.prefix(15))
+            issue=t("单个预设最多编排 15 页，已选前 15 页","A preset arranges at most 15 pages; the first 15 were kept.")
+        }
         var next=project
         next.pages=pages
         let selected=Set(pages)
