@@ -39,6 +39,7 @@ struct MarkExtra {
 struct Edit {
   std::shared_ptr<Source> source;
   std::vector<int32_t> pages;
+  std::vector<int32_t> removedPages;
   std::vector<LAMark> marks;
   std::vector<MarkExtra> extra; int nextNumber{1};
   int32_t preset{}, aspect{}, uhd{}, background{2},introFrames{},outroFrames{};

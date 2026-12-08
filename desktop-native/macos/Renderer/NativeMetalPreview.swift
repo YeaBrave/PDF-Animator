@@ -9,10 +9,15 @@ enum NativeMetalPreview {
         CIContext(mtlDevice: $0, options: [.cacheIntermediates: false, .workingColorSpace: nativeColorSpace])
     }
     static var available: Bool { context != nil }
-
     static func render(document: NativeDocument, project: NativeProject, frame: Int, width: Int, height: Int, format: CGSize,
                        stableRasterWidths: [Int: Int] = [:]) -> CGImage? {
-        guard let context, !project.pages.isEmpty else { return nil }
+        guard let context, let image=compose(document:document,project:project,frame:frame,width:width,height:height,format:format,stableRasterWidths:stableRasterWidths) else{return nil}
+        return context.createCGImage(image,from:CGRect(x:0,y:0,width:width,height:height),format:.RGBA8,colorSpace:nativeColorSpace)
+    }
+
+    static func compose(document:NativeDocument,project:NativeProject,frame:Int,width:Int,height:Int,format:CGSize,
+                        stableRasterWidths:[Int:Int]) -> CIImage? {
+        guard !project.pages.isEmpty else{return nil}
         let extent = CGRect(x: 0, y: 0, width: width, height: height)
         let sx = CGFloat(width) / format.width, sy = CGFloat(height) / format.height
         var layers = [LALayer](repeating: LALayer(), count: project.pages.count)
@@ -68,17 +73,18 @@ enum NativeMetalPreview {
                 .rotated(by: -CGFloat(layer.angle)*(.pi/180)).translatedBy(x: -w/2,y: -h/2)
             let surface = item.transformed(by: transform)
             if layer.shadow>0 {
-                let shadow = CIImage(color: CIColor(red: 0,green: 0,blue: 0,alpha: 0.20))
-                    .cropped(to: CGRect(x: 0,y: 0,width: w,height: h)).transformed(by: transform)
-                    .transformed(by: CGAffineTransform(translationX: 0,y: -5*sx))
-                    .applyingGaussianBlur(sigma: Double(min(40,max(1,CGFloat(layer.shadow)*sx/2))))
-                combined = shadow.composited(over: combined).cropped(to: extent)
+                let sigma=min(40,max(1,CGFloat(layer.shadow)*sx/2))
+                if let mask=NativePreviewShadow.image(ratio:w/h,relativeBlur:sigma/w) {
+                    let shadow=mask.transformed(by:CGAffineTransform(scaleX:w/256,y:h/min(2048,256/(w/h))))
+                        .transformed(by:transform).transformed(by:CGAffineTransform(translationX:0,y:-5*sx))
+                    combined=shadow.composited(over:combined).cropped(to:extent)
+                }
             }
             combined = surface.composited(over: combined).cropped(to: extent)
         }
         if let light=NativeCanvasLight.scene(project:project,layers:layers.prefix(Int(scene.layers)),paints:paints.prefix(Int(scene.marks)),sx:sx,sy:sy) {
             combined=light.over(combined,extent:extent)
         }
-        return context.createCGImage(combined, from: extent, format: .RGBA8, colorSpace: nativeColorSpace)
+        return combined
     }
 }

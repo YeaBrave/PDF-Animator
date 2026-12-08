@@ -1,0 +1,29 @@
+#include "version.hpp"
+1 VERSIONINFO
+FILEVERSION PDF_ANIMATOR_VERSION_QUAD
+PRODUCTVERSION PDF_ANIMATOR_VERSION_QUAD
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0
+FILEOS 0x40004L
+FILETYPE 0x1L
+FILESUBTYPE 0
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904b0"
+  BEGIN
+   VALUE "CompanyName", "YeaBrave"
+   VALUE "FileDescription", "PDF Animator"
+   VALUE "FileVersion", PDF_ANIMATOR_VERSION_STRING
+   VALUE "InternalName", "PDFAnimator"
+   VALUE "OriginalFilename", "PDF-Animator.exe"
+   VALUE "ProductName", "PDF Animator"
+   VALUE "ProductVersion", PDF_ANIMATOR_VERSION_STRING
+   VALUE "LegalCopyright", "Copyright 2026 YeaBrave and contributors"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x409, 1200
+ END
+END

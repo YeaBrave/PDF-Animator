@@ -61,9 +61,10 @@ stage="$(mktemp -d "$out/.win-stage.XXXXXX")"
 trap 'rm -rf "$stage"' EXIT
 app="$stage/文献动效工作台"
 mkdir -p "$app/Licenses" "$app/runtime"
+x86_64-w64-mingw32-windres -I "$here" "$here/version.rc" -O coff -o "$stage/version.o"
 x86_64-w64-mingw32-clang++ -std=c++20 -O2 -municode -mwindows -static -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0A00 \
   -DLUNASVG_BUILD_STATIC -I"$svg/include" -I"$root/desktop-native/core/include" "$here/main.cpp" "$here/render.cpp" "$root/desktop-native/core/src/literature_scene.cpp" \
-  "$cache/svg-obj/libsvg.a" -o "$app/文献动效工作台.exe" -ld2d1 -ld3d11 -ldxgi -lwindowscodecs -lgdiplus -lcomctl32 -lcomdlg32 -lole32 -lshell32 -luuid -lgdi32 -luser32 -ladvapi32
+  "$cache/svg-obj/libsvg.a" "$stage/version.o" -o "$app/文献动效工作台.exe" -ld2d1 -ld3d11 -ldxgi -lwindowscodecs -lgdiplus -lcomctl32 -lcomdlg32 -lole32 -lshell32 -luuid -lgdi32 -luser32 -ladvapi32 -lwinhttp
 cp "$b/ffmpeg.exe" "$app/runtime/"
 cp "$here/assets/SourceHanSansSC-Regular.otf" "$app/runtime/"
 cp "$svg/LICENSE" "$app/Licenses/LunaSVG.txt"; cp "$svg/plutovg/LICENSE" "$app/Licenses/PlutoVG.txt"; cp "$svg/plutovg/source/FTL.TXT" "$app/Licenses/"

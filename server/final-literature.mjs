@@ -1,5 +1,6 @@
 // Local HTTP host for the document-motion workbench and offline composition.
 import {inspectLiteratureSvg} from './literature-svg.mjs';
+import {createUpdateChecker} from './update-check.mjs';
 import {createHash,randomUUID} from 'node:crypto';
 import {createReadStream,existsSync} from 'node:fs';
 import fs from 'node:fs/promises';
@@ -12,7 +13,7 @@ import {resolveLiteratureOutput} from '../web/features/literature-animation/core
 
 const run=promisify(execFile), MiB=1024*1024, prefix='/api/final-literature';
 const workerDigest='dd7d00afdbcdcc3075affa2029a6e640a7bcf8ef9a8afc4023582ebaa4f1dcb6';
-const manifestDigest='e7a3faae0ccb87b95aef57c5623c89f550e8360d588e1376a83b6f46c6aceb17';
+const manifestDigest='28365c7562c7c1b2af3db0de95ee8638cfd0b854fe039b1c1917da25a19c56c5';
 const mediaLeaf=/^[0-9a-f]{64}\.(?:pdf|png|jpg|jpeg|webp|svg)$/;
 const resultLeaf=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(?:mp4|mov)$/;
 const idPattern=/^[-\w]{1,100}$/;
@@ -66,6 +67,7 @@ export function createFinalLiteratureApi({root,dataDir,body,atomicJson,json,send
  const browser=locateLiteratureBrowser();
  const probe=process.env.PDF2VIDEO_FFPROBE||'ffprobe';
  const require=createRequire(path.join(root,'package.json'));
+ const checkUpdates=createUpdateChecker(require(path.join(root,'package.json')).version);
  let current,remembered,selectedDestination,pickerAbort,choosing=false,closing=false,preparing=false,queue=Promise.resolve();
  const error=(code,message)=>new HttpError(code,message);
  async function dirs(){await makeDirectory(dataDir);await Promise.all([makeDirectory(media),makeDirectory(renders),makeDirectory(tasks)]);}
@@ -279,6 +281,7 @@ export function createFinalLiteratureApi({root,dataDir,body,atomicJson,json,send
    if(!destination||token!==destination.token||destination.extension!==ext||destination.expires<Date.now())throw error(400,'请先选择视频保存路径，再开始导出。');
    selectedDestination=undefined;
    const total=await checkDocument(doc);
+   if(!doc.project.pages.length)throw error(400,'请至少选择一页后导出。');
    if(total>3*1024**3)throw error(413,'图片序列总量超过3GB，请减少后重试。');
    const frames=contract().getEditorDuration(doc.project);
    if(!Number.isSafeInteger(frames)||frames<1||frames>18000)throw error(400,'文献视频最长5分钟，请减少页数或聚焦时长。');
@@ -346,6 +349,7 @@ export function createFinalLiteratureApi({root,dataDir,body,atomicJson,json,send
  return {
   async route(req,res,url){
    await dirs();
+   if(req.method==='GET'&&url.pathname===prefix+'/updates')return json(res,200,await checkUpdates(url.searchParams.get('force')==='1'));
    const parts=url.pathname.slice(prefix.length+1).split('/'),method=req.method;
    if(parts.length===1&&parts[0]==='state'){
     if(method==='GET'){await queue.catch(()=>{});return json(res,200,await readState());}

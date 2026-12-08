@@ -196,6 +196,19 @@ Encoder did not respond in time.¦エンコーダーが応答しませんでし�
 Could not allocate a frame buffer.¦フレームバッファを確保できませんでした。¦Bildpuffer konnte nicht reserviert werden.¦Impossible d’allouer une mémoire d’image.¦No se pudo asignar el búfer de imagen.
 Export verification failed; destination was untouched.¦書き出しの検証に失敗しました。保存先は変更されていません。¦Exportprüfung fehlgeschlagen; Zieldatei unverändert.¦Échec de la vérification ; destination inchangée.¦Falló la verificación; el destino no se modificó.
 Export cancelled.¦書き出しを中止しました。¦Export abgebrochen.¦Export annulé.¦Exportación cancelada.
+Check for updates¦アップデートを確認¦Nach Updates suchen¦Rechercher des mises à jour¦Buscar actualizaciones
+Checking for updates…¦アップデートを確認中…¦Updates werden gesucht…¦Recherche de mises à jour…¦Buscando actualizaciones…
+You're up to date¦最新バージョンです¦Die App ist aktuell¦L’application est à jour¦La aplicación está actualizada
+Update check unavailable; you can keep working.¦更新を確認できません。作業は続けられます。¦Updateprüfung nicht verfügbar; Sie können weiterarbeiten.¦Vérification indisponible ; vous pouvez continuer.¦No se puede comprobar; puedes seguir trabajando.
+Update available¦新しいバージョンがあります¦Update verfügbar¦Mise à jour disponible¦Actualización disponible
+Download update¦アップデートをダウンロード¦Update herunterladen¦Télécharger la mise à jour¦Descargar actualización
+Select all¦すべて選択¦Alles auswählen¦Tout sélectionner¦Seleccionar todo
+Invert selection¦選択を反転¦Auswahl umkehren¦Inverser la sélection¦Invertir selección
+Delete¦削除¦Löschen¦Supprimer¦Eliminar
+Remove selected pages from the library?¦選択したページを素材から削除しますか？¦Ausgewählte Seiten aus der Bibliothek entfernen?¦Retirer les pages sélectionnées de la bibliothèque ?¦¿Quitar las páginas seleccionadas de la biblioteca?
+Associated annotations are removed too. You can undo; original files stay unchanged.¦関連する注釈も削除されます。元に戻せます。原本は変更しません。¦Zugehörige Anmerkungen werden ebenfalls entfernt. Rückgängig möglich; Originale bleiben unverändert.¦Les annotations liées seront retirées aussi. Annulation possible ; les originaux restent inchangés.¦También se quitarán sus anotaciones. Puedes deshacerlo; los originales no cambian.
+Remove this asset¦この素材を削除¦Dieses Element entfernen¦Retirer cet élément¦Quitar este recurso
+Select pages to preview¦プレビューするページを選択¦Seiten für die Vorschau auswählen¦Sélectionnez des pages à prévisualiser¦Selecciona páginas para previsualizar
 """
         var result: [String:[String]] = [:]
         for line in rows.split(separator: "\n") {

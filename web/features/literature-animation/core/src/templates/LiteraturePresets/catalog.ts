@@ -1,3 +1,4 @@
+import {expandedPresetScene} from './expanded-layout.ts';
 import {getScene} from '../ReferenceReveal/motion.ts';
 import {stackPresets} from './stacks.ts';
 import {collagePresets} from './collages.ts';
@@ -10,7 +11,7 @@ const approved: PresetSpec = {
   sample:(t,props,aspects)=>getScene(t*30,props,aspects),
 };
 const sampleFiles:Record<string,string>={'00007092':'/sample-00007092.pdf','00006249':'/sample-00006249.pdf','00006690':'/sample-00006690.pdf'};
-export const PRESETS = [approved,...stackPresets,...collagePresets].map(p=>({...p,sampleFile:sampleFiles[p.id] ?? '/sample.pdf',referenceSeconds:p.referenceFrames/p.referenceFps,outputFrames:Math.round(p.durationSeconds*60)}));
+export const PRESETS = [approved,...stackPresets,...collagePresets].map(p=>({...p,sample:(t: number, props: Parameters<PresetSpec['sample']>[1], aspects:Record<number,number>)=>expandedPresetScene(p,t,props,aspects)??p.sample(t,props,aspects),sampleFile:sampleFiles[p.id] ?? '/sample.pdf',referenceSeconds:p.referenceFrames/p.referenceFps,outputFrames:Math.round(p.durationSeconds*60)}));
 export function getPreset(id = '00002370') {
   const preset = PRESETS.find(p=>p.id===id);
   if (!preset) throw new Error(`未知文献预设：${id}`);

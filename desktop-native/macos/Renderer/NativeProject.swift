@@ -63,6 +63,7 @@ struct NativeMark: Codable, Equatable, Sendable {
 
 struct NativeProject: Codable, Equatable, Sendable {
     var pages: [Int] = []
+    var removedPages: [Int]?
     var preset: Int = 0
     var marks: [NativeMark] = []
     var ratio: NativeRatio = .landscape
@@ -96,7 +97,7 @@ struct NativeProject: Codable, Equatable, Sendable {
         }
     }
     func validate(pageCount: Int) throws {
-        guard (0...1800).contains(introFrames ?? 0), (0...1800).contains(outroFrames ?? 0), !pages.isEmpty, pages.allSatisfy({ (1...pageCount).contains($0) }), Set(pages).count == pages.count,
+        guard Set(removedPages ?? []).count == (removedPages ?? []).count, (removedPages ?? []).allSatisfy({ (1...pageCount).contains($0) }), Set(removedPages ?? []).isDisjoint(with: pages), (0...1800).contains(introFrames ?? 0), (0...1800).contains(outroFrames ?? 0), !pages.isEmpty, pages.allSatisfy({ (1...pageCount).contains($0) }), Set(pages).count == pages.count,
               (0..<13).contains(preset), (1...18000).contains(frameCount) else { throw NativeRenderError.project }
         let selected = Set(pages)
         guard marks.count <= 3000, marks.allSatisfy({ mark in

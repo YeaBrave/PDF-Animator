@@ -6,6 +6,8 @@
 
 Use the single import button to choose one or more PDF, JPEG, PNG, or static SVG files. You can append more sources later. PDF pages become individual page cards; each image becomes one card. Original files are not rewritten.
 
+Use Select all or Invert selection for the available page library. The selection may be empty; export stays disabled until at least one page is selected. Remove selected pages or use a card’s × button to remove it from the project library. This removes its linked shots, not the original file; Undo restores both.
+
 Select pages to include them in the stack. The circular number is their entrance order. Drag selected cards to change that order; this does not change page identities or move marks onto another page.
 
 SVG must be self-contained and static: no script, external linked image, or network font. Existing WebP projects remain supported. Image dimensions are preserved; display-resolution caches keep working memory bounded.

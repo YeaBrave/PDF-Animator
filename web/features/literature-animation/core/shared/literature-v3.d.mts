@@ -3,12 +3,14 @@ import type {LiteratureFrameAspectRatio,LiteratureOutputQuality} from './frame.m
 import type {EditorMark} from './literature-marks.ts';
 export type {EditorMark} from './literature-marks.ts';
 export type EditorShot={id:string;page:number;start:number;liftDuration:number;holdDuration:number;rect:HighlightRect;mark?:EditorMark};
-export type EditorProject={version:3;introFrames?:number;outroFrames?:number;name:string;assetId:string;sourceKind:'pdf'|'image'|'image-set'|'mixed';pages:number[];presetId:string;background:'dark'|'light'|'transparent';frameAspectRatio?:LiteratureFrameAspectRatio;outputQuality?:LiteratureOutputQuality;opacity:'weak'|'medium'|'strong';shots:EditorShot[]};
+export type EditorProject={version:3;removedPages?:number[];introFrames?:number;outroFrames?:number;name:string;assetId:string;sourceKind:'pdf'|'image'|'image-set'|'mixed';pages:number[];presetId:string;background:'dark'|'light'|'transparent';frameAspectRatio?:LiteratureFrameAspectRatio;outputQuality?:LiteratureOutputQuality;opacity:'weak'|'medium'|'strong';shots:EditorShot[]};
 export type EditorProps={introFrames?:number;outroFrames?:number;src:string;sourceKind:EditorProject['sourceKind'];sourceWidth?:number;sourceHeight?:number;pageSources?:Record<number,string>;pdfPages?:Record<number,number>;aspectRatios?:Record<number,number>;pages:number[];presetId:string;background:EditorProject['background'];frameAspectRatio?:LiteratureFrameAspectRatio;opacity:EditorProject['opacity'];cumulativeMarks:true;focusCues:Array<{page:number;rect:HighlightRect;start:number;move:number;hold:number;highlight:boolean;mark?:EditorMark}>};
 export function normalizeEditorProject(input:unknown,options:{pageCount:number;assetIds?:Set<string>|string[];sourceKind?:string}):EditorProject;
 export function createEditorProject(pageCount:number,assetId:string,sourceKind?:EditorProject['sourceKind'],name?:string):EditorProject;
 export function migrateEditorProject(old:unknown,options:{pageCount:number;assetIds?:Set<string>|string[];sourceKind?:string}):EditorProject;
 export function scheduleEditorShots(project:EditorProject,shots:EditorShot[]):EditorProject;
+export function availableEditorPages(project:EditorProject|null,pageCount:number):number[];
+export function removeEditorPages(project:EditorProject,pages:number[]):EditorProject;
 export function reconcileEditorPages(project:EditorProject,pages:number[]):EditorProject;
 export function addEditorShot(project:EditorProject,page:number,rect:HighlightRect,id:string,afterId?:string,mark?:EditorMark):EditorProject;
 export function updateEditorShot(project:EditorProject,id:string,patch:Partial<EditorShot>):EditorProject;

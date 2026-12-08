@@ -1,6 +1,7 @@
 #include "render.hpp"
 #include "localization.hpp"
 #include "github_icon.hpp"
+#include "update.hpp"
 #include "lunasvg.h"
 #include "mark_viewport.hpp"
 #include "magnetic_track.hpp"
@@ -42,8 +43,8 @@ void store_language(int value){
  RegSetKeyValueW(HKEY_CURRENT_USER,L"Software\\PDFAnimator",L"Language",REG_SZ,code,DWORD((wcslen(code)+1)*sizeof(wchar_t)));
 }
 enum Id {openPdf=100,openImages,zoom,materials,preview,preset,aspect,quality,background,highlight,underline,play,timeline,exportId,cancelId,statusId,presetToggle,markColor,styleToggle,opacityId,weightId,timingToggle,liftId,holdId,revealId,saveVideoId,
-  returnCanvas,textValue,firstExtraTool,firstFrameButton=160,removeSelection,fontScaleId,strokeColorId,strokeWeightId,featherId,undoAction,redoAction,languageId,githubId,firstPreset=200,firstMark=300,firstDelete=3500};
-constexpr UINT exported=WM_APP+1,progressed=WM_APP+2,previewComposed=WM_APP+3;
+  returnCanvas,textValue,firstExtraTool,firstFrameButton=160,removeSelection,fontScaleId,strokeColorId,strokeWeightId,featherId,undoAction,redoAction,languageId,githubId,selectAllAssets,invertAssets,removeAssets,checkUpdates,firstPreset=200,firstMark=300,firstDelete=3500};
+constexpr UINT exported=WM_APP+1,progressed=WM_APP+2,previewComposed=WM_APP+3,updateChecked=WM_APP+4;
 constexpr UINT_PTR playTimer=1,presetTimer=2,markRasterTimer=91;
 template<class T> struct Com {
   T* ptr{};
@@ -61,7 +62,9 @@ struct State {
   std::vector<int> dragAssists;
 
   uint64_t spanStructure{};bool spanValid{};std::vector<ClipSpan> spanCache;
-  HWND languageBox{},githubButton{},frameLabel{};
+  HWND languageBox{},githubButton{},frameLabel{},allAssets{},invertAssetsButton{},removeAssetsButton{},updateButton{};
+  int libraryZoomY{202};
+  app_update::Client updater;std::mutex updateLock;app_update::Result updateResult,pendingUpdate;bool updateComplete{};
   HWND window{},pages{},view{},seek{},trackTip{},status{},import{},images{},zoomSlider{},presetBox{},aspectBox{},qualityBox{},bgBox{},markHigh{},markLine{},transport{},exportButton{},cancel{},inspector{},styleButton{},colorButton{},opacity{},weight{},timingButton{},lift{},hold{},reveal{},saveVideo{};
   HWND canvasReturn{},textInput{};std::array<HWND,5> extraTools{};
   bool sourceView{},syncingText{},binMoving{};int dragSource{-1};POINT binStart{};
@@ -128,7 +131,7 @@ bool equal_mark(const LAMark& a,const LAMark& b){
 }
 bool same_model(const State& s,const EditSnapshot& b){
  const auto& a=s.edit;const auto& e=b.edit;
- return a.source==e.source&&a.pages==e.pages&&a.extra==e.extra&&a.nextNumber==e.nextNumber&&a.preset==e.preset&&a.aspect==e.aspect&&a.uhd==e.uhd&&a.background==e.background&&a.introFrames==e.introFrames&&a.outroFrames==e.outroFrames
+ return a.source==e.source&&a.pages==e.pages&&a.removedPages==e.removedPages&&a.extra==e.extra&&a.nextNumber==e.nextNumber&&a.preset==e.preset&&a.aspect==e.aspect&&a.uhd==e.uhd&&a.background==e.background&&a.introFrames==e.introFrames&&a.outroFrames==e.outroFrames
   &&std::equal(a.marks.begin(),a.marks.end(),e.marks.begin(),e.marks.end(),equal_mark)&&std::equal(s.nextStyle.begin(),s.nextStyle.end(),b.defaults.begin(),equal_mark)&&s.nextText==b.nextText&&s.nextTextStyle==b.textDefaults&&s.nextSpotStyle==b.spotDefaults;
 }
 void end_edit(State& s,Gesture only=Gesture::None){
@@ -162,6 +165,43 @@ MarkExtra* style_meta(State& s){
 }
 bool mark_selected(State& s){return active_mark(s)&&styled_mark(s)==active_mark(s);}
 void captions(State& s);
+void stop_play(State&);void cancel_mark_drag(State&);void end_style_focus(State&);void close_mark_view(State&);void synchronize(State&,bool=true);bool page_is_selected(const State&);
+std::vector<int> library_pages(const Edit& edit){
+ std::vector<int> result;if(!edit.source)return result;
+ for(int i=0;i<int(edit.source->ratios.size());++i)if(std::find(edit.removedPages.begin(),edit.removedPages.end(),i)==edit.removedPages.end())result.push_back(i);
+ return result;
+}
+void update_caption(State& s){
+ std::wstring title=app_locale::text(s.updater.running()?L"Checking updates…":!s.updateComplete?L"Check updates":s.updateResult.status==app_update::Status::Available?L"Update available":s.updateResult.status==app_update::Status::Current?L"Up to date":L"Updates unavailable");
+ SetWindowTextW(s.updateButton,title.c_str());EnableWindow(s.updateButton,!s.updater.running());
+}
+void check_updates(State& s){
+ if(s.updater.running())return;
+ if(!s.updater.start([&s](app_update::Result result){{std::lock_guard guard(s.updateLock);s.pendingUpdate=std::move(result);}PostMessageW(s.window,updateChecked,0,0);}))s.updateComplete=true;
+ update_caption(s);
+}
+void remove_assets(State& s,const std::vector<int>& ids,bool confirm=true){
+ if(ids.empty()||!s.edit.source||s.exporting)return;
+ if(confirm&&ids.size()>1&&MessageBoxW(s.window,app_locale::text(L"Remove the selected assets and their annotations? You can undo this action."),app_locale::text(L"Remove assets"),MB_YESNO|MB_ICONQUESTION)!=IDYES)return;
+ OneEdit operation(s);stop_play(s);cancel_mark_drag(s);end_style_focus(s);
+ s.edit.extra.resize(s.edit.marks.size());
+ const auto removed=[&](int page){return std::find(ids.begin(),ids.end(),page)!=ids.end();};
+ for(size_t i=s.edit.marks.size();i-->0;)if(removed(s.edit.marks[i].page)){s.edit.marks.erase(s.edit.marks.begin()+i);s.edit.extra.erase(s.edit.extra.begin()+i);}
+ std::erase_if(s.edit.pages,removed);
+ for(int id:ids)if(id>=0&&id<int(s.edit.source->ratios.size())&&std::find(s.edit.removedPages.begin(),s.edit.removedPages.end(),id)==s.edit.removedPages.end())s.edit.removedPages.push_back(id);
+ std::sort(s.edit.removedPages.begin(),s.edit.removedPages.end());
+ auto remaining=library_pages(s.edit);s.selectedMark=-1;s.selectedSegment=-3;s.tool=-1;
+ if(removed(s.page)||remaining.empty()){s.page=remaining.empty()?0:remaining.front();close_mark_view(s);s.markingBitmap.reset();s.markingPage=-1;s.markingSource=nullptr;}
+ s.offset=0;s.previews.reset();s.previewSnapshot.reset();s.compositionBuffer.reset();synchronize(s);
+}
+void select_assets(State& s,bool invert){
+ if(s.exporting||!s.edit.source)return;OneEdit operation(s);stop_play(s);cancel_mark_drag(s);end_style_focus(s);
+ auto visible=library_pages(s.edit);std::vector<int32_t> next;
+ if(!invert)for(int page:s.edit.pages)if(std::find(visible.begin(),visible.end(),page)!=visible.end()&&std::find(next.begin(),next.end(),page)==next.end())next.push_back(page);
+ for(int page:visible)if(invert?std::find(s.edit.pages.begin(),s.edit.pages.end(),page)==s.edit.pages.end():std::find(next.begin(),next.end(),page)==next.end())next.push_back(page);
+ s.edit.pages=std::move(next);if(s.edit.pages.empty()){s.compositionBuffer.reset();s.previewFrame=-1;}if(!page_is_selected(s)){close_mark_view(s);s.selectedMark=-1;s.selectedSegment=-3;}synchronize(s);
+}
+
 
 void remember_style(State& s,const LAMark& mark){auto& next=s.nextStyle[mark.kind];next.color=mark.color;next.opacity=mark.opacity;next.thickness=mark.thickness;}
 void sync_inspector(State& s);
@@ -196,7 +236,7 @@ void check_span_structure(State& s){
 }
 const std::vector<ClipSpan>& clip_spans(State&);
 void scroll_info(State&);void reveal_clip(State&,int);
-void synchronize(State& s,bool controls=true){
+void synchronize(State& s,bool controls){
   if(controls){
     check_span_structure(s);s.previewDirty=true;s.timelineDirty=true;s.timelineFrames=duration(s);
     if(s.previewSnapshot&&s.previewSnapshot->source!=s.edit.source)s.compositionBuffer.reset();
@@ -212,8 +252,10 @@ void synchronize(State& s,bool controls=true){
   if(controls||changed||s.timelineDirty)InvalidateRect(s.seek,nullptr,FALSE);
   if(!controls){if(changed||s.previewDirty)InvalidateRect(s.view,nullptr,FALSE);return;}
   EnableWindow(s.exportButton,s.edit.source&&!s.edit.pages.empty()&&!s.exporting);
-  for(HWND window:{s.seek,s.qualityBox,s.bgBox,s.aspectBox})EnableWindow(window,s.edit.source!=nullptr);
-  EnableWindow(s.transport,s.edit.source!=nullptr);
+  for(HWND window:{s.seek,s.transport})EnableWindow(window,s.edit.source&&!s.edit.pages.empty());
+  for(HWND window:{s.qualityBox,s.bgBox,s.aspectBox})EnableWindow(window,s.edit.source!=nullptr);
+  const auto available=library_pages(s.edit);
+  EnableWindow(s.allAssets,!s.exporting&&!available.empty());EnableWindow(s.invertAssetsButton,!s.exporting&&!available.empty());EnableWindow(s.removeAssetsButton,!s.exporting&&!s.edit.pages.empty());
   captions(s);
   RECT shell{};GetClientRect(s.window,&shell);
   align_canvas_tools(s,s.left+13,shell.right-s.left-s.right-26);
@@ -525,9 +567,12 @@ void layout(State& s){
   s.right=std::clamp(s.right,225,std::max(225,width-s.left-360));
   const int middle=s.left+13,mid=width-s.left-s.right-26;
   auto at=move_control;
-  at(s.languageBox,std::max(450,width-335),19,160,200);at(s.githubButton,width-163,18,145,32);
+  at(s.updateButton,width-497,18,154,32);at(s.languageBox,width-335,19,160,200);at(s.githubButton,width-163,18,145,32);
   at(s.import,22,118,s.left-44,39);
-  at(s.zoomSlider,122,168,s.left-152,24);at(s.pages,17,200,s.left-30,height-217);
+  int x=22,y=164;const int right=s.left-22;HDC dc=GetDC(s.window);auto old=SelectObject(dc,s.font);
+  for(auto h:{s.allAssets,s.invertAssetsButton,s.removeAssetsButton}){wchar_t text[128];GetWindowTextW(h,text,128);SIZE n{};GetTextExtentPoint32W(dc,text,int(wcslen(text)),&n);int span=std::min(right-22,std::max(55,int(n.cx)+16));if(x>22&&x+span>right){x=22;y+=32;}at(h,x,y,span,27);x+=span+6;}
+  SelectObject(dc,old);ReleaseDC(s.window,dc);s.libraryZoomY=y+35;
+  at(s.zoomSlider,122,s.libraryZoomY,s.left-152,24);at(s.pages,17,s.libraryZoomY+32,s.left-30,height-s.libraryZoomY-49);
   align_canvas_tools(s,middle,mid);
 
   const auto buttonWidth=[&](HWND h){wchar_t title[128]{};GetWindowTextW(h,title,128);HDC dc=GetDC(h);auto old=SelectObject(dc,s.font);SIZE size{};GetTextExtentPoint32W(dc,title,int(wcslen(title)),&size);SelectObject(dc,old);ReleaseDC(h,dc);return std::max(63,int(size.cx)+20);};
@@ -542,6 +587,7 @@ void apply_language(State& s,int value){
   EnumChildWindows(s.window,[](HWND h,LPARAM font)->BOOL{SendMessageW(h,WM_SETFONT,WPARAM(font),TRUE);return TRUE;},LPARAM(s.font));DeleteObject(previous);
   const auto set=[](HWND h,const wchar_t* en){SetWindowTextW(h,app_locale::text(en));};
   set(s.window,L"Literature Motion Workspace");set(s.languageBox,L"Language");set(s.githubButton,L"Open source");set(s.frameLabel,L"Aspect ratio");
+  set(s.allAssets,L"All");set(s.invertAssetsButton,L"Invert");set(s.removeAssetsButton,L"Remove");update_caption(s);
   set(s.import,L"Import PDF/jpeg/png/svg/");set(s.zoomSlider,L"Thumbnail zoom");set(s.pages,L"Pages: click the footer to toggle order");set(s.view,L"Preview");
   set(s.inspector,L"Literature parameters");set(s.markHigh,L"Highlight");set(s.markLine,L"Underline");set(s.canvasReturn,L"Preview");set(s.transport,s.playing?L"Pause":L"Play");
   set(s.colorButton,L"Mark color");set(s.opacity,L"Mark opacity");set(s.weight,L"Underline weight");set(s.fontScale,L"Font scale");set(s.strokeWeight,L"Text stroke width");set(s.strokeColor,L"Outline");set(s.feather,L"Feather");
@@ -605,7 +651,7 @@ fs::path save_path(State& s,const fs::path* existing=nullptr){
   return file;
 }
 void begin_export(State& s){
-  if(s.exporting||!s.edit.source)return;
+  if(s.exporting||!s.edit.source||s.edit.pages.empty())return;
   const auto path=save_path(s); if(path.empty())return;
   stop_play(s);close_mark_view(s);
   if(s.worker.joinable())s.worker.join();
@@ -723,12 +769,13 @@ void paint_shell(State& s,HDC dc){
   SolidBrush handle(Color(255,86,91,89));g.FillRectangle(&handle,s.left+3,h/2,3,30);g.FillRectangle(&handle,r-6,h/2,3,30);
   const auto heading=CreateFontW(-21,0,0,0,FW_SEMIBOLD,FALSE,FALSE,FALSE,DEFAULT_CHARSET,0,0,CLEARTYPE_QUALITY,0,app_locale::font());
   const HGDIOBJ previous=GetCurrentObject(dc,OBJ_FONT);
-  draw_label(dc,heading,L10(L"文献动效工作台",L"Literature Motion Workspace"),{66,13,std::max(350,w-350),58});
+  draw_label(dc,heading,L10(L"文献动效工作台",L"Literature Motion Workspace"),{66,8,std::max(220,w-515),41});
+  draw_label(dc,s.font,L"v" PDF_ANIMATOR_VERSION_WIDE,{67,39,std::max(220,w-515),59},RGB(168,177,171));
   const auto meta=RGB(168,177,171);
   draw_label(dc,s.font,L10(L"页序",L"Page order"),{25,78,s.left-9,103},meta);
 
   draw_label(dc,s.font,L10(L"参数",L"Parameters"),{r+16,78,w-16,103},meta);
-  draw_label(dc,s.font,L10(L"缩略图",L"Zoom"),{22,164,117,196},meta);
+  draw_label(dc,s.font,L10(L"缩略图",L"Zoom"),{22,s.libraryZoomY-4,117,s.libraryZoomY+28},meta);
   RECT transportRect{};GetWindowRect(s.transport,&transportRect);MapWindowPoints(nullptr,s.window,(POINT*)&transportRect,2);draw_label(dc,s.font,std::wstring(L10(L"镜头时间轴  ·  ",L"Timeline  ·  "))+track_hint(),{transportRect.right+10,h-132,r-10,h-104},meta);
   if(s.outputY){
     const int left=r+15,right=w-19,y=s.outputY;
@@ -1054,23 +1101,28 @@ LRESULT CALLBACK timeline_mouse(HWND hwnd,UINT msg,WPARAM w,LPARAM l,UINT_PTR,DW
 void paint_grid(HWND hwnd,State& s,HDC dc){
   RECT client;GetClientRect(hwnd,&client);Graphics g(dc);g.Clear(backdrop);
   if(!s.edit.source){draw_label(dc,s.font,L10(L"从 PDF 或图片序列开始",L"Start with a PDF or image sequence"),{10,5,client.right-5,40});return;}
-  const auto layout=grid_for(hwnd,s.thumbWidth);const auto count=int(s.edit.source->ratios.size());
+  const auto layout=grid_for(hwnd,s.thumbWidth);const auto assets=library_pages(s.edit);const auto count=int(assets.size());
+  if(!count){draw_label(dc,s.font,app_locale::text(L"Import more assets to continue."),{10,6,client.right-10,52});return;}
   const int max=std::max(0,((count+layout.columns-1)/layout.columns)*(layout.height+layout.gap)-int(client.bottom));
   s.offset=std::clamp(s.offset,0,max);
   const int first=std::min(count,std::max(0,s.offset/(layout.height+layout.gap)*layout.columns));
   for(int i=first;i<count;++i){
     const int x=layout.padding+i%layout.columns*(layout.width+layout.gap),y=layout.padding+i/layout.columns*(layout.height+layout.gap)-s.offset;
     if(y>=client.bottom)break;
-    const auto selected=std::find(s.edit.pages.begin(),s.edit.pages.end(),i);
-    SolidBrush card(i==s.page?Color(255,60,81,68):Color(255,46,46,49));
+    const int page=assets[i];
+    const auto selected=std::find(s.edit.pages.begin(),s.edit.pages.end(),page);
+    SolidBrush card(page==s.page?Color(255,60,81,68):Color(255,46,46,49));
     g.FillRectangle(&card,x,y,layout.width,layout.height);
     try{
-      Bitmap& image=s.thumbs.get(*s.edit.source,i,std::min(576,layout.width*2));
+      Bitmap& image=s.thumbs.get(*s.edit.source,page,std::min(576,layout.width*2));
       const float w=std::min(float(layout.width-8),float(layout.height-34)*image.GetWidth()/image.GetHeight());
       const float h=w*image.GetHeight()/image.GetWidth();
       g.DrawImage(&image,RectF(x+(layout.width-w)/2,y+4,w,h));
     }catch(const AppError& e){draw_label(dc,s.font,e.text,{x+4,y+2,x+layout.width-4,y+28});}
-    const auto title=page_name(i);
+    const int closeSize=24,cx=x+layout.width-closeSize-5,cy=y+5;
+    fill_round(g,cx,cy,closeSize,closeSize,6,Color(235,29,40,33),Color(255,135,157,141));
+    const Pen cross(Color(255,239,247,240),1.7f);g.DrawLine(&cross,cx+7,cy+7,cx+17,cy+17);g.DrawLine(&cross,cx+17,cy+7,cx+7,cy+17);
+    const auto title=page_name(page);
     const auto chosen=selected!=s.edit.pages.end();
     const auto order=chosen?std::to_wstring(selected-s.edit.pages.begin()+1):std::wstring();
     const int diameter=std::max(20,8+int(order.size())*8),by=y+layout.height-25,bx=x+layout.width-diameter-7;
@@ -1240,6 +1292,7 @@ void paint_preview(HWND hwnd,State& s,HDC dc){
   {Graphics screen(dc);screen.DrawImage(s.canvasBuffer.get(),0,0);}
   if(s.exporting)draw_label(dc,s.font,L10(L"正在渲染    ",L"Rendering    ")+std::to_wstring(s.progress)+L"%",{width/2-115,height/2-26,width/2+112,height/2+8});
   if(!s.edit.source)draw_label(dc,s.font,L10(L"等待导入素材",L"Waiting for a document"),{width/2-86,height/2-12,width-10,height/2+12});
+  else if(s.edit.pages.empty())draw_label(dc,s.font,app_locale::text(library_pages(s.edit).empty()?L"Import more assets to continue.":L"Select at least one page to preview or export."),{18,height/2-18,width-18,height/2+24});
   else if(s.sourceView){
     draw_label(dc,s.font,s.tool<0?L10(L"原页",L"Source page"):mark_name(s.tool),{12,4,width-6,34});
     draw_label(dc,s.font,L10(L"滚轮缩放 · 拖动标注 · Alt 绘制叠加 · 中键平移",L"Wheel zoom · drag mark · Alt draw over · middle-drag pan"),{12,height-30,width-6,height-1});
@@ -1329,8 +1382,10 @@ LRESULT CALLBACK child(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
       const auto tile=grid_for(hwnd,s->thumbWidth);
       const int x=GET_X_LPARAM(l)-tile.padding,y=GET_Y_LPARAM(l)+s->offset-tile.padding;
       if(x<0||y<0)return 0;
-      const int index=y/(tile.height+tile.gap)*tile.columns+x/(tile.width+tile.gap);
-      if(index<0||size_t(index)>=s->edit.source->ratios.size()||x/(tile.width+tile.gap)>=tile.columns)return 0;
+      const int slot=y/(tile.height+tile.gap)*tile.columns+x/(tile.width+tile.gap);const auto assets=library_pages(s->edit);
+      if(slot<0||size_t(slot)>=assets.size()||x/(tile.width+tile.gap)>=tile.columns)return 0;
+      const int index=assets[slot],localX=x%(tile.width+tile.gap),localY=y%(tile.height+tile.gap);
+      if(localX>=tile.width-29&&localX<tile.width-5&&localY>=5&&localY<29){remove_assets(*s,{index},false);return 0;}
       const bool changed=s->page!=index;s->page=index;
       if(changed){s->selectedMark=-1;s->selectedSegment=-3;}
       if(x%(tile.width+tile.gap)>=tile.width||y%(tile.height+tile.gap)>=tile.height)return 0;
@@ -1389,7 +1444,7 @@ LRESULT CALLBACK child(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
       if(moved){
         const auto g=grid_for(hwnd,s->thumbWidth);const int x=GET_X_LPARAM(l)-g.padding,y=GET_Y_LPARAM(l)+s->offset-g.padding;
         if(x>=0&&y>=0&&x/(g.width+g.gap)<g.columns&&x%(g.width+g.gap)<g.width&&y%(g.height+g.gap)<g.height){
-          int index=y/(g.height+g.gap)*g.columns+x/(g.width+g.gap);auto& p=s->edit.pages;
+          int slot=y/(g.height+g.gap)*g.columns+x/(g.width+g.gap);const auto assets=library_pages(s->edit);if(slot<0||size_t(slot)>=assets.size())return 0;int index=assets[slot];auto& p=s->edit.pages;
           auto at=std::find(p.begin(),p.end(),index);if(source!=index&&at!=p.end()){OneEdit operation(*s);const auto target=at-p.begin();std::erase(p,source);p.insert(p.begin()+std::min<ptrdiff_t>(target,p.size()),source);synchronize(*s);}
         }
       }return 0;
@@ -1582,6 +1637,8 @@ LRESULT CALLBACK main_window(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
       for(auto name:app_locale::names)combo(s->languageBox,name);SendMessageW(s->languageBox,CB_SETITEMHEIGHT,WPARAM(-1),26);SendMessageW(s->languageBox,CB_SETCURSEL,app_locale::language,0);
       s->githubButton=control(*s,L"BUTTON",app_locale::text(L"Open source"),btn,githubId);
       s->frameLabel=control(*s,L"STATIC",L10(L"画幅比例",L"Aspect ratio"),SS_OWNERDRAW,-1);
+      s->updateButton=control(*s,L"BUTTON",app_locale::text(L"Check updates"),btn,checkUpdates);
+      s->allAssets=control(*s,L"BUTTON",app_locale::text(L"All"),btn,selectAllAssets);s->invertAssetsButton=control(*s,L"BUTTON",app_locale::text(L"Invert"),btn,invertAssets);s->removeAssetsButton=control(*s,L"BUTTON",app_locale::text(L"Remove"),btn,removeAssets);
       s->import=control(*s,L"BUTTON",L10(L"导入PDF/jpeg/png/svg/",L"Import PDF/jpeg/png/svg/"),btn,openPdf);
       s->zoomSlider=control(*s,TRACKBAR_CLASSW,app_locale::text(L"Thumbnail zoom"),tab|TBS_NOTICKS,zoom);
       SendMessageW(s->zoomSlider,TBM_SETRANGE,TRUE,MAKELONG(96,300));SendMessageW(s->zoomSlider,TBM_SETPOS,TRUE,s->thumbWidth);
@@ -1629,7 +1686,7 @@ LRESULT CALLBACK main_window(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
       s->status=control(*s,L"STATIC",L"",SS_LEFT|SS_NOPREFIX,statusId);
       s->reveal=control(*s,L"BUTTON",L10(L"在文件资源管理器中显示",L"Show in File Explorer"),btn,revealId);
       s->saveVideo=control(*s,L"BUTTON",L10(L"另存视频",L"Save as"),btn,saveVideoId);
-      layout(*s);synchronize(*s);return 0;
+      layout(*s);synchronize(*s);if(!GetEnvironmentVariableW(L"PDF_ANIMATOR_NO_UPDATE_CHECK",nullptr,0))check_updates(*s);return 0;
     }
     case WM_KEYDOWN:if(shortcut(*s,GetFocus(),w,GetKeyState(VK_CONTROL)<0,GetKeyState(VK_SHIFT)<0,GetKeyState(VK_MENU)<0))return 0;break;
     case WM_GETMINMAXINFO:{auto* i=reinterpret_cast<MINMAXINFO*>(l);i->ptMinTrackSize={900,600};return 0;}
@@ -1683,6 +1740,15 @@ LRESULT CALLBACK main_window(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
       const int id=LOWORD(w),notice=HIWORD(w);
       if(id==languageId&&notice==CBN_SELCHANGE){apply_language(*s,int(SendMessageW(s->languageBox,CB_GETCURSEL,0,0)));return 0;}
       if(id==githubId&&notice==BN_CLICKED){ShellExecuteW(hwnd,L"open",github_url,nullptr,nullptr,SW_SHOWNORMAL);return 0;}
+      if(id==checkUpdates&&notice==BN_CLICKED){
+        if(s->updateComplete&&s->updateResult.status==app_update::Status::Available){
+          const auto prompt=std::wstring(app_locale::text(L"A new version is available. Open the official installer download?"))+L"\n\n"+PDF_ANIMATOR_VERSION_WIDE+L" → "+text_from_utf8(s->updateResult.latest.c_str());
+          if(MessageBoxW(hwnd,prompt.c_str(),L"PDF Animator",MB_YESNO|MB_ICONINFORMATION)==IDYES){const auto link=text_from_utf8(s->updateResult.url.c_str());ShellExecuteW(hwnd,L"open",link.c_str(),nullptr,nullptr,SW_SHOWNORMAL);}
+        }else check_updates(*s);return 0;
+      }
+      if(id==selectAllAssets&&notice==BN_CLICKED){select_assets(*s,false);return 0;}
+      if(id==invertAssets&&notice==BN_CLICKED){select_assets(*s,true);return 0;}
+      if(id==removeAssets&&notice==BN_CLICKED){remove_assets(*s,std::vector<int>(s->edit.pages.begin(),s->edit.pages.end()));return 0;}
       if(id==textValue){
         if(notice==EN_KILLFOCUS)end_edit(*s,Gesture::Typing);
         if(notice==EN_CHANGE&&!s->syncingText){begin_edit(*s,Gesture::Typing);std::wstring v(size_t(GetWindowTextLengthW(s->textInput))+1,L'\0');GetWindowTextW(s->textInput,v.data(),int(v.size()));v.resize(wcslen(v.c_str()));
@@ -1718,6 +1784,7 @@ LRESULT CALLBACK main_window(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
         synchronize(*s,false);
       }
       return 0;
+    case updateChecked:{{std::lock_guard guard(s->updateLock);s->updateResult=std::move(s->pendingUpdate);}s->updateComplete=true;update_caption(*s);return 0;}
     case progressed:if(s->exporting&&!s->cancelled){s->progress=int(w);set_status(*s,L10(L"正在原生渲染… ",L"Rendering locally… ")+std::to_wstring(w)+L"%");InvalidateRect(s->view,nullptr,FALSE);}return 0;
     case previewComposed:
       if(auto result=s->softwarePreview.take();result&&result->sample.edit==s->previewSnapshot&&result->bitmap){
@@ -1736,7 +1803,7 @@ LRESULT CALLBACK main_window(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
     case WM_CLOSE:
       if(s->exporting){s->cancelled=true;set_status(*s,app_locale::text(L"Stopping export; close again after cancellation."));return 0;}
       DestroyWindow(hwnd);return 0;
-    case WM_DESTROY:stop_play(*s);end_preset_hover(*s);s->cancelled=true;s->softwarePreview.finish();if(s->worker.joinable())s->worker.join();DeleteObject(s->font);PostQuitMessage(0);return 0;
+    case WM_DESTROY:s->updater.stop();stop_play(*s);end_preset_hover(*s);s->cancelled=true;s->softwarePreview.finish();if(s->worker.joinable())s->worker.join();DeleteObject(s->font);PostQuitMessage(0);return 0;
     }
   }catch(const AppError& e){if(s->status)set_status(*s,e.text);MessageBoxW(hwnd,app_locale::message(e.text).c_str(),app_locale::text(L"Literature Motion Workspace"),MB_OK|MB_ICONWARNING);return 0;}
    catch(...){MessageBoxW(hwnd,app_locale::text(L"Something went wrong in the Windows workbench."),app_locale::text(L"Literature Motion Workspace"),MB_OK|MB_ICONWARNING);return 0;}

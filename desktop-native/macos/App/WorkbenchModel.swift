@@ -10,6 +10,7 @@ final class PreviewPresentation: ObservableObject {
         var frame = 0
         var image: CGImage?
         var imageFrame: Int?
+        var surface: NativePreviewSurface?
     }
     struct Lens {
         let frame: Int
@@ -17,6 +18,10 @@ final class PreviewPresentation: ObservableObject {
     }
     @Published var snapshot = Snapshot()
     @Published var styleLens: Lens?
+    func presented(_ frame:Int) {
+        guard let surface=snapshot.surface,frame<=surface.frame else{return}
+        snapshot.imageFrame=frame
+    }
 }
 
 @MainActor
@@ -107,6 +112,32 @@ final class WorkbenchModel: ObservableObject {
     @Published private(set) var result: URL?
     @Published private(set) var exportMessage: String?
     @Published var issue: String?
+    @Published private(set) var updateState: NativeUpdateState = .idle
+    private var checkedAtStartup = false
+    func checkForUpdates(automatic: Bool = false) {
+        if automatic { if checkedAtStartup{return};checkedAtStartup=true }
+        guard updateState != .checking else{return}
+        updateState = .checking
+        Task { [weak self] in
+            do {
+                let release=try await NativeReleaseUpdate.check()
+                self?.updateState=release.map(NativeUpdateState.available) ?? .current
+            }catch{self?.updateState = .unavailable}
+        }
+    }
+    func openUpdate() {
+        guard case .available(let release)=updateState else{return}
+        NSWorkspace.shared.open(release.downloadURL ?? release.releaseURL)
+    }
+    var updateStatus: String {
+        switch updateState {
+        case .idle:return t("检查更新","Check for updates")
+        case .checking:return t("正在检查更新…","Checking for updates…")
+        case .current:return t("已是最新版本","You're up to date")
+        case .unavailable:return t("暂时无法检查更新；可继续使用。","Update check unavailable; you can keep working.")
+        case .available(let release):return t("发现新版本","Update available")+" "+release.version
+        }
+    }
     @Published var language = NativeLanguage.saved {
         didSet { UserDefaults.standard.set(language.rawValue, forKey: "native-language") }
     }
@@ -131,6 +162,10 @@ final class WorkbenchModel: ObservableObject {
     weak var playbackWindow: NSWindow?
     private var stopDisplayLink: (() -> Void)?
     private var saveWork: DispatchWorkItem?
+    private var rasterSession: UUID?
+    private var rasterKey = ""
+    private var rasterWidths: [Int:Int] = [:]
+    private var rasterPreparing = false
     private var previewInFlight = false
     private var previewPending = false
     private var previewRevision = 0
@@ -155,6 +190,7 @@ final class WorkbenchModel: ObservableObject {
     var magneticHint:String { t("拖边缘调时长 · 拖片段换顺序 · 自动贴合","Drag edges to change duration · Drag clips to reorder · Auto-snap") }
     var lastFrame: Int { endFrame }
     var hasDocument: Bool { document != nil && !project.pages.isEmpty }
+    var hasSources: Bool { !galleryPages.isEmpty }
 
     func t(_ zh: String, _ en: String) -> String { language.text(zh,en) }
     func presetName(_ index: Int) -> String {
@@ -203,7 +239,11 @@ final class WorkbenchModel: ObservableObject {
                     var seen = Set<Int>()
                     project.pages = project.pages.filter { valid.contains($0) && seen.insert($0).inserted }
                     if priorCount > 0, priorCount < document.pageCount { project.pages += Array((priorCount+1)...document.pageCount) }
-                    if project.pages.isEmpty { project.pages = Array(1...document.pageCount) }
+                    project.removedPages = project.removedPages?.filter {valid.contains($0)}
+                    let removed=Set(project.removedPages ?? [])
+                    project.pages.removeAll {removed.contains($0)}
+                    if draft == nil && priorCount == 0 {project.pages=Array(1...document.pageCount)}
+
                     project.marks=project.marks.filter {project.pages.contains($0.page)}.map {m in var value=m;value.start=nil;return value}
                     let page = draft?.activePage ?? (priorCount > 0 ? self.activePage : 1)
                     if draft == nil && self.restoreProtection, let draftURL = self.diskURL {
@@ -257,35 +297,49 @@ final class WorkbenchModel: ObservableObject {
 
     var galleryPages: [Int] {
         guard let doc=document, doc.pageCount>0 else { return [] }
-        let included=Set(project.pages)
-        return project.pages + (1...doc.pageCount).filter { !included.contains($0) }
+        let included=Set(project.pages),removed=Set(project.removedPages ?? [])
+        return project.pages.filter{!removed.contains($0)} + (1...doc.pageCount).filter { !included.contains($0) && !removed.contains($0) }
     }
 
+    private func selectPages(_ pages: [Int]) {
+        pause()
+        var next=project
+        next.pages=pages
+        let selected=Set(pages)
+        next.marks.removeAll{!selected.contains($0.page)}
+        activeMark=nil;insertionAnchor=nil
+        if !selected.contains(activePage){drawing=nil}
+        project=next
+    }
+    func selectAllPages(){selectPages(galleryPages)}
+    func invertPageSelection(){let included=Set(project.pages);selectPages(galleryPages.filter{!included.contains($0)})}
     func include(_ page: Int, _ include: Bool) {
-        if include {
-            if !project.pages.contains(page) { project.pages.append(page) }
-        } else if project.pages.contains(page), project.pages.count > 1 {
-            func remove() {
-                var updated = project
-                updated.pages.removeAll { $0 == page }
-                updated.marks.removeAll { $0.page == page }
-                activeMark=nil;insertionAnchor=nil
-                if activePage == page { drawing = nil }
-                project = updated
-            }
-            if project.marks.contains(where: { $0.page == page }) {
-                let alert = NSAlert()
-                alert.messageText = t("移除此页及其标注？", "Remove this page and its annotations?")
-                alert.informativeText = t("其余页面和镜头保持不变。", "Other pages and shots will remain unchanged.")
-                alert.addButton(withTitle: t("移除", "Remove"))
-                alert.addButton(withTitle: t("保留", "Keep"))
-                if alert.runModal() == .alertFirstButtonReturn { remove() }
-            } else { remove() }
+        guard galleryPages.contains(page) else{return}
+        if include {if !project.pages.contains(page){selectPages(project.pages+[page])}}
+        else {selectPages(project.pages.filter{$0 != page})}
+    }
+    func removePages(_ pages: [Int],confirm: Bool = true) {
+        let available=Set(galleryPages),removed=Set(pages).intersection(available)
+        guard !opening,!removed.isEmpty else{return}
+        if confirm {
+            let alert=NSAlert()
+            alert.messageText=t("从素材中移除所选页面？","Remove selected pages from the library?")
+            alert.informativeText=t("关联标注也会移除；可撤销。原文件不会改变。","Associated annotations are removed too. You can undo; original files stay unchanged.")
+            alert.addButton(withTitle:t("移除","Remove"));alert.addButton(withTitle:t("保留","Keep"))
+            guard alert.runModal() == .alertFirstButtonReturn else{return}
         }
+        pause()
+        var next=project
+        next.removedPages=Array(Set(next.removedPages ?? []).union(removed)).sorted()
+        next.pages.removeAll{removed.contains($0)}
+        next.marks.removeAll{removed.contains($0.page)}
+        activeMark=nil;insertionAnchor=nil
+        if removed.contains(activePage){activePage=galleryPages.first(where:{!removed.contains($0)}) ?? 1;drawing=nil;inspectingPage=false}
+        project=next
     }
 
     func inspectPage(_ page: Int) {
-        guard let document, page > 0, page <= document.pageCount else { return }
+        guard let document, page > 0, page <= document.pageCount, galleryPages.contains(page) else { return }
         pause()
         preview.styleLens = nil
         activePage = page
@@ -571,26 +625,53 @@ final class WorkbenchModel: ObservableObject {
     }
 
     private func requestPreview() {
-        guard let document, !project.pages.isEmpty else { return }
-        if previewInFlight { previewPending = true; return }
-        previewInFlight = true
-        previewPending = false
-        let id = sessionID, project = project, frame = frame, width = previewWidth, revision = previewRevision
-        let styleVersion = previewStyleVersion
-        work.async {
-            let image = NativeRenderer.preview(document: document, project: project, frame: frame, width: width)
-            DispatchQueue.main.async { [weak self] in
-                guard let self else { return }
-                self.previewInFlight = false
-                let displayable = self.playing ? frame >= self.previewRenderedFrame
-                    : (self.isScrubbing || frame == self.frame)
-                let styleCurrent = self.preview.styleLens?.frame == frame || styleVersion == self.previewStyleVersion
-                if self.sessionID == id, self.previewRevision == revision,
-                   styleCurrent, displayable, let image {
-                    self.preview.snapshot = .init(frame: self.playing ? frame : self.frame, image: image, imageFrame: frame)
-                    self.previewRenderedFrame = frame
+        guard let document, !project.pages.isEmpty else {
+            preview.snapshot = .init(frame:frame)
+            return
+        }
+        let key = "\(previewWidth):\(project.preset):\(project.ratio):\(project.pages):" +
+            project.marks.map{"\($0.page):\($0.rect)"}.joined(separator:";")
+        if rasterSession != sessionID || rasterKey != key {
+            if rasterPreparing {return}
+            rasterPreparing=true
+            let currentID=sessionID,model=project,width=previewWidth
+            work.async{
+                let widths=NativeRenderer.previewRasterWidths(document:document,project:model,width:width)
+                NativeRenderer.warmPreviewRaster(document:document,widths:widths,pages:model.pages)
+                DispatchQueue.main.async{[weak self] in
+                    guard let self else{return}
+                    self.rasterPreparing=false
+                    if self.sessionID==currentID {
+                        self.rasterSession=currentID;self.rasterKey=key;self.rasterWidths=widths
+                    }
+                    self.requestPreview()
                 }
-                if self.previewPending { self.requestPreview() }
+            }
+            return
+        }
+        if NativeMetalPreview.available {
+            let surface=NativePreviewSurface(document:document,project:project,frame:frame,
+                revision:previewRevision &+ previewStyleVersion,rasterWidths:(playing || isScrubbing) ? rasterWidths:[:])
+            preview.snapshot = .init(frame:frame,imageFrame:preview.snapshot.imageFrame,surface:surface)
+            previewRenderedFrame=frame
+            return
+        }
+        if previewInFlight {previewPending=true;return}
+        previewInFlight=true;previewPending=false
+        let id=sessionID,project=project,frame=frame,width=previewWidth,revision=previewRevision,widths=rasterWidths
+        let styleVersion=previewStyleVersion
+        work.async{
+            let image=NativeRenderer.preview(document:document,project:project,frame:frame,width:width,stableRasterWidths:widths)
+            DispatchQueue.main.async{[weak self] in
+                guard let self else{return}
+                self.previewInFlight=false
+                let displayable=self.playing ? frame>=self.previewRenderedFrame:(self.isScrubbing || frame==self.frame)
+                let styleCurrent=self.preview.styleLens?.frame==frame || styleVersion==self.previewStyleVersion
+                if self.sessionID==id,self.previewRevision==revision,styleCurrent,displayable,let image {
+                    self.preview.snapshot = .init(frame:self.playing ? frame:self.frame,image:image,imageFrame:frame)
+                    self.previewRenderedFrame=frame
+                }
+                if self.previewPending{self.requestPreview()}
             }
         }
     }

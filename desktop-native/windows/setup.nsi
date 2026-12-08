@@ -1,5 +1,11 @@
 Unicode true
 Name "PDF Animator"
+VIProductVersion "0.6.0.0"
+VIAddVersionKey "ProductName" "PDF Animator"
+VIAddVersionKey "ProductVersion" "0.6.0"
+VIAddVersionKey "FileDescription" "PDF Animator Installer"
+VIAddVersionKey "FileVersion" "0.6.0"
+VIAddVersionKey "LegalCopyright" "Copyright 2026 YeaBrave and contributors"
 OutFile "${OUTPUT}"
 InstallDir "$LOCALAPPDATA\Programs\PDF Animator"
 RequestExecutionLevel user
@@ -22,6 +28,7 @@ Section
   CreateShortcut "$SMPROGRAMS\PDF Animator\文献动效工作台.lnk" "$INSTDIR\文献动效工作台.exe"
   WriteUninstaller "$INSTDIR\runtime\Uninstall.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PDFAnimator" "DisplayName" "PDF Animator"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PDFAnimator" "DisplayVersion" "0.6.0"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PDFAnimator" "UninstallString" '"$INSTDIR\runtime\Uninstall.exe"'
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PDFAnimator" "InstallLocation" "$INSTDIR"
 SectionEnd

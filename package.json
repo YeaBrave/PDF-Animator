@@ -1,14 +1,16 @@
 {
   "name": "pdf-animator",
-  "version": "0.5.0",
-  "description": "Local-first document motion workspace for PDF and images",
+  "version": "0.6.0",
+  "description": "Turn PDFs and images into animated explainer videos",
   "scripts": {
     "dev": "node server/index.mjs",
     "prepare:assets": "node scripts/prepare-assets.mjs",
     "build:runtime": "node scripts/build-literature-runtime.mjs",
     "build": "vite build",
     "typecheck": "vue-tsc --noEmit",
-    "start": "node scripts/start.mjs"
+    "start": "node scripts/start.mjs",
+    "build:native-presets": "node --experimental-strip-types scripts/bake-native-presets.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
   },
   "keywords": [
     "pdf",

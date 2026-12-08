@@ -9,6 +9,20 @@ inline constexpr const wchar_t* codes[]{L"en",L"zh",L"ja",L"de",L"fr",L"es"};
 inline constexpr const wchar_t* names[]{L"English",L"简体中文",L"日本語",L"Deutsch",L"Français",L"Español"};
 struct Entry {const wchar_t* english;std::array<const wchar_t*,5> translated;};
 inline constexpr Entry entries[]{
+  {L"Import more assets to continue.", {L"导入更多素材以继续。",L"素材を読み込んで続行してください。",L"Zum Fortfahren weiteres Material importieren.",L"Importez des fichiers pour continuer.",L"Importa más archivos para continuar."}},
+  {L"Select at least one page to preview or export.", {L"请至少选择一页以预览或导出。",L"プレビューまたは書き出すページを選択してください。",L"Mindestens eine Seite für Vorschau oder Export wählen.",L"Sélectionnez au moins une page à prévisualiser ou exporter.",L"Selecciona al menos una página para previsualizar o exportar."}},
+  {L"Updates unavailable", {L"更新检查暂不可用",L"更新を確認できません",L"Updateprüfung nicht verfügbar",L"Mises à jour indisponibles",L"Actualizaciones no disponibles"}},
+  {L"All", {L"全选",L"すべて",L"Alle",L"Tout",L"Todo"}},
+  {L"Invert", {L"反选",L"反転",L"Umkehren",L"Inverser",L"Invertir"}},
+  {L"Remove", {L"删除",L"削除",L"Entfernen",L"Retirer",L"Eliminar"}},
+  {L"Remove assets", {L"删除素材",L"素材を削除",L"Material entfernen",L"Retirer les fichiers",L"Eliminar archivos"}},
+  {L"Remove the selected assets and their annotations? You can undo this action.", {L"删除选中素材及关联标注？此操作可以撤销。",L"選択した素材と注釈を削除しますか？元に戻せます。",L"Ausgewähltes Material und Anmerkungen entfernen? Die Aktion kann rückgängig gemacht werden.",L"Retirer les fichiers sélectionnés et leurs annotations ? Cette action peut être annulée.",L"¿Eliminar los archivos seleccionados y sus anotaciones? Puedes deshacer esta acción."}},
+  {L"Check updates", {L"检查更新",L"更新を確認",L"Updates prüfen",L"Vérifier mises à jour",L"Buscar actualizaciones"}},
+  {L"Checking updates…", {L"正在检查更新…",L"更新を確認中…",L"Updates prüfen…",L"Recherche de mises à jour…",L"Buscando actualizaciones…"}},
+  {L"Update available", {L"发现新版本",L"更新があります",L"Update verfügbar",L"Mise à jour disponible",L"Actualización disponible"}},
+  {L"Up to date", {L"已是最新版本",L"最新バージョン",L"Aktuell",L"À jour",L"Actualizado"}},
+  {L"A new version is available. Open the official installer download?", {L"发现新版本，是否打开官方安装包下载？",L"新しいバージョンがあります。公式インストーラーをダウンロードしますか？",L"Eine neue Version ist verfügbar. Offiziellen Installer herunterladen?",L"Une nouvelle version est disponible. Ouvrir le téléchargement officiel ?",L"Hay una nueva versión. ¿Abrir la descarga del instalador oficial?"}},
+
   {L"Arrow", {L"箭头",L"矢印",L"Pfeil",L"Flèche",L"Flecha"}},
   {L"Aspect ratio", {L"画幅比例",L"画面比率",L"Bildformat",L"Format d’image",L"Relación de aspecto"}},
   {L"Background", {L"背景",L"背景",L"Hintergrund",L"Arrière-plan",L"Fondo"}},

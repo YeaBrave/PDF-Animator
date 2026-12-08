@@ -5,7 +5,7 @@ import {onBeforeRouteLeave} from 'vue-router';
 import {MkButton,MkField,MkSelect,MkRange,MkCheckbox,MkConfirmDialog,MkProgressBar} from '@/design-system';
 import {disposeWorkbenchModule} from '@/services/media-workbench-service';
 import {createLiteratureStore,type LiteratureDocument} from '@/services/literature-animation-service';
-import {addEditorShot,buildEditorFocusCues,buildEditorProps,createEditorProject,migrateEditorProject,normalizeEditorProject,reconcileEditorPages,removeEditorShot,resolveEditorMark,updateEditorShot,scheduleEditorShots,type EditorProject,type EditorShot,type EditorMark} from './core/shared/literature-v3.mjs';
+import {addEditorShot,buildEditorFocusCues,buildEditorProps,createEditorProject,migrateEditorProject,normalizeEditorProject,reconcileEditorPages,removeEditorShot,resolveEditorMark,updateEditorShot,scheduleEditorShots,removeEditorPages,availableEditorPages,type EditorProject,type EditorShot,type EditorMark} from './core/shared/literature-v3.mjs';
 import {DEFAULT_EDITOR_MARKS} from './core/shared/literature-marks';
 import {getEntranceEnd,type HighlightRect} from './core/shared/literature.mjs';
 import {PRESETS,getPreset} from './core/src/templates/LiteraturePresets/catalog';
@@ -24,9 +24,15 @@ import {resolveLiteratureFrame,resolveLiteratureOutput,type LiteratureOutputQual
 import {attachMagneticTimeline,type MagneticClip} from './magnetic-timeline';
 import {trimEditorCue} from './cue-trim';
 import {languages, locale, message, tr, ui} from './workstation-language';
+import {checkForUpdates,type UpdateStatus} from '@/services/update-service';
+import appPackage from '../../../package.json';
 const {workspaceRoot,workspaceStyle,layout,resizeWorkspace,theme,toggleTheme}=useWorkspaceLayout();
 const {thumbnailZoom,thumbnailGrid,thumbnailStyle,thumbnailRasterWidth,thumbnailDpr,setThumbnailResizing,persistThumbnailZoom}=useThumbnailLayout();
 const studioLogo='/pdf-animator-mark.svg';
+const appVersion=appPackage.version,updateStatus=shallowRef<UpdateStatus>(),checkingUpdate=ref(false);
+const updateLabel=computed(()=>checkingUpdate.value?ui('正在检查更新…'):updateStatus.value?.status==='available'?ui('发现新版本')+' '+(updateStatus.value.latestVersion??''):updateStatus.value?.status==='current'?ui('已是最新版本'):updateStatus.value?.status==='offline'?ui('暂时无法检查更新，可稍后重试'):ui('检查更新'));
+async function checkUpdates(force=false){if(checkingUpdate.value)return;checkingUpdate.value=true;try{const value=await checkForUpdates(force);if(alive)updateStatus.value=value;}catch{if(alive)updateStatus.value={version:appVersion,status:'offline',releaseUrl:'https://github.com/YeaBrave/PDF-Animator/releases/latest',guideUrl:'https://github.com/YeaBrave/PDF-Animator/blob/main/docs/INSTALL.md#web',checkedAt:new Date().toISOString()};}finally{if(alive)checkingUpdate.value=false;}}
+const pageAction=shallowRef<{kind:'remove'|'select';pages:number[]}|null>(null);
 const project=shallowRef<EditorProject|null>(null),session=shallowRef<LiteratureSession|null>(null),previewRoot=ref<HTMLElement>(),selectedPage=ref(1),activeShotId=ref('');
 const timelineHost=ref<HTMLElement>();let track:ReturnType<typeof attachMagneticTimeline>|undefined;
 let previewFrame=0;
@@ -76,9 +82,9 @@ const styleMark=computed(()=>{const mark=editingNext.value&&armed.value?drawingM
  return mark?.kind==='spotlight'&&pageShade.value?{...mark,color:pageShade.value.color,opacity:pageShade.value.opacity}:mark;
 });
 const timing=computed(()=>{
- const p=project.value;return p?getPresetTiming(getPreset(p.presetId),{pages:p.pages,introFrames:p.introFrames,outroFrames:p.outroFrames,focusCues:buildEditorFocusCues(p)}):null;
+ const p=project.value;return p?.pages.length?getPresetTiming(getPreset(p.presetId),{pages:p.pages,introFrames:p.introFrames,outroFrames:p.outroFrames,focusCues:buildEditorFocusCues(p)}):null;
 });
-const duration=computed(()=>timing.value?.outputFrames??240);
+const duration=computed(()=>timing.value?.outputFrames??1);
 const timelineShots=computed(()=>{
  const counts=new Map<number,number>();
  return project.value?.shots.map((shot,index)=>{
@@ -90,7 +96,8 @@ const timelineShots=computed(()=>{
 const framePercent=(value:number)=>value/duration.value*100+'%';
 const pageOrder=computed(()=>new Map(project.value?.pages.map((page,i)=>[page,i+1])));
 const markedPages=computed(()=>new Set(project.value?.shots.map(shot=>shot.page)));
-const pages=computed(()=>Array.from({length:session.value?.source.pageCount??0},(_,i)=>i+1));
+const pages=computed(()=>availableEditorPages(project.value,session.value?.source.pageCount??0));
+const hasSelection=computed(()=>Boolean(project.value?.pages.length));
 const visiblePages=computed(()=>pages.value.slice(pageGroup.value*20,(pageGroup.value+1)*20));
 const presetOptions=PRESETS.map(p=>({value:p.id,label:p.name.replace(' · 已确认','')}));
 const currentPreset=computed(()=>ui(presetOptions.find(p=>p.value===project.value?.presetId)?.label??''));
@@ -141,7 +148,7 @@ function pause(){preview?.pause();playing.value=false;frame.value=previewFrame;}
 function seek(value:number){pause();previewFrame=frame.value=Math.round(Math.max(0,Math.min(duration.value-1,value)));preview?.seek(frame.value);}
 function outputFrame(p:EditorProject,modelFrame:number){return Math.round((getPresetTiming(getPreset(p.presetId),{pages:p.pages,introFrames:p.introFrames}).introEnd+(modelFrame-getEntranceEnd(p.pages.length))/30)*60);}
 function checked(p:EditorProject){if(!session.value)throw Error('素材尚未就绪');return normalizeEditorProject(p,{pageCount:session.value.source.pageCount,assetIds:[session.value.source.id],sourceKind:session.value.source.kind});}
-function syncPreview(){if(!preview||!project.value||!session.value)return;const ss=session.value;preview.update(buildEditorProps(project.value,{sourceUrl:ss.sourceUrl,width:ss.source.files[0].width,height:ss.source.files[0].height,pageSources:ss.pageSources,pdfPages:ss.pdfPages,aspectRatios:ss.ratios}),duration.value,ss.source.id,locale.value,ss);}
+function syncPreview(){if(!preview||!project.value?.pages.length||!session.value)return;const ss=session.value;preview.update(buildEditorProps(project.value,{sourceUrl:ss.sourceUrl,width:ss.source.files[0].width,height:ss.source.files[0].height,pageSources:ss.pageSources,pdfPages:ss.pdfPages,aspectRatios:ss.ratios}),duration.value,ss.source.id,locale.value,ss);}
 function snapshot():LiteratureDocument{if(!project.value||!session.value)throw Error('请先导入文献');return {id:projectId.value,project:checked(project.value),source:JSON.parse(JSON.stringify(session.value.source)),updatedAt:Date.now()};}
 async function persist(){clearTimeout(timer);if(!ready.value||!project.value)return;const rev=revision;saveState.value='正在保存…';try{await Promise.all([store.saveDraft(snapshot()),store.flush()]);if(alive&&rev===revision){saveState.value='草稿已保存';saveFailed=false;}}catch(e){if(alive){saveState.value='保存失败，原记录保留';saveFailed=true;fail(e);}throw e;}}
 type EditState={p:EditorProject;page:number;id:string;source:boolean;armed:boolean;next:boolean;pen:EditorMark};
@@ -152,12 +159,29 @@ function remember(){if(restoring||!project.value)return;if(holding){holdChanged=
 function beginHistory(e:PointerEvent){if(!(e.target instanceof HTMLInputElement)||e.target.type!=='range'||holding)return;holding=true;holdChanged=false;held=checkpoint();}
 function endHistory(){if(holding&&held&&holdChanged)pushUndo(held);holding=holdChanged=false;held=null;}
 function undo(redo=false){endHistory();const from=redo?redoStack:undoStack,to=redo?undoStack:redoStack,old=from.pop(),now=checkpoint();if(!old||!now)return;
- to.push(now);restoring=true;try{selectedPage.value=old.page;pageGroup.value=Math.floor((old.page-1)/20);activeShotId.value=old.id;inspecting.value=old.source;armed.value=old.armed;editingNext.value=old.next;
+ to.push(now);restoring=true;try{selectedPage.value=old.page;pageGroup.value=Math.max(0,Math.floor(availableEditorPages(old.p,session.value?.source.pageCount??0).indexOf(old.page)/20));activeShotId.value=old.id;inspecting.value=old.source;armed.value=old.armed;editingNext.value=old.next;
  drawingMark.value=old.p.shots.find(s=>s.id===old.id)?.mark??old.pen;change(old.p);}finally{restoring=false;}}
 function change(next:EditorProject,refreshPreview=true){try{const valid=checked(next);remember();project.value=valid;revision++;if(!inspecting.value)pause();if(refreshPreview){syncPreview();if(!inspecting.value)seek(frame.value);else if(frame.value>=duration.value){returnFrame=duration.value-1;seek(returnFrame);}}saveState.value='待保存…';clearTimeout(timer);timer=setTimeout(()=>void persist().catch(fail),600);}catch(e){fail(e);}}
 function setOption(key:'presetId'|'background',value:string){if(project.value)change({...project.value,[key]:value} as EditorProject);}
-function togglePage(page:number,value:boolean,confirmed=false){if(!project.value)return;if(!value&&!confirmed&&project.value.shots.some(s=>s.page===page)){removePage.value=page;return;}const selected=value?[...project.value.pages,page]:project.value.pages.filter(n=>n!==page);if(!selected.length){notice.value='请至少保留一页';return;}change(reconcileEditorPages(project.value,selected));if(!project.value.shots.some(s=>s.id===activeShotId.value))activeShotId.value='';}
-function sourceView(page:number){if(loading.value)return;if(!inspecting.value){pause();returnFrame=frame.value;}selectedPage.value=page;pageGroup.value=Math.floor((page-1)/20);inspecting.value=true;}
+function togglePage(page:number,value:boolean,confirmed=false){if(!project.value)return;if(!value&&!confirmed&&project.value.shots.some(s=>s.page===page)){removePage.value=page;return;}const selected=value?[...project.value.pages,page]:project.value.pages.filter(n=>n!==page);change(reconcileEditorPages(project.value,selected));if(!project.value.shots.some(s=>s.id===activeShotId.value))activeShotId.value='';}
+function selectPages(next:number[]){
+ const p=project.value;if(!p||loading.value)return;
+ const drops=p.shots.some(s=>!next.includes(s.page));
+ if(drops){pageAction.value={kind:'select',pages:next};return;}
+ applyPageSelection(next);
+}
+function applyPageSelection(next:number[]){const p=project.value;if(!p)return;change(reconcileEditorPages(p,next));if(!next.length)leaveSource();if(!project.value?.shots.some(s=>s.id===activeShotId.value))activeShotId.value='';}
+function selectAllPages(){const p=project.value;if(p)selectPages([...p.pages,...pages.value.filter(n=>!p.pages.includes(n))]);}
+function invertPages(){const p=project.value;if(p)selectPages(pages.value.filter(n=>!p.pages.includes(n)));}
+function removeAssets(ids:number[]){const p=project.value;if(!p||!ids.length||loading.value)return;
+ const target=new Set(ids);const next=removeEditorPages(p,ids);change(next);
+ if(target.has(selectedPage.value)){leaveSource();selectedPage.value=availableEditorPages(next,session.value?.source.pageCount??0)[0]??0;}
+ if(!next.shots.some(s=>s.id===activeShotId.value))activeShotId.value='';
+ pageGroup.value=Math.max(0,Math.min(pageGroup.value,Math.ceil(pages.value.length/20)-1));
+}
+function requestAssetRemoval(ids:number[]){if(ids.length>1)pageAction.value={kind:'remove',pages:[...ids]};else removeAssets(ids);}
+function confirmPageAction(){const action=pageAction.value;pageAction.value=null;if(action?.kind==='remove')removeAssets(action.pages);else if(action)applyPageSelection(action.pages);}
+function sourceView(page:number){if(loading.value)return;if(!inspecting.value){pause();returnFrame=frame.value;}selectedPage.value=page;pageGroup.value=Math.max(0,Math.floor(pages.value.indexOf(page)/20));inspecting.value=true;}
 function viewPage(page:number){insertionAnchor.value='';sourceView(page);activeShotId.value='';editingNext.value=true;}
 function scenePage(){
  const current=playing.value?previewFrame:frame.value,visible=timelineShots.value.find(c=>current>=c.start&&current<c.end);
@@ -220,7 +244,7 @@ function addRect(rect:HighlightRect,mark:EditorMark){const p=project.value;if(!p
 }
 function chino(n:number){const d='零一二三四五六七八九';return n<10?d[n]:n<100?(n<20?'':d[Math.floor(n/10)])+'十'+(n%10?d[n%10]:''):String(n);}
 const effects={highlight:'高亮效果',underline:'划线效果',box:'选框效果',arrow:'箭头效果',text:'文字效果',spotlight:'聚光效果',number:'序号效果'};
-function magneticClips(p:EditorProject|null):MagneticClip[]{if(!p)return [];const t=getPresetTiming(getPreset(p.presetId),{...p,focusCues:buildEditorFocusCues(p)}),zh=locale.value==='zh';
+function magneticClips(p:EditorProject|null):MagneticClip[]{if(!p?.pages.length)return [];const t=getPresetTiming(getPreset(p.presetId),{...p,focusCues:buildEditorFocusCues(p)}),zh=locale.value==='zh';
  const names={highlight:'Highlight effect',underline:'Underline effect',box:'Box effect',arrow:'Arrow effect',text:'Text effect',spotlight:'Spotlight effect',number:'Number effect'};
  return [{id:'__intro',kind:'intro',title:zh?'文献堆叠':tr('Document stack'),detail:zh?'入场效果':tr('Entrance'),start:0,end:Math.round(t.introEnd*60),selected:false},
  ...p.shots.map((s,i)=>({id:s.id,kind:markKind(s),title:zh?'第'+chino(s.page)+'页':tr('Page {n}',{n:s.page}),detail:zh?effects[markKind(s)]:tr(names[markKind(s)]),selected:s.id===activeShotId.value,start:Math.round(t.windows[i].start*60),end:Math.round(t.windows[i].end*60)})),
@@ -244,7 +268,7 @@ function trackKey(e:KeyboardEvent){if(!project.value||e.target instanceof HTMLEl
  const keys:Record<string,number>={Home:0,End:duration.value-1,ArrowLeft:frame.value-(e.shiftKey?10:1),ArrowRight:frame.value+(e.shiftKey?10:1)};
  if(e.key in keys){e.preventDefault();leaveSource();seek(keys[e.key]);}}
 async function install(next:LiteratureSession,p:EditorProject,id:string){
- if(!alive){await next.dispose();return;}const validated=migrateEditorProject(p,{pageCount:next.source.pageCount,assetIds:[next.source.id],sourceKind:next.source.kind});const previous=session.value;endHistory();undoStack.length=redoStack.length=0;pause();session.value=next;project.value=validated;projectId.value=id;selectedPage.value=validated.shots[0]?.page??validated.pages[0];activeShotId.value=validated.shots[0]?.id??'';pageGroup.value=Math.floor((selectedPage.value-1)/20);inspecting.value=false;await nextTick();if(!alive)return;syncPreview();seek(validated.shots.length?outputFrame(validated,validated.shots[0].start+validated.shots[0].liftDuration):Math.round(getPresetTiming(getPreset(validated.presetId),{pages:validated.pages,introFrames:validated.introFrames}).introEnd*60));await previous?.dispose();
+ if(!alive){await next.dispose();return;}const validated=migrateEditorProject(p,{pageCount:next.source.pageCount,assetIds:[next.source.id],sourceKind:next.source.kind});const previous=session.value;endHistory();undoStack.length=redoStack.length=0;pause();session.value=next;project.value=validated;projectId.value=id;selectedPage.value=validated.shots[0]?.page??availableEditorPages(validated,next.source.pageCount)[0]??0;activeShotId.value=validated.shots[0]?.id??'';pageGroup.value=Math.max(0,Math.floor(pages.value.indexOf(selectedPage.value)/20));inspecting.value=false;await nextTick();if(!alive)return;syncPreview();seek(validated.shots.length?outputFrame(validated,validated.shots[0].start+validated.shots[0].liftDuration):Math.round(getPresetTiming(getPreset(validated.presetId),{pages:validated.pages,introFrames:validated.introFrames}).introEnd*60));await previous?.dispose();
 }
 async function choose(){if(loading.value||!ready.value)return;loading.value=true;error.value='';pause();const token=++importToken;let next:LiteratureSession|null=null;
  try{const prev=session.value,old=project.value;next=await chooseLiteratureSource(lifetime.signal,persist,prev?.source);if(!next)return;if(!alive||token!==importToken){await next.dispose();return;}
@@ -253,11 +277,11 @@ async function choose(){if(loading.value||!ready.value)return;loading.value=true
  const fresh=old&&prev?reconcileEditorPages({...old,sourceKind:next.source.kind,shots:old.shots.map(s=>({...s,start:s.start+offset}))},appended):{...createEditorProject(next.source.pageCount,next.source.id,next.source.kind,next.source.files[0].name.replace(/\.[^.]+$/,'')),pages:Array.from({length:next.source.kind==='pdf'?Math.min(5,next.source.pageCount):next.source.pageCount},(_,i)=>i+1),background:'transparent' as const};
  await install(next,fresh,old?projectId.value:crypto.randomUUID());await persist();notice.value='文献已导入；堆叠排序按勾选顺序确定，无框页不生成聚焦镜头。';}catch(e){if(next&&next!==session.value)await next.dispose().catch(()=>{});fail(e);}finally{if(alive)loading.value=false;}}
 async function restore(){let next:LiteratureSession|undefined;loading.value=true;restoreFailed.value=false;error.value='';try{const saved=await store.draft();if(!alive)return;if(saved){next=await restoreLiteratureSource(saved.source,lifetime.signal);await install(next,saved.project,saved.id);}if(alive){ready.value=true;saveState.value=project.value?'草稿已恢复':'等待导入文献';}}catch(e){if(next&&next!==session.value)await next.dispose().catch(()=>{});fail(e);if(alive){ready.value=false;restoreFailed.value=true;saveState.value='草稿未恢复，原记录保留';}}finally{if(alive)loading.value=false;}}
-function play(){if(loading.value||!project.value)return;leaveSource();if(playing.value)pause();else{if(frame.value>=duration.value-1)seek(0);preview?.play();}}
+function play(){if(loading.value||!project.value?.pages.length)return;leaveSource();if(playing.value)pause();else{if(frame.value>=duration.value-1)seek(0);preview?.play();}}
 async function checkRender(){try{const runtime=await checkLiteratureRuntime();if(alive){renderReady.value=runtime.ready;renderEnvironment.value=runtime.message;}}catch(e){fail(e);}}
 async function refreshRender(){clearTimeout(pollTimer);try{const value=await pollLiteratureRender();if(!alive)return;renderStatus.value=value;if(value.cleanupError||value.recordError)error.value=value.cleanupError||value.recordError||'';if(value.state==='running')pollTimer=setTimeout(()=>void refreshRender(),650);}catch(e){fail(e);if(alive)pollTimer=setTimeout(()=>void refreshRender(),2000);}}
 async function generate(){
- if(!project.value||loading.value||renderPending.value||rendering.value||!renderReady.value)return;
+ if(!project.value?.pages.length||loading.value||renderPending.value||rendering.value||!renderReady.value)return;
  pause();renderPending.value=true;error.value='';
  try{
   const document=snapshot();
@@ -278,14 +302,14 @@ function beforeUnload(e:BeforeUnloadEvent){if(loading.value||rendering.value||re
 function keydown(e:KeyboardEvent){if(e.defaultPrevented||e.isComposing)return;const el=e.target as HTMLElement,typing=el?.isContentEditable||el instanceof HTMLTextAreaElement||el instanceof HTMLInputElement&&!['range','checkbox','color','button','radio'].includes(el.type);
  if(!typing&&project.value&&!loading.value){
   const k=e.key.toLowerCase();if((e.metaKey||e.ctrlKey)&&!e.altKey&&(k==='z'||k==='y')){e.preventDefault();undo(k==='y'||e.shiftKey);return;}
-  if((e.key==='Delete'||e.key==='Backspace')&&activeShot.value&&!removePage.value){e.preventDefault();deleteShot(activeShot.value);return;}
+  if((e.key==='Delete'||e.key==='Backspace')&&activeShot.value&&!removePage.value&&!pageAction.value){e.preventDefault();deleteShot(activeShot.value);return;}
  }
  if(typing)return;if(inspecting.value){if(e.key==='Escape'){e.preventDefault();closeInspector();return;}}if(e.code==='Space'&&!['INPUT','TEXTAREA','SELECT','BUTTON','A'].includes((e.target as HTMLElement).tagName)&&!(e.target as HTMLElement).isContentEditable){e.preventDefault();play();}}
 watch(locale,syncPreview);
 watch(canvasViewport,node=>{viewportObserver?.disconnect();if(node){if(typeof ResizeObserver!=='undefined'){viewportObserver=new ResizeObserver(resizePreview);viewportObserver.observe(node);}resizePreview();}},{flush:'post'});
 watch(previewRoot,node=>{preview?.dispose();preview=undefined;if(node){preview=mountLiteraturePreview(node,{frame:showPreviewFrame,playing:p=>{if(alive){playing.value=p;if(!p)frame.value=previewFrame;}}});syncPreview();}},{flush:'post'});
 onBeforeRouteLeave(canLeave);
-onMounted(async()=>{window.addEventListener('beforeunload',beforeUnload);window.addEventListener('scroll',closeDemoOnScroll,true);window.addEventListener('resize',closeDemoOnScroll);document.addEventListener('keydown',keydown,true);window.addEventListener('pointerup',endHistory);window.addEventListener('pointercancel',endHistory);window.addEventListener('blur',endHistory);await restore();if(alive){void checkRender();void refreshRender();}});
+onMounted(async()=>{void checkUpdates(true);window.addEventListener('beforeunload',beforeUnload);window.addEventListener('scroll',closeDemoOnScroll,true);window.addEventListener('resize',closeDemoOnScroll);document.addEventListener('keydown',keydown,true);window.addEventListener('pointerup',endHistory);window.addEventListener('pointercancel',endHistory);window.addEventListener('blur',endHistory);await restore();if(alive){void checkRender();void refreshRender();}});
 onBeforeUnmount(()=>{viewportObserver?.disconnect();alive=false;importToken++;lifetime.abort();clearTimeout(timer);clearTimeout(pollTimer);preview?.dispose();void session.value?.dispose().catch(()=>{});window.removeEventListener('beforeunload',beforeUnload);window.removeEventListener('scroll',closeDemoOnScroll,true);window.removeEventListener('resize',closeDemoOnScroll);document.removeEventListener('keydown',keydown,true);window.removeEventListener('pointerup',endHistory);window.removeEventListener('pointercancel',endHistory);window.removeEventListener('blur',endHistory);answerLeave(false);void disposeWorkbenchModule('literature-animation').catch(()=>console.error('文献媒体清理未完成，请重新进入后重试。'));});
 </script>
 <template>
@@ -297,6 +321,7 @@ onBeforeUnmount(()=>{viewportObserver?.disconnect();alive=false;importToken++;li
       <div class="studio-brand">
         <span class="studio-mark" aria-hidden="true"><img :src="studioLogo" alt="" width="33" height="33"></span>
         <h1>{{ ui('文献动效工作台') }}</h1>
+        <span class="app-version" :aria-label="ui('版本')">v{{appVersion}}</span>
       </div>
       <div class="studio-controls">
         <label class="language-switch">
@@ -319,11 +344,17 @@ onBeforeUnmount(()=>{viewportObserver?.disconnect();alive=false;importToken++;li
           </svg>
         </button>
       </div>
+      <button id="check-app-updates" class="update-check" type="button" :disabled="checkingUpdate" :title="updateLabel" @click="checkUpdates(true)">{{checkingUpdate?ui('正在检查更新…'):ui('检查更新')}}</button>
       <a class="source-link" href="https://github.com/YeaBrave" target="_blank" rel="noopener noreferrer" :aria-label="ui('开源主页')" :title="ui('开源主页')">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.09c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15 1 1.71 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.49-.28-5.1-1.24-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.1-2.96 0 0 .94-.3 3.08 1.15a10.72 10.72 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.6 1.54.22 2.68.1 2.96.72.78 1.15 1.78 1.15 3 0 4.31-2.61 5.25-5.1 5.53.4.35.75 1.02.75 2.07v3.11c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
         <span>{{ui('开源')}}</span>
       </a>
     </header>
+    <div v-if="updateStatus?.status==='available'" class="update-banner" role="status">
+      <strong>{{ui('发现新版本')+' '+(updateStatus.latestVersion??'')}}</strong>
+      <a :href="updateStatus.releaseUrl" target="_blank" rel="noopener noreferrer">{{ui('查看更新说明')}}</a>
+      <a :href="updateStatus.guideUrl" target="_blank" rel="noopener noreferrer">{{ui('更新本地网页版')}}</a>
+    </div>
     <div ref="workspaceRoot" class="workspace" :style="workspaceStyle">
       <aside
         id="literature-pages-panel"
@@ -332,10 +363,15 @@ onBeforeUnmount(()=>{viewportObserver?.disconnect();alive=false;importToken++;li
       >
         <header class="panel-title">
           <div class="region-title"><h2>{{ ui("页序") }}</h2></div>
-          <small>{{ project?.pages.length??0 }} / {{ session?.source.pageCount??0 }} {{ ui("页") }}</small>
+          <small>{{ project?.pages.length??0 }} / {{ pages.length }} {{ ui("页") }}</small>
         </header>
         <div class="rail-actions">
           <MkButton id="literature-import" size="sm" :variant="project?'secondary':'primary'" :disabled="loading||!ready" @click="choose">{{ ui('导入PDF/jpeg/png/svg/') }}</MkButton>
+        </div>
+        <div class="library-actions" role="group" :aria-label="ui('素材管理')">
+          <button id="library-select-all" type="button" :disabled="loading||!pages.length" @click="selectAllPages">{{ui('全选')}}</button>
+          <button id="library-invert" type="button" :disabled="loading||!pages.length" @click="invertPages">{{ui('反选')}}</button>
+          <button id="library-remove" type="button" :disabled="loading||!hasSelection" @click="project&&requestAssetRemoval(project.pages)">{{ui('删除')}}</button>
         </div>
         <div class="thumbnail-controls" @change="persistThumbnailZoom">
           <label for="literature-thumbnail-zoom">{{ ui('缩略图缩放') }}</label>
@@ -350,7 +386,7 @@ onBeforeUnmount(()=>{viewportObserver?.disconnect();alive=false;importToken++;li
           />
         </div>
         <div
-          v-if="project&&session"
+          v-if="project&&session&&pages.length"
           ref="thumbnailGrid"
           class="page-grid"
           :class="{'page-grid--full':thumbnailZoom===thumbnailZoomLimits.max}"
@@ -368,6 +404,7 @@ onBeforeUnmount(()=>{viewportObserver?.disconnect();alive=false;importToken++;li
             :class="{'page-tile--active':selectedPage===page}"
             @change="syncPageCheck($event,page)"
           >
+            <button class="asset-remove" type="button" :data-remove-page="page" :disabled="loading" :aria-label="ui('删除')+' · '+ui('第'+page+'页')" :title="ui('删除')+' · '+ui('第'+page+'页')" @click.stop="requestAssetRemoval([page])" @pointerdown.stop>×</button>
             <div class="page-visual">
               <PageCanvas
                 :session="session"
@@ -410,7 +447,7 @@ onBeforeUnmount(()=>{viewportObserver?.disconnect();alive=false;importToken++;li
             </div>
           </div>
         </div>
-        <p v-else class="panel-placeholder">{{ ui('导入 PDF 或图片序列后，在这里查看和排列页面。') }}</p>
+        <p v-else class="panel-placeholder">{{ui(project?'素材已移除，可继续导入新文件。':'导入 PDF 或图片序列后，在这里查看和排列页面。')}}</p>
         <div
           v-if="pages.length>20"
           class="pagination"
@@ -513,7 +550,7 @@ onBeforeUnmount(()=>{viewportObserver?.disconnect();alive=false;importToken++;li
           class="canvas-stage"
         >
           <div
-            v-if="project"
+            v-if="hasSelection&&project"
             class="film-frame"
             :class="{'player--transparent':project.background==='transparent'}"
             :style="playerStyle"
@@ -530,8 +567,8 @@ onBeforeUnmount(()=>{viewportObserver?.disconnect();alive=false;importToken++;li
                 <path d="M7 3h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 5h6m-6 4h6m-6 4h3M8 22h9a5 5 0 0 0 5-5V8"/>
               </svg>
             </div>
-            <strong>{{ loading?ui('正在读取文献…'):restoreFailed?ui('草稿尚未恢复'):ui('等待导入素材') }}</strong>
-            <p>{{ restoreFailed?ui('原草稿已保留，请重新读取后再编辑。'):ui('从页序栏导入素材后即可预览。') }}</p>
+            <strong>{{ loading?ui('正在读取文献…'):restoreFailed?ui('草稿尚未恢复'):ui(project?'选择页面后即可预览':'等待导入素材') }}</strong>
+            <p>{{ restoreFailed?ui('原草稿已保留，请重新读取后再编辑。'):ui(project?'全选或勾选左侧素材，开始编排。':'从页序栏导入素材后即可预览。') }}</p>
             <MkButton v-if="restoreFailed" variant="primary" :disabled="loading" @click="restore">{{ ui('重新读取草稿') }}</MkButton>
           </div>
           <LiteraturePageInspector
@@ -561,14 +598,14 @@ onBeforeUnmount(()=>{viewportObserver?.disconnect();alive=false;importToken++;li
           <div class="actions">
             <MkButton
               size="sm"
-              :disabled="!project||loading"
+              :disabled="!hasSelection||loading"
               @click="leaveSource();seek(0)"
             >
               {{ ui("首帧") }}
             </MkButton>
             <MkButton
               size="sm"
-              :disabled="!project||loading"
+              :disabled="!hasSelection||loading"
               @click="play"
             >
               {{ ui(playing?'暂停':'播放') }}
@@ -690,7 +727,7 @@ onBeforeUnmount(()=>{viewportObserver?.disconnect();alive=false;importToken++;li
             {{ ui(!project||project.background==='transparent'?'MOV · ProRes 4444 · 透明':'MP4 · H.264') }} · {{ outputSize.width }} × {{ outputSize.height }} · 60 fps
           </p>
           <MkButton
-            :disabled="!project||loading||inspecting||renderPending||rendering||!renderReady"
+            :disabled="!hasSelection||loading||inspecting||renderPending||rendering||!renderReady"
             variant="primary"
             @click="generate"
           >
@@ -756,6 +793,9 @@ onBeforeUnmount(()=>{viewportObserver?.disconnect();alive=false;importToken++;li
     >
       <p>{{ ui("第"+removePage+"页的高亮镜头将一同移除，其他页和镜头保持不变。") }}</p>
     </MkConfirmDialog>
+    <MkConfirmDialog id="library-page-action" :model-value="!!pageAction" :title="ui(pageAction?.kind==='remove'?'删除所选素材？':'更改选页并移除关联标注？')" :confirm-label="ui('确认')" :cancel-label="ui('取消')" @confirm="confirmPageAction" @cancel="pageAction=null" @update:model-value="!$event&&(pageAction=null)">
+      <p>{{ui('原文件保持不变；相关标注会一同移除，可撤销恢复。')}}</p>
+    </MkConfirmDialog>
     <footer
       class="status"
       aria-live="polite"
@@ -763,7 +803,7 @@ onBeforeUnmount(()=>{viewportObserver?.disconnect();alive=false;importToken++;li
       <span
         :class="{'status--error':!!error}"
         :role="error?'alert':'status'"
-      >{{ message(error||notice||(!project?saveState:'')) }}</span>
+      >{{ message(error||notice||(!project?saveState:'')) }}</span><span class="update-status">{{updateLabel}}</span>
     </footer>
     <MkConfirmDialog
       id="literature-leave"
@@ -780,6 +820,15 @@ onBeforeUnmount(()=>{viewportObserver?.disconnect();alive=false;importToken++;li
   </section>
 </template>
 <style scoped>
+.app-version{font:12px var(--paper-mono,monospace);white-space:nowrap;color:var(--mk-color-text-secondary)}
+.update-check,.library-actions button{font:inherit;color:inherit;background:var(--mk-color-bg-control);border:1px solid var(--mk-color-border-subtle);border-radius:6px;padding:7px 10px;cursor:pointer}
+.update-check{margin-inline-start:auto;font-size:13px;white-space:nowrap}.update-check:disabled,.library-actions button:disabled{opacity:.45;cursor:default}
+.update-banner{display:flex;gap:14px;flex-wrap:wrap;align-items:center;border:1px solid var(--mk-color-action-primary);border-radius:7px;padding:9px 14px;background:var(--mk-color-bg-panel);font-size:14px}.update-banner a{color:var(--mk-color-action-primary)}
+.library-actions{display:flex;gap:7px;padding:0 12px 10px}.library-actions button{flex:1;font-size:13px;padding:6px 3px}.page-tile{position:relative}
+.asset-remove{position:absolute;z-index:3;inset-block-start:7px;inset-inline-end:7px;width:25px;height:25px;border-radius:50%;border:1px solid #ffffff65;background:#1a241ed9;color:#fff;font:22px/20px sans-serif;cursor:pointer;box-shadow:0 1px 4px #0005}
+.asset-remove:hover{background:#9e3838}.asset-remove:focus-visible,.library-actions button:focus-visible,.update-check:focus-visible{outline:2px solid var(--mk-color-border-focus);outline-offset:2px}
+.status{display:flex;gap:12px;flex-wrap:wrap}.update-status{margin-inline-start:auto;font-size:12px;color:var(--mk-color-text-secondary)}
+
 .extra-mark-tools{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 10px}.annotation-copy{display:grid;gap:4px;margin-bottom:8px}.annotation-copy input{color:inherit;background:var(--mk-color-bg-control);border:1px solid var(--mk-color-border-default);border-radius:5px;font:inherit;padding:5px 8px;}
 
 .literature-page{display:flex;flex-direction:column;gap:var(--mk-space-2);height:100%;min-height:0;padding:var(--mk-space-4);color:var(--mk-color-text-primary);background:var(--mk-color-bg-workspace);overflow:hidden}

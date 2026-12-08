@@ -80,13 +80,14 @@ std::vector<Paper> sample(const LAProject& p,const std::vector<int>& ids,float f
  std::vector<Paper> papers;
  papers.reserve(size);
  for(int i=0;i<size;++i){
-  const int j=std::min(i,count-1)*7;
+  const int j=(i%count)*7;
   const auto get=[&](int k){return mix(sample.a[j+k],sample.b[j+k],sample.t)*.25f;};
-  const int id=ids[i],extra=i>=count?i-count+1:0;
+  const int id=ids[i],extra=i>=count?i/count:0;
   const float ratio=p.ratios&&id<p.ratio_count&&std::isfinite(p.ratios[id])&&p.ratios[id]>0?p.ratios[id]:210.f/297;
-  const float w=get(2),h=w/ratio;
+  const float originalWidth=get(2),nominalHeight=get(3);
+  const float w=size>8?std::min(originalWidth,nominalHeight*ratio):originalWidth,h=w/ratio;
   const float offset=extra?std::min(92.f,extra*8.f):0;
-  papers.push_back({{id,{get(0)-offset,get(1)+(get(3)-h)/2+offset,w,h},get(4)-std::min(extra,6)*.45f,get(5)},
+  papers.push_back({{id,{get(0)+(originalWidth-w)/2-offset,get(1)+(nominalHeight-h)/2+offset,w,h},get(4)-std::min(extra,6)*.45f,get(5)},
     static_cast<int>(get(6)*4)-extra});
  }
  return papers;

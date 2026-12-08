@@ -209,3 +209,11 @@ In particular, **Remotion uses its own Free/Company license**, not MIT. Review [
 Thanks to the projects and maintainers listed in [Acknowledgments](docs/ACKNOWLEDGMENTS.md), including PDF.js, Remotion, Astryx, React Timeline Editor, PDFium, LunaSVG, FFmpeg, OpenH264, and CapCap.
 
 Maintained by [YeaBrave](https://github.com/YeaBrave).
+
+## Version and updates
+
+The workspace displays its installed version. On each startup, it checks the stable GitHub release asynchronously; an offline check does not block editing. If an update is available, open the official release/download link and confirm installation. Updates are never silently executed.
+
+The local web edition updates from the documented source-installation procedure. Desktop download links match the application platform and Mac architecture.
+
+See [CHANGELOG.md](CHANGELOG.md) for release history. Version 0.6.0 is currently a local candidate awaiting acceptance, not a published release.

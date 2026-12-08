@@ -47,6 +47,7 @@ final class WorkbenchDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate
         let files = CommandLine.arguments.dropFirst().filter { !$0.hasPrefix("-") && FileManager.default.fileExists(atPath: $0) }
         if !files.isEmpty { model.open(files.map { URL(fileURLWithPath: $0) }) }
         else { model.restore() }
+        model.checkForUpdates(automatic:true)
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {
@@ -88,6 +89,7 @@ final class WorkbenchDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate
         return true
     }
     @objc func openDocument(_ sender: Any?) { model.chooseDocument() }
+    @objc func checkUpdates(_ sender:Any?){model.checkForUpdates()}
 
     private func menuItem(_ title: String, _ action: Selector?, _ key: String) -> NSMenuItem {
         NSMenuItem(title: title, action: action, keyEquivalent: key)
@@ -100,6 +102,8 @@ final class WorkbenchDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate
         let appMenu = NSMenu()
         application.submenu = appMenu
         appMenu.addItem(menuItem(model.t("关于文献动效工作台", "About Literature Motion Workspace"), #selector(NSApplication.orderFrontStandardAboutPanel(_:)), ""))
+        let updates=menuItem(model.t("检查更新","Check for updates"),#selector(checkUpdates(_:)),"");updates.target=self
+        appMenu.addItem(updates)
         appMenu.addItem(.separator())
         appMenu.addItem(menuItem(model.t("退出文献动效工作台", "Quit Literature Motion Workspace"), #selector(NSApplication.terminate(_:)), "q"))
 

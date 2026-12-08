@@ -142,6 +142,22 @@ struct WorkbenchView: View {
             .help(model.t("切换深浅主题", "Toggle dark and light appearance"))
             .accessibilityLabel(model.t("切换深浅主题", "Toggle dark and light appearance"))
             Spacer(minLength: 12)
+            Menu {
+                Text(model.updateStatus)
+                Button(model.t("检查更新","Check for updates")) {model.checkForUpdates()}
+                    .disabled(model.updateState == .checking)
+                if case .available = model.updateState {
+                    Button(model.t("下载更新","Download update")) {model.openUpdate()}
+                }
+            } label: {
+                HStack(spacing:4) {
+                    Text("v"+NativeAppVersion.current).font(.system(size:12,weight:.semibold,design:.monospaced))
+                    if case .available(let release) = model.updateState {Text("→ "+release.version).font(.system(size:12,weight:.semibold))}
+                    if case .available = model.updateState {Image(systemName:"arrow.down.circle.fill").foregroundStyle(accent)}
+                }
+            }
+            .menuStyle(.borderlessButton).fixedSize()
+            .help(model.updateStatus).accessibilityIdentifier("workspace-version")
             Button { NSWorkspace.shared.open(URL(string: "https://github.com/YeaBrave")!) } label: {
                 HStack(spacing: 7) {
                     if let url=Bundle.main.url(forResource:"GitHubMark",withExtension:"svg"),let mark=NSImage(contentsOf:url) {
@@ -163,7 +179,7 @@ struct WorkbenchView: View {
     private var pages: some View {
         VStack(alignment: .leading, spacing: 0) {
             sectionTitle(model.t("页序", "Page order")) {
-                Text("\(model.project.pages.count) / \(model.document?.pageCount ?? 0)")
+                Text("\(model.project.pages.count) / \(model.galleryPages.count)")
                     .foregroundStyle(.secondary).monospacedDigit()
             }
             Divider()
@@ -177,6 +193,18 @@ struct WorkbenchView: View {
             }
             .disabled(model.opening)
             .padding(12)
+            ToolbarFlow(spacing:6) {
+                Button(model.t("全选","Select all")) {model.selectAllPages()}
+                    .accessibilityIdentifier("library-select-all")
+                Button(model.t("反选","Invert selection")) {model.invertPageSelection()}
+                    .accessibilityIdentifier("library-invert")
+                Button(model.t("删除","Delete")) {model.removePages(model.project.pages)}
+                    .disabled(model.project.pages.isEmpty)
+                    .accessibilityIdentifier("library-remove-selected")
+            }
+            .buttonStyle(action()).font(.system(size:12,weight:.medium))
+            .disabled(model.opening || !model.hasSources)
+            .padding(.horizontal,12).padding(.bottom,9)
             HStack(spacing: 6) {
                 Text(model.t("缩略图", "Thumbnails")).foregroundStyle(secondary)
                 EditorSlider(value: $model.thumbZoom, range: 0.7...3, step: 0.05,
@@ -247,6 +275,17 @@ struct WorkbenchView: View {
                 .accessibilityLabel(model.t("查看第\(page)页", "View page \(page)"))
                 .accessibilityAction { model.inspectPage(page) }
                 .help(model.t("点按查看原页；拖动缩略图调整堆叠顺序","Click to inspect; drag the thumbnail to change stack order"))
+                .overlay(alignment:.topTrailing) {
+                    Button {model.removePages([page])} label: {
+                        Image(systemName:"xmark").font(.system(size:10,weight:.bold))
+                            .frame(width:23,height:23).background(panel,in:Circle())
+                            .overlay(Circle().strokeBorder(border))
+                    }
+                    .buttonStyle(.plain).padding(5)
+                    .help(model.t("移除此资产","Remove this asset"))
+                    .accessibilityLabel(model.t("移除此资产","Remove this asset")+" "+String(page))
+                    .accessibilityIdentifier("library-remove-page-\(page)")
+                }
             VStack(alignment: .leading, spacing: 5) {
                 Text(model.t("第 \(page) 页", "Page \(page)")).font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(selected ? accent : .primary)
@@ -271,7 +310,6 @@ struct WorkbenchView: View {
                 .toggleStyle(.checkbox)
                 .accessibilityLabel(order.map { model.t("堆叠排序 \($0 + 1)", "Stack order \($0 + 1)") }
                     ?? model.t("堆叠排序", "Stack order"))
-                .disabled(order != nil && model.project.pages.count == 1)
                 .font(.system(size: 13))
                 if let order, selected {
                     Spacer(minLength: 0)
@@ -377,7 +415,7 @@ struct WorkbenchView: View {
                                 .frame(width: 54, height: 54)
                                 .background(panel, in: RoundedRectangle(cornerRadius: 10))
                                 .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(mutedStroke))
-                            Text(model.t("等待导入素材", "No media imported")).font(.system(size: 19, weight: .semibold))
+                            Text(model.document == nil ? model.t("等待导入素材", "No media imported"):model.t("请选择要预览的页面","Select pages to preview")).font(.system(size: 19, weight: .semibold))
                             Text(model.t("从左侧选择 PDF 或图片。", "Choose a PDF or images in the sidebar."))
                                 .foregroundStyle(secondary)
                         }
@@ -1002,14 +1040,18 @@ private struct CompositionRaster: View {
         let lens = presentation.styleLens.flatMap { $0.frame == frame.imageFrame ? $0.region : nil }
             .map(CompositionZoom.init(region:))
         GeometryReader { _ in
-            if let frame = presentation.snapshot.image {
+            if let surface=presentation.snapshot.surface {
+                MetalCompositionView(snapshot:surface,presented:{presentation.presented($0)})
+                    .frame(maxWidth:.infinity,maxHeight:.infinity)
+                    .scaleEffect(lens?.factor ?? 1,anchor:lens.map{UnitPoint(x:$0.x,y:$0.y)} ?? .center)
+            } else if let frame = presentation.snapshot.image {
                 Image(decorative: frame, scale: 1).resizable().scaledToFit()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .scaleEffect(lens?.factor ?? 1, anchor: lens.map { UnitPoint(x: $0.x, y: $0.y) } ?? .center)
             }
         }
         .accessibilityRepresentation {
-            let resolution = presentation.snapshot.image.map { "\($0.width) × \($0.height)" } ?? waiting
+            let resolution = presentation.snapshot.surface != nil ? "Metal · \(presentation.snapshot.frame)" : (presentation.snapshot.image.map { "\($0.width) × \($0.height)" } ?? waiting)
             Label(resolution, systemImage: "rectangle")
                 .accessibilityIdentifier("literature-composition-preview")
                 .accessibilityLabel(label + " · " + resolution)

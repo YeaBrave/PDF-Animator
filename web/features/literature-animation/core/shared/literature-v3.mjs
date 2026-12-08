@@ -11,13 +11,16 @@ const end=shot=>shot.start+shot.liftDuration+shot.holdDuration;
 const rectValue=rect=>{keys(rect,['x','y','width','height']);if(!['x','y','width','height'].every(k=>typeof rect[k]==='number'&&Number.isFinite(rect[k]))||rect.x<0||rect.y<0||rect.width<=0||rect.height<=0||rect.x+rect.width>1.000001||rect.y+rect.height>1.000001)throw Error('高亮区域须在页面内');return {x:rect.x,y:rect.y,width:rect.width,height:rect.height};};
 
 export function normalizeEditorProject(input,{pageCount,assetIds,sourceKind}={}){
- keys(input,['version','name','assetId','sourceKind','pages','presetId','background','opacity','shots','frameAspectRatio','outputQuality','introFrames','outroFrames']);
+ keys(input,['version','name','assetId','sourceKind','pages','presetId','background','opacity','shots','frameAspectRatio','outputQuality','introFrames','outroFrames','removedPages']);
  const frame=resolveLiteratureOutput(input),retime={};for(const k of ['introFrames','outroFrames'])if(input[k]!==undefined){const n=number(input[k],0,1800,'转场帧数');if(n)retime[k]=n;}
  if(input.version!==3)throw Error('文献项目版本无效');number(pageCount,1,Number.MAX_SAFE_INTEGER,'源页数');
  const kind=choices(input.sourceKind,['pdf','image','image-set','mixed'],'素材类型');if(sourceKind&&kind!==sourceKind)throw Error('素材类型与文件不匹配');
  if(typeof input.assetId!=='string'||!/^[-\w]{1,100}$/.test(input.assetId)||(assetIds&&!new Set(assetIds).has(input.assetId)))throw Error('素材不存在');
- if(!Array.isArray(input.pages)||!input.pages.length)throw Error('请至少选择一页');
+ if(!Array.isArray(input.pages))throw Error('页码列表无效');
  const pages=input.pages.map(n=>number(n,1,kind==='image'?1:pageCount,'页码'));if(new Set(pages).size!==pages.length)throw Error('页码重复');
+ const removedPages=input.removedPages===undefined?[]:input.removedPages;
+ if(!Array.isArray(removedPages)||new Set(removedPages).size!==removedPages.length)throw Error('移除页码无效');
+ for(const page of removedPages){number(page,1,pageCount,'移除页码');if(pages.includes(page))throw Error('已移除页面不能参与编排');}
  if(!Array.isArray(input.shots))throw Error('聚焦镜头无效');
  const ids=new Set();let previous=getEntranceEnd(pages.length);
  const shots=input.shots.map(shot=>{
@@ -30,7 +33,7 @@ export function normalizeEditorProject(input,{pageCount,assetIds,sourceKind}={})
   return {id:shot.id,page,start,liftDuration,holdDuration,rect:rectValue(shot.rect),...(shot.mark===undefined?{}:{mark:normalizeEditorMark(shot.mark)})};
  });
  const presetId=getPreset(input.presetId).id;
- return {version:3,...retime,name:typeof input.name==='string'?input.name.trim().slice(0,120)||'文献动效':'文献动效',assetId:input.assetId,sourceKind:kind,pages,presetId,background:choices(input.background,['dark','light','transparent'],'背景'),opacity:choices(input.opacity,['weak','medium','strong'],'高亮强度'),shots,...(input.frameAspectRatio===undefined?{}:{frameAspectRatio:frame.aspectRatio}),...(input.outputQuality===undefined?{}:{outputQuality:frame.quality})};
+ return {version:3,...retime,...(removedPages.length?{removedPages:[...removedPages].sort((a,b)=>a-b)}:{}),name:typeof input.name==='string'?input.name.trim().slice(0,120)||'文献动效':'文献动效',assetId:input.assetId,sourceKind:kind,pages,presetId,background:choices(input.background,['dark','light','transparent'],'背景'),opacity:choices(input.opacity,['weak','medium','strong'],'高亮强度'),shots,...(input.frameAspectRatio===undefined?{}:{frameAspectRatio:frame.aspectRatio}),...(input.outputQuality===undefined?{}:{outputQuality:frame.quality})};
 }
 
 export function createEditorProject(pageCount,assetId,sourceKind='pdf',name='文献动效'){
@@ -68,7 +71,12 @@ export function scheduleEditorShots(project,shots){
  const selected=new Set(project.pages);let next=getEntranceEnd(project.pages.length);
  return {...project,shots:shots.filter(s=>selected.has(s.page)).map(s=>{const shot={...s,start:next};next=end(shot);return shot;})};
 }
-export function reconcileEditorPages(project,pages){return scheduleEditorShots({...project,pages:[...new Set(pages)]},project.shots);}
+export function availableEditorPages(project,pageCount){const removed=new Set(project?.removedPages??[]);return Array.from({length:pageCount},(_,i)=>i+1).filter(p=>!removed.has(p));}
+export function removeEditorPages(project,pages){
+ const removed=new Set([...(project.removedPages??[]),...pages]);
+ return scheduleEditorShots({...project,removedPages:[...removed].sort((a,b)=>a-b),pages:project.pages.filter(p=>!removed.has(p))},project.shots);
+}
+export function reconcileEditorPages(project,pages){const removed=new Set(project.removedPages??[]);return scheduleEditorShots({...project,pages:[...new Set(pages)].filter(p=>!removed.has(p))},project.shots);}
 export function addEditorShot(project,page,rect,id,afterId,mark){
  const shot={id,page,start:getEntranceEnd(project.pages.length),liftDuration:45,holdDuration:45,rect,...(mark===undefined?{}:{mark:normalizeEditorMark(mark)})};
  const index=afterId?project.shots.findIndex(s=>s.id===afterId):-1;
@@ -82,7 +90,7 @@ export function buildEditorFocusCues(project){
  const intro=getPresetTiming(getPreset(project.presetId),{pages:project.pages,introFrames:project.introFrames}).introEnd,entrance=getEntranceEnd(project.pages.length);
  return project.shots.map(s=>({page:s.page,rect:s.rect,start:intro+(s.start-entrance)/30,move:s.liftDuration/30,hold:s.holdDuration/30,highlight:true,...(s.mark===undefined?{}:{mark:s.mark})}));
 }
-export const getEditorDuration=project=>getPresetTiming(getPreset(project.presetId),{pages:project.pages,introFrames:project.introFrames,outroFrames:project.outroFrames,focusCues:buildEditorFocusCues(project)}).outputFrames;
+export const getEditorDuration=project=>!project.pages.length?1:getPresetTiming(getPreset(project.presetId),{pages:project.pages,introFrames:project.introFrames,outroFrames:project.outroFrames,focusCues:buildEditorFocusCues(project)}).outputFrames;
 export const getEditorFps=()=>60;
 export function buildEditorProps(project,{sourceUrl='',width,height,pageSources,pdfPages,aspectRatios}={}){
  return {...(project.introFrames?{introFrames:project.introFrames}:{}),...(project.outroFrames?{outroFrames:project.outroFrames}:{}),src:sourceUrl,sourceKind:project.sourceKind,sourceWidth:width,sourceHeight:height,pageSources,pdfPages,aspectRatios,pages:project.pages,presetId:project.presetId,background:project.background,opacity:project.opacity,focusCues:buildEditorFocusCues(project),cumulativeMarks:true,...(project.frameAspectRatio===undefined?{}:{frameAspectRatio:resolveLiteratureFrame(project).aspectRatio})};

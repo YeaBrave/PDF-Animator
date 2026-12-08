@@ -1,4 +1,5 @@
 // 非16:9的构图适配：纸页保持等比，稳定布局、入画距离和阅读安全区使用同一目标画布。
+import {expandedViewportLayout} from './expanded-layout.ts';
 import {resolveLiteratureFrame} from '../../../shared/frame.mjs';
 import {rectBounds,type RevealPage} from './shared.ts';
 export {resolveLiteratureFrame};
@@ -59,6 +60,7 @@ function collagePositions(source:RevealPage[],frame:LiteratureViewport,presetId:
 }
 
 export function layoutForViewport(source:RevealPage[],frame:LiteratureViewport,presetId:string):RevealPage[]{
+ const expanded=expandedViewportLayout(source,frame,presetId);if(expanded)return expanded;
  if(!source.length)return source;
  const visible=source.filter(p=>{const b=rectBounds(p,full);return b.right>0&&b.left<1920&&b.bottom>0&&b.top<1080;});
  if(visible.length!==source.length){

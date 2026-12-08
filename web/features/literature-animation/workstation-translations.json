@@ -1846,5 +1846,125 @@
     "de": "MP4-Video",
     "fr": "Vidéo MP4",
     "es": "Vídeo MP4"
+  },
+  "Check for updates": {
+    "ja": "更新を確認",
+    "de": "Nach Updates suchen",
+    "fr": "Rechercher des mises à jour",
+    "es": "Buscar actualizaciones"
+  },
+  "Checking for updates…": {
+    "ja": "更新を確認中…",
+    "de": "Updates werden gesucht…",
+    "fr": "Recherche de mises à jour…",
+    "es": "Buscando actualizaciones…"
+  },
+  "Up to date": {
+    "ja": "最新バージョンです",
+    "de": "Aktuell",
+    "fr": "À jour",
+    "es": "Actualizado"
+  },
+  "Updates unavailable; retry later": {
+    "ja": "更新を確認できません。後でもう一度お試しください",
+    "de": "Updates nicht erreichbar; später erneut versuchen",
+    "fr": "Mises à jour indisponibles ; réessayez plus tard",
+    "es": "Actualizaciones no disponibles; inténtalo más tarde"
+  },
+  "New version available": {
+    "ja": "新しいバージョンがあります",
+    "de": "Neue Version verfügbar",
+    "fr": "Nouvelle version disponible",
+    "es": "Nueva versión disponible"
+  },
+  "Release notes": {
+    "ja": "リリースノート",
+    "de": "Versionshinweise",
+    "fr": "Notes de version",
+    "es": "Notas de la versión"
+  },
+  "Update the local web app": {
+    "ja": "ローカルWeb版を更新",
+    "de": "Lokale Web-App aktualisieren",
+    "fr": "Mettre à jour la version web locale",
+    "es": "Actualizar la versión web local"
+  },
+  "Version": {
+    "ja": "バージョン",
+    "de": "Version",
+    "fr": "Version",
+    "es": "Versión"
+  },
+  "Select all": {
+    "ja": "すべて選択",
+    "de": "Alle auswählen",
+    "fr": "Tout sélectionner",
+    "es": "Seleccionar todo"
+  },
+  "Invert selection": {
+    "ja": "選択を反転",
+    "de": "Auswahl umkehren",
+    "fr": "Inverser la sélection",
+    "es": "Invertir selección"
+  },
+  "Manage sources": {
+    "ja": "素材を管理",
+    "de": "Quellen verwalten",
+    "fr": "Gérer les sources",
+    "es": "Gestionar recursos"
+  },
+  "Sources removed. Import more files to continue.": {
+    "ja": "素材を削除しました。新しいファイルを読み込めます。",
+    "de": "Quellen entfernt. Zum Fortfahren weitere Dateien importieren.",
+    "fr": "Sources retirées. Importez d’autres fichiers pour continuer.",
+    "es": "Recursos eliminados. Importa más archivos para continuar."
+  },
+  "Select pages to preview": {
+    "ja": "ページを選択してプレビュー",
+    "de": "Seiten zur Vorschau auswählen",
+    "fr": "Sélectionnez des pages pour prévisualiser",
+    "es": "Selecciona páginas para previsualizar"
+  },
+  "Select all or check pages in the library to start arranging.": {
+    "ja": "すべて選択するか、左の素材のページを選んでください。",
+    "de": "Alle oder einzelne Seiten in der Bibliothek auswählen.",
+    "fr": "Sélectionnez toutes les pages ou cochez-les dans la bibliothèque.",
+    "es": "Selecciona todas las páginas o márcalas en la biblioteca."
+  },
+  "Remove selected sources?": {
+    "ja": "選択した素材を削除しますか？",
+    "de": "Ausgewählte Quellen entfernen?",
+    "fr": "Retirer les sources sélectionnées ?",
+    "es": "¿Eliminar los recursos seleccionados?"
+  },
+  "Change selected pages and remove their annotations?": {
+    "ja": "選択ページを変更して関連する注釈を削除しますか？",
+    "de": "Seitenauswahl ändern und ihre Anmerkungen entfernen?",
+    "fr": "Modifier les pages sélectionnées et retirer leurs annotations ?",
+    "es": "¿Cambiar las páginas seleccionadas y eliminar sus anotaciones?"
+  },
+  "Original files stay unchanged. Related annotations are removed too; Undo restores them.": {
+    "ja": "元のファイルは変更しません。関連する注釈も削除されますが、元に戻せます。",
+    "de": "Originaldateien bleiben unverändert. Verknüpfte Anmerkungen werden mit entfernt; Rückgängig stellt sie wieder her.",
+    "fr": "Les fichiers originaux ne changent pas. Les annotations liées sont aussi retirées ; Annuler les restaure.",
+    "es": "Los originales no cambian. Las anotaciones asociadas también se eliminan; Deshacer las restaura."
+  },
+  "Confirm": {
+    "ja": "確認",
+    "de": "Bestätigen",
+    "fr": "Confirmer",
+    "es": "Confirmar"
+  },
+  "Cancel": {
+    "ja": "キャンセル",
+    "de": "Abbrechen",
+    "fr": "Annuler",
+    "es": "Cancelar"
+  },
+  "Select at least one page before exporting.": {
+    "ja": "書き出す前に1ページ以上選択してください。",
+    "de": "Vor dem Export mindestens eine Seite auswählen.",
+    "fr": "Sélectionnez au moins une page avant l’exportation.",
+    "es": "Selecciona al menos una página antes de exportar."
   }
 }
