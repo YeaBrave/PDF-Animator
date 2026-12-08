@@ -32,11 +32,12 @@ function continuation(spec: PresetSpec, rest: RevealPage[], extra: number[], pro
   if (family === 'stack') {
     // A gentle fan pinned to the last sheet's bottom edge: the tail stays on the deck while every
     // extra edge separates by a degree and a half, so fifteen sheets never read as one page.
-    const pivot = {x: last.x + last.width / 2, y: last.y + last.height};
+    // Pivot three quarters down the sheet: the tail turns in place instead of orbiting away.
+    const pivot = {x: last.x + last.width / 2, y: last.y + last.height * .75};
     const base = {x: last.x + last.width / 2, y: last.y + last.height / 2};
     const dir = base.x < 960 ? 1 : -1;
     return extra.map((id, k) => {
-      const angle = dir * 1.8 * (k + 1), radians = angle * Math.PI / 180;
+      const angle = dir * 2 * (k + 1), radians = angle * Math.PI / 180;
       const dx = base.x - pivot.x, dy = base.y - pivot.y;
       const cx = pivot.x + dx * Math.cos(radians) - dy * Math.sin(radians);
       const cy = pivot.y + dx * Math.sin(radians) + dy * Math.cos(radians);
