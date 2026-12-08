@@ -29,13 +29,20 @@ function continuation(spec: PresetSpec, rest: RevealPage[], extra: number[], pro
     return {page: id, index: rest.length + k, x, y, width, height: width / ratio, rotation, zIndex: z - k, depth: -(rest.length + k), shadow: Math.max(6, last.shadow * .8)};
   };
 
-  if (family === 'stack') {
-    // A second stack tucked behind the deck, offset so roughly half of it stays visible.
-    const dir = center(last).x < 960 ? 1 : -1;
-    const edge = dir > 0 ? Math.max(...rest.map(p => p.x + p.width)) : Math.min(...rest.map(p => p.x));
-    const step = Math.abs((rest[rest.length - 1].x - rest[0].x) / Math.max(1, rest.length - 1));
-    const x0 = edge - last.width * (dir > 0 ? .45 : .55);
-    return extra.map((id, k) => slot(id, k, x0 + dir * step * k, last.y + 10 + k * 4, last.width, last.rotation + dir * .6 * k));
+  if (family === 'stack' || family === 'column') {
+    // The deck is out of room on its own axis, so the tail fans around the last sheet's bottom
+    // edge: the sheets stay in one cluster and each new edge appears inside it.
+    const pivot = {x: last.x + last.width / 2, y: last.y + last.height};
+    const base = {x: last.x + last.width / 2, y: last.y + last.height / 2};
+    const dir = base.x < 960 ? 1 : -1;
+    const step = family === 'column' ? 1.35 : 1.15;
+    return extra.map((id, k) => {
+      const angle = dir * step * (k + 1), radians = angle * Math.PI / 180;
+      const dx = base.x - pivot.x, dy = base.y - pivot.y;
+      const cx = pivot.x + dx * Math.cos(radians) - dy * Math.sin(radians);
+      const cy = pivot.y + dx * Math.sin(radians) + dy * Math.cos(radians) + 2 * (k + 1);
+      return slot(id, k, cx - last.width / 2, cy - last.height / 2, last.width, last.rotation + angle);
+    });
   }
 
   if (family === 'wall') {
@@ -55,10 +62,8 @@ function continuation(spec: PresetSpec, rest: RevealPage[], extra: number[], pro
       last.width * .94, last.rotation + (k % 2 ? 13 : -13)));
   }
 
-  // A second column beside the first, keeping the first column's own stagger.
-  const pitch = Math.abs((rest[rest.length - 1].x - rest[0].x) / Math.max(1, rest.length - 1));
-  const right = Math.max(...rest.map(p => p.x + p.width));
-  return extra.map((id, k) => slot(id, k, right + 40 + pitch * .84 * k, last.y, last.width, last.rotation));
+  // Every declared family returns above; keep a defined fallback for a future one.
+  return extra.map((id, k) => slot(id, k, last.x, last.y + 12 * (k + 1), last.width, last.rotation));
 }
 
 /** Follow the deck's last sheet: same entrance, same exit, only later. */
