@@ -4,7 +4,9 @@
 
 ### Fixed
 - Adding pages 9–15 no longer reflows the first eight. Each preset keeps its eight-sheet
-  composition and the extra sheets continue it behind the deck, in every aspect ratio.
+  composition; the extra sheets fan behind the deck at two degrees per sheet around a pivot
+  three quarters down the last sheet, so the tail stays on the pile (81px at page 15) while
+  every edge separates. The narrow column continues straight down instead of fanning.
 - The non-16:9 viewport adapter is frozen at eight sheets, so portrait and 4:3 layouts stay put too.
 - Exports now use the same layout as the preview: the offline runtime is rebuilt from the editor
   sources instead of shipping an older copy.
@@ -22,6 +24,9 @@
 ### Changed
 - The version number is a fixed label on every platform; "Check for updates" is its own button.
 - Windows update button keeps a stable caption; availability stays in the startup prompt.
+- Release packages are versioned (`PDF-Animator-…-0.7.0.exe/.dmg/.zip`) and shipped with a
+  `latest.json` manifest that lists the archive, digest and size for each platform.
+- README and the localized README lead with the current version and what changed.
 
 ## 0.6.0 — Unreleased
 
