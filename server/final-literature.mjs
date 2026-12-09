@@ -13,7 +13,7 @@ import {resolveLiteratureOutput} from '../web/features/literature-animation/core
 
 const run=promisify(execFile), MiB=1024*1024, prefix='/api/final-literature';
 const workerDigest='dd7d00afdbcdcc3075affa2029a6e640a7bcf8ef9a8afc4023582ebaa4f1dcb6';
-const manifestDigest='a1506e16e574d1567ca2976fa8c2c43c60201c0f2ffebc3babaa2e573c21f879';
+const manifestDigest='24fb41846c889a26c62f60d76c87d07aa479ae651bb585d0abb439296f7aef54';
 const mediaLeaf=/^[0-9a-f]{64}\.(?:pdf|png|jpg|jpeg|webp|svg)$/;
 const resultLeaf=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(?:mp4|mov)$/;
 const idPattern=/^[-\w]{1,100}$/;

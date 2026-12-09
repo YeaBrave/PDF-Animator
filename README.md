@@ -7,7 +7,7 @@
   <p><a href="#download-and-start">Download</a> · <a href="docs/INSTALL.md">Installation</a> · <a href="docs/USER_GUIDE.md">User guide</a> · <a href="docs/BUILD.md">Native builds</a> · <a href="docs/ACKNOWLEDGMENTS.md">Credits</a> · <a href="LICENSE">MIT</a></p>
 </div>
 
-## v0.7.0 — what's new
+## v0.7.1 — what's new
 
 - **Pages 9–15 keep their place.** Adding a ninth page no longer reflows the first eight. The tail now fans behind the deck in the preset's own rhythm, at every aspect ratio.
 - **Trackpad gestures.** Two-finger pan and pinch zoom on the composition canvas and the page canvas; Command-scroll and two-finger pan in the web workspace. Double-click returns to fit.
@@ -15,6 +15,7 @@
 - **A fixed version bar.** The version number is a label on every edition and "Check for updates" is its own button.
 - **In-app macOS updates.** The release manifest is checked, the archive verified by SHA-256, then a helper swaps the bundle after the app quits and restores the previous copy if anything fails.
 - **A 15-page cap.** A preset arranges at most 15 pages; older drafts are clamped on load instead of failing.
+- **The update check answers back.** After a manual check the result — up to date, update available, or unavailable — is shown next to the version, not hidden in a tooltip.
 
 [Full changelog](CHANGELOG.md) · [All releases](https://github.com/YeaBrave/PDF-Animator/releases)
 
@@ -24,9 +25,9 @@ Choose your device. **Desktop downloads are ready to use—no Node.js, Python, b
 
 | Your device | Download | Start using it |
 |---|---|---|
-| **Windows 10/11 · 64-bit** | **[Download Windows installer (.exe)](https://github.com/YeaBrave/PDF-Animator/releases/download/v0.7.0/PDF-Animator-Windows-x64-Setup-0.7.0.exe)** | Run the installer, then open PDF Animator from the Start menu. |
-| **Mac · Apple silicon (M1, M2, M3, M4, M5…)** | **[Download Apple silicon (.dmg)](https://github.com/YeaBrave/PDF-Animator/releases/download/v0.7.0/PDF-Animator-macOS-Apple-Silicon-0.7.0.dmg)** | Open the disk image, drag the app to Applications, then open it. |
-| **Mac · Intel** | **[Download Intel (.dmg)](https://github.com/YeaBrave/PDF-Animator/releases/download/v0.7.0/PDF-Animator-macOS-Intel-0.7.0.dmg)** | Open the disk image, drag the app to Applications, then open it. |
+| **Windows 10/11 · 64-bit** | **[Download Windows installer (.exe)](https://github.com/YeaBrave/PDF-Animator/releases/download/v0.7.1/PDF-Animator-Windows-x64-Setup-0.7.1.exe)** | Run the installer, then open PDF Animator from the Start menu. |
+| **Mac · Apple silicon (M1, M2, M3, M4, M5…)** | **[Download Apple silicon (.dmg)](https://github.com/YeaBrave/PDF-Animator/releases/download/v0.7.1/PDF-Animator-macOS-Apple-Silicon-0.7.1.dmg)** | Open the disk image, drag the app to Applications, then open it. |
+| **Mac · Intel** | **[Download Intel (.dmg)](https://github.com/YeaBrave/PDF-Animator/releases/download/v0.7.1/PDF-Animator-macOS-Intel-0.7.1.dmg)** | Open the disk image, drag the app to Applications, then open it. |
 | **Web · run on your computer** | **[Set up the local web version](docs/INSTALL.md#web)** | Install once, or ask your coding agent to do it. |
 
 Not sure which Mac? Open **Apple menu → About This Mac**: “Chip: Apple M…” means Apple silicon; “Processor: Intel…” means Intel. [Installation details](docs/INSTALL.md) · [All release downloads](https://github.com/YeaBrave/PDF-Animator/releases/latest)

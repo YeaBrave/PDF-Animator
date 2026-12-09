@@ -187,6 +187,11 @@ struct WorkbenchView: View {
                 .disabled(model.updateState == .checking)
                 .help(model.updateStatus)
                 .accessibilityIdentifier("workspace-check-updates")
+                if model.updateState != .idle && model.updateState != .checking {
+                    Text(model.updateStatus).font(.system(size: 11)).foregroundStyle(secondary)
+                        .lineLimit(1).fixedSize()
+                        .accessibilityIdentifier("workspace-update-status")
+                }
                 if let progress = model.updateProgress {
                     Text(progress < 1 ? model.t("正在下载更新…","Downloading update…") : model.t("正在安装更新…","Installing update…"))
                         .font(.system(size:11)).foregroundStyle(secondary).fixedSize()

@@ -8,7 +8,7 @@
 
 PDF Animator 面向研究解读、课程、报告和文档演示：导入原件、标出重点、编排镜头，再导出视频。不必为每段内容重新搭建关键帧。
 
-## 0.7.0 更新
+## 0.7.1 更新
 
 - **9–15 页不再打乱前 8 页。** 加第 9 页时，前面已排好的八张纹丝不动；多出来的纸按预设自己的节奏在堆后张开，四种画幅都成立。
 - **触控板手势。** 成片画布与标注画布支持双指平移、捏合缩放；网页版支持 ⌘/Ctrl+滚轮缩放与缩放后双指平移；双击回到适配。
@@ -16,6 +16,7 @@ PDF Animator 面向研究解读、课程、报告和文档演示：导入原件�
 - **版本栏固定。** 版本号是静态标签，「检查更新」是独立按钮。
 - **macOS 应用内更新。** 读发布清单、校验 SHA-256，退出后由助手替换应用包；替换失败自动恢复旧版本。
 - **15 页上限。** 单个预设最多编排 15 页，旧草稿在载入时自动截断，不再报错。
+- **检查更新有回话。** 手动检查后，结果（已是最新 / 发现新版本 / 暂时无法检查）直接显示在版本号旁边。
 
 [完整更新日志](../CHANGELOG.md) · [全部发布](https://github.com/YeaBrave/PDF-Animator/releases)
 
@@ -25,9 +26,9 @@ PDF Animator 面向研究解读、课程、报告和文档演示：导入原件�
 
 | 你的设备 | 直接下载 | 如何打开 |
 |---|---|---|
-| **Windows 10/11 · 64 位** | **[下载 Windows 安装程序（.exe）](https://github.com/YeaBrave/PDF-Animator/releases/download/v0.7.0/PDF-Animator-Windows-x64-Setup-0.7.0.exe)** | 运行安装程序，再从开始菜单打开 PDF Animator。 |
-| **Mac · Apple 芯片（M1 / M2 / M3 / M4 / M5…）** | **[下载 Apple 芯片版（.dmg）](https://github.com/YeaBrave/PDF-Animator/releases/download/v0.7.0/PDF-Animator-macOS-Apple-Silicon-0.7.0.dmg)** | 打开磁盘映像，拖入 Applications，然后打开应用。 |
-| **Mac · Intel 芯片** | **[下载 Intel 芯片版（.dmg）](https://github.com/YeaBrave/PDF-Animator/releases/download/v0.7.0/PDF-Animator-macOS-Intel-0.7.0.dmg)** | 打开磁盘映像，拖入 Applications，然后打开应用。 |
+| **Windows 10/11 · 64 位** | **[下载 Windows 安装程序（.exe）](https://github.com/YeaBrave/PDF-Animator/releases/download/v0.7.1/PDF-Animator-Windows-x64-Setup-0.7.1.exe)** | 运行安装程序，再从开始菜单打开 PDF Animator。 |
+| **Mac · Apple 芯片（M1 / M2 / M3 / M4 / M5…）** | **[下载 Apple 芯片版（.dmg）](https://github.com/YeaBrave/PDF-Animator/releases/download/v0.7.1/PDF-Animator-macOS-Apple-Silicon-0.7.1.dmg)** | 打开磁盘映像，拖入 Applications，然后打开应用。 |
+| **Mac · Intel 芯片** | **[下载 Intel 芯片版（.dmg）](https://github.com/YeaBrave/PDF-Animator/releases/download/v0.7.1/PDF-Animator-macOS-Intel-0.7.1.dmg)** | 打开磁盘映像，拖入 Applications，然后打开应用。 |
 | **Web · 在本机浏览器运行** | **[网页版安装说明](INSTALL.md#web)** | 首次安装一次，也可交给智能体完成。 |
 
 不知道 Mac 芯片？点击 **苹果菜单 → 关于本机**：“芯片 Apple M…”选 Apple 版，“处理器 Intel…”选 Intel 版。 [安装详情](INSTALL.md) · [全部发布下载](https://github.com/YeaBrave/PDF-Animator/releases/latest)

@@ -1,8 +1,0 @@
-{
-  "version": "0.6.0",
-  "status": "awaiting_manual_acceptance",
-  "remotePushAllowed": false,
-  "releasePublicationAllowed": false,
-  "publicVersion": "0.5.0",
-  "confirmationRequired": "用户明确确认人工验收通过后，再推送和发布。"
-}

@@ -1792,7 +1792,10 @@ LRESULT CALLBACK main_window(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
         synchronize(*s,false);
       }
       return 0;
-    case updateChecked:{{std::lock_guard guard(s->updateLock);s->updateResult=std::move(s->pendingUpdate);}s->updateComplete=true;update_caption(*s);return 0;}
+    case updateChecked:{{std::lock_guard guard(s->updateLock);s->updateResult=std::move(s->pendingUpdate);}s->updateComplete=true;update_caption(*s);
+      if(s->updateResult.status==app_update::Status::Available)set_status(*s,std::wstring(L10(L"发现新版本 ",L"Update available "))+text_from_utf8(s->updateResult.latest.c_str()));
+      else set_status(*s,L10(L"已是最新版本",L"Up to date"));
+      return 0;}
     case progressed:if(s->exporting&&!s->cancelled){s->progress=int(w);set_status(*s,L10(L"正在原生渲染… ",L"Rendering locally… ")+std::to_wstring(w)+L"%");InvalidateRect(s->view,nullptr,FALSE);}return 0;
     case previewComposed:
       if(auto result=s->softwarePreview.take();result&&result->sample.edit==s->previewSnapshot&&result->bitmap){

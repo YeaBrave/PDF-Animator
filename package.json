@@ -1,6 +1,6 @@
 {
   "name": "pdf-animator",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Turn PDFs and images into animated explainer videos",
   "scripts": {
     "dev": "node server/index.mjs",

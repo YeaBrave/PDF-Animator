@@ -2,7 +2,7 @@ import CryptoKit
 import Foundation
 
 enum NativeAppVersion {
-    static let current = "0.7.0"
+    static let current = "0.7.1"
     static let repository = "YeaBrave/PDF-Animator"
     static let endpoint = URL(string: "https://api.github.com/repos/YeaBrave/PDF-Animator/releases/latest")!
     static let manifest = URL(string: "https://github.com/YeaBrave/PDF-Animator/releases/latest/download/latest.json")!

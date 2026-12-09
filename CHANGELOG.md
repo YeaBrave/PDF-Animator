@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.1 — Unreleased
+
+### Fixed
+- The update check now reports its result next to the version on macOS and in the Windows
+  status bar, instead of leaving the button looking unchanged.
+- The repository no longer carries release-process evidence: the 0.6.0 acceptance records,
+  verification logs and generated geometry moved out of the source tree. They contained local
+  paths and test output.
+
 ## 0.7.0 — Unreleased
 
 ### Fixed
